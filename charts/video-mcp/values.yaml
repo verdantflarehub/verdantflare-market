@@ -25,8 +25,8 @@ gpuScheduler:
   url: http://station-runtime.verdantflare-station.svc.cluster.local:5056
   secretName: video-mcp-gpu-scheduler-auth
 modelCatalog:
-  channelsConfigMap: video-model-channels-v0-1-7
-  localConfigMap: video-models-local-v0-1-4
+  channelsConfigMap: video-model-channels-v0-1-8
+  localConfigMap: video-models-local-v0-1-5
   higgsfieldConfigMap: video-models-higgsfield-v0-1-2
   falConfigMap: video-models-fal-v0-1-1
   googleFlowConfigMap: video-models-google-flow-v0-1-0
