@@ -14,6 +14,7 @@ DEFAULT_STATION_CHARTS=(
   google
   google-flow
   grok
+  apimart
   higgsfield
   image-face-fusion
   image-mcp

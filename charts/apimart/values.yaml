@@ -1,0 +1,33 @@
+appId: apimart
+appVersion: 0.1.0
+namespace: verdantflare-app
+workloadName: apimart-channel
+station:
+  stationId: 01a0fae2-dbb6-700e-bcf7-99a39c757706
+  organizationId: 01a0fbf9-0a33-7c31-90d0-a51e3b0a9781
+  installationId: ""
+  templateHash: ""
+image:
+  repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+  tag: apimart-channel-v0.1.0
+  pullPolicy: Always
+replicas: 1
+network:
+  url: http://app-network.verdantflare-app.svc.cluster.local:8080
+  proxyUrl: http://app-network-egress.verdantflare-app.svc.cluster.local:3128
+  existingSecretName: network-channel-apimart-access
+  tokenKey: token
+  imageModels: midjourney-v8.2,midjourney-niji-8
+storage:
+  create: false
+  existingClaim: apimart-channel
+  storageClassName: local-nvme
+  volumeName: ""
+  size: 2Gi
+  mountPath: /data/apimart
+  stateDbPath: /data/apimart/state.sqlite3
+persistence:
+  create: false
+  storageClassName: local-nvme
+  volumeName: ""
+  size: 2Gi

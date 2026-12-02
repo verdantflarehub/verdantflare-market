@@ -1,0 +1,134 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apimart-channel
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- if .Values.station }}
+    {{- if .Values.station.stationId }}
+    station.verdantflare.com/station-id: {{ .Values.station.stationId | quote }}
+    {{- end }}
+    {{- if .Values.station.organizationId }}
+    station.verdantflare.com/organization-id: {{ .Values.station.organizationId | quote }}
+    {{- end }}
+    {{- if .Values.station.installationId }}
+    station.verdantflare.com/installation-id: {{ .Values.station.installationId | quote }}
+    {{- end }}
+    {{- if .Values.station.templateHash }}
+    station.verdantflare.com/template-hash: {{ .Values.station.templateHash | quote }}
+    {{- end }}
+    {{- end }}
+spec:
+  progressDeadlineSeconds: 600
+  replicas: {{ .Values.replicas | default 1 }}
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: apimart-channel
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        checksum/channel-metadata: {{ .Files.Get "channel.yaml" | sha256sum }}
+      labels:
+        app.kubernetes.io/name: apimart-channel
+    spec:
+      automountServiceAccountToken: false
+      initContainers:
+      - name: init-state-dir
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" }}
+        command: ["sh", "-c", "chown -R 10001:10001 \"$MOUNT_PATH\""]
+        env:
+        - name: MOUNT_PATH
+          value: {{ .Values.storage.mountPath | default "/data/apimart" | quote }}
+        securityContext:
+          runAsNonRoot: false
+          runAsUser: 0
+          runAsGroup: 0
+        volumeMounts:
+        - mountPath: {{ .Values.storage.mountPath | default "/data/apimart" }}
+          name: state
+      containers:
+      - env:
+        - name: APIMART_STATE_DB
+          value: {{ .Values.storage.stateDbPath | default "/data/apimart/state.sqlite3" | quote }}
+        - name: CHANNEL_METADATA_FILE
+          value: /etc/verdantflare/channel.yaml
+        - name: APIMART_NETWORK_URL
+          value: {{ .Values.network.url | default (printf "http://app-network.%s.svc.cluster.local:8080" .Release.Namespace) | quote }}
+        - name: APIMART_NETWORK_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: {{ .Values.network.tokenKey | default "token" }}
+              name: {{ .Values.network.existingSecretName | default "network-channel-apimart-access" }}
+        envFrom:
+        - secretRef:
+            name: apimart-channel-auth
+        - configMapRef:
+            name: apimart-channel-origins-v0-1-0
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" }}
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: management
+            scheme: HTTP
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: gateway
+        ports:
+        - containerPort: 8000
+          name: management
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: management
+            scheme: HTTP
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources: {}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: {{ .Values.storage.mountPath | default "/data/apimart" }}
+          name: state
+        - mountPath: /etc/verdantflare/channel.yaml
+          name: channel-metadata
+          readOnly: true
+          subPath: channel.yaml
+        - mountPath: /tmp
+          name: tmp
+      dnsPolicy: ClusterFirst
+      nodeSelector:
+        kubernetes.io/hostname: verdentflare-5090
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: state
+        persistentVolumeClaim:
+          claimName: {{ .Values.storage.existingClaim | default "apimart-channel" }}
+      - configMap:
+          name: {{ .Values.workloadName | default "apimart-channel" }}-metadata
+        name: channel-metadata
+      - emptyDir: {}
+        name: tmp
