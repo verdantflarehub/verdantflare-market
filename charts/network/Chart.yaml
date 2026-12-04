@@ -2,8 +2,8 @@ apiVersion: v2
 name: network
 description: 网络路由、透明代理通道与安全出口规则管理。
 type: application
-version: 0.1.2
-appVersion: "0.1.9"
+version: 0.1.3
+appVersion: "0.1.10"
 annotations:
   verdantflare.com/app-id: network
   verdantflare.com/capabilities: '["network.proxy.manage"]'
