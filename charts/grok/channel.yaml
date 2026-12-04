@@ -224,3 +224,7 @@ capabilities:
         minItems: 1
         maxItems: 7
   execution_state: adapter_connected_unverified
+activity:
+  service: grok-channel
+  port: 8000
+  path: /v1/activity

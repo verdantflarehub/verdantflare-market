@@ -146,3 +146,7 @@ capabilities:
         - '16:9'
         - '9:16'
   execution_state: adapter_connected_unverified
+activity:
+  service: google-flow-channel
+  port: 8001
+  path: /v1/activity

@@ -2,7 +2,7 @@ apiVersion: v2
 name: google
 description: Google AI Studio channel account and execution service for a VerdantFlare Station
 type: application
-version: 0.1.11
+version: 0.1.12
 appVersion: "0.1.30"
 icon: https://cache.ali.wodcloud.com/vscode/verdantflare-design/docs/assets/brands/google.svg
 annotations:

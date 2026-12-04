@@ -308,3 +308,7 @@ capabilities:
     operation: analysis.analyze
     execution_state: enabled
     parameter_schema: *analysis_parameters
+activity:
+  service: google-channel
+  port: 8000
+  path: /v1/activity

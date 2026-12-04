@@ -2,7 +2,7 @@ apiVersion: v2
 name: apimart
 description: 管理组织级 APIMart API Key 与调用日志，为 Image MCP 提供 Midjourney v8.2 / Niji 8 生图渠道。
 type: application
-version: 0.1.3
+version: 0.1.4
 appVersion: "0.1.3"
 annotations:
   verdantflare.com/app-id: apimart

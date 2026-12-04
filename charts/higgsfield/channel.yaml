@@ -163,3 +163,7 @@ capabilities:
         - '3:4'
         - '1:1'
   execution_state: adapter_connected_unverified
+activity:
+  service: higgsfield-channel
+  port: 8001
+  path: /v1/activity

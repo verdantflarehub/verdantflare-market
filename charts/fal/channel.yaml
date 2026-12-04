@@ -237,3 +237,7 @@ capabilities:
     protocol: queue
     output_resolutions: [480P, 768P, 1080P]
     source_url: https://fal.ai/models/minimax/h3-max/text-to-video/api
+activity:
+  service: fal-channel
+  port: 8000
+  path: /v1/activity

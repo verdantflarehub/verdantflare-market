@@ -2,7 +2,7 @@ apiVersion: v2
 name: chatgpt
 description: 账号、调用日志。
 type: application
-version: 0.1.2
+version: 0.1.3
 appVersion: "0.1.21"
 annotations:
   verdantflare.com/app-id: chatgpt
