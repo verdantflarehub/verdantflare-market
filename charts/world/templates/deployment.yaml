@@ -54,6 +54,10 @@ spec:
               value: /etc/app/ca/ca.crt
             - name: WORLD_PRODUCER_URL
               value: http://studio-blender-content.verdantflare-station.svc.cluster.local:8001
+            - name: WORLD_APP_ID
+              value: {{ .Values.appId | default .Chart.Name | quote }}
+            - name: WORLD_INSTALLATION_ID
+              value: {{ (dig "installationId" "" (.Values.station | default dict)) | quote }}
             - name: WORLD_DASHBOARD_DIR
               value: /app/dashboard
             - name: WORLD_LISTEN

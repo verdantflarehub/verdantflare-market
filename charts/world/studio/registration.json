@@ -1,0 +1,106 @@
+{
+  "appApiPolicyRef": "world-set-review-v1",
+  "backend": {
+    "origin": "https://app-world.verdantflare-app.svc.cluster.local:8443",
+    "tokenEnv": "STUDIO_APP_WORLD_TOKEN",
+    "declarationPath": "/internal/dashboard/declaration",
+    "indexPath": "/internal/dashboard/index",
+    "assetPath": "/internal/dashboard/assets/",
+    "assetPrefix": "dashboard/"
+  },
+  "grants": [
+    "app.request",
+    "navigation.request",
+    "artifact.read",
+    "artifact.write",
+    "navigation.openApp"
+  ],
+  "rules": [
+    {
+      "method": "POST",
+      "path": "/api/v1/world/list",
+      "upstreamPath": "/api/v1/world/list",
+      "maxBody": 16384,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/get",
+      "upstreamPath": "/api/v1/world/get",
+      "maxBody": 16384,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/register",
+      "upstreamPath": "/api/v1/world/register",
+      "maxBody": 1048576,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/commit_status",
+      "upstreamPath": "/api/v1/world/commit_status",
+      "maxBody": 16384,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/publication_source",
+      "upstreamPath": "/api/v1/world/publication_source",
+      "maxBody": 16384,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/draft",
+      "upstreamPath": "/api/v1/world/draft",
+      "maxBody": 1048576,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/analyze",
+      "upstreamPath": "/api/v1/world/analyze",
+      "maxBody": 131072,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/review/open",
+      "upstreamPath": "/api/v1/world/review/open",
+      "maxBody": 1048576,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/review/append",
+      "upstreamPath": "/api/v1/world/review/append",
+      "maxBody": 1048576,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/review/status",
+      "upstreamPath": "/api/v1/world/review/status",
+      "maxBody": 1048576,
+      "timeoutSeconds": 15
+    }
+  ],
+  "mcp": {
+    "service": "app-world",
+    "tools": [
+      "world.register",
+      "world.get",
+      "world.list",
+      "world.commit_status",
+      "world.grant",
+      "world.revoke",
+      "world.analyze",
+      "world.draft",
+      "world.review_open",
+      "world.review_append",
+      "world.review_status"
+    ]
+  }
+}

@@ -30,6 +30,9 @@ DEFAULT_STATION_CHARTS=(
   video-minimax-h3-regenerate-2k
   video-minimax-h3-character-swap
   video-minimax-h3-singularity
+  world
+  world-mcp
+  world-mirror
 )
 
 if [[ $# -gt 0 ]]; then

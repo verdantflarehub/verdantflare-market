@@ -1,0 +1,25 @@
+appId: world-mirror
+appVersion: 0.1.0
+namespace: verdantflare-app
+workloadName: world-mirror
+station:
+  stationId: ''
+  organizationId: ''
+  installationId: ''
+  templateHash: ''
+image:
+  repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+  tag: world-mirror-v0.1.0
+  pullPolicy: Always
+replicas: 0
+storage:
+  modelsClaim: models-world-reconstruct
+  workspaceClaim: world-reconstruct-tasks
+runtime:
+  peakBudgetMiB: 10240
+  requireStationLease: "1"
+nodeSelector:
+  kubernetes.io/hostname: verdentflare-5090
+networkPolicy:
+  enabled: true
+  clientName: world-mcp-server
