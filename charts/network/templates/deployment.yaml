@@ -95,6 +95,13 @@ spec:
             secretKeyRef:
               key: token
               name: network-channel-chatgpt-access
+        {{- if .Values.channelConsumers.googleFlowSecretName }}
+        - name: NETWORK_CHANNEL_GOOGLE_FLOW_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: token
+              name: {{ .Values.channelConsumers.googleFlowSecretName | quote }}
+        {{- end }}
         image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
         imagePullPolicy: Always
         livenessProbe:
@@ -148,5 +155,5 @@ spec:
       volumes:
       - configMap:
           defaultMode: 292
-          name: network-channel-consumers-v0-1-8
+          name: {{ required "channelConsumers.configMapName is required" .Values.channelConsumers.configMapName | quote }}
         name: channel-consumers

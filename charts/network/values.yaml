@@ -1,5 +1,5 @@
 appId: network
-appVersion: 0.1.9
+appVersion: 0.1.10
 namespace: verdantflare-app
 workloadName: app-network
 station:
@@ -9,8 +9,11 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: network-v0.1.9
+  tag: network-v0.1.10
   pullPolicy: Always
 replicas: 1
 services:
   stationCoreUrl: http://station-core.verdantflare-station.svc.cluster.local:5050
+channelConsumers:
+  configMapName: network-channel-consumers-v0-1-9
+  googleFlowSecretName: network-channel-google-flow-access
