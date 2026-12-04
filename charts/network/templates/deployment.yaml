@@ -95,7 +95,7 @@ spec:
             secretKeyRef:
               key: token
               name: network-channel-chatgpt-access
-        image: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:network-v0.1.8
+        image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
         imagePullPolicy: Always
         livenessProbe:
           failureThreshold: 3

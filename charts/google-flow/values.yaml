@@ -1,5 +1,5 @@
 appId: google-flow
-appVersion: 0.1.0
+appVersion: 0.3.12
 namespace: verdantflare-app
 workloadName: google-flow-channel
 station:
@@ -9,7 +9,7 @@ station:
   templateHash: ""
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: google-flow-v0.1.0
+  tag: google-flow-v0.3.12
   pullPolicy: Always
 replicas: 1
 nodeSelector:

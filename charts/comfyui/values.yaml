@@ -1,5 +1,5 @@
 appId: comfyui
-appVersion: "0.1.20"
+appVersion: 0.1.27
 enableGpuProfiles: false
 namespace: verdantflare-app
 workloadName: comfyui-manager
@@ -10,7 +10,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: comfyui-v0.1.20
+  tag: comfyui-v0.1.27
   pullPolicy: Always
 replicas: 1
 services:

@@ -1,5 +1,5 @@
 appId: image-mcp
-appVersion: 0.2.67
+appVersion: 0.2.81
 namespace: verdantflare-app
 workloadName: image-mcp-server
 serviceAccount:
@@ -16,7 +16,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: image-mcp-server-v0.2.67
+  tag: image-mcp-server-v0.2.81
   pullPolicy: Always
 replicas: 1
 services:

@@ -1,5 +1,5 @@
 appId: chatgpt
-appVersion: 0.1.10
+appVersion: 0.1.21
 namespace: verdantflare-app
 workloadName: chatgpt-channel
 station:
@@ -9,7 +9,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: chatgpt-channel-v0.1.10
+  tag: chatgpt-channel-v0.1.21
   pullPolicy: Always
 replicas: 1
 network:
