@@ -98,6 +98,40 @@ capabilities:
         - '3:4'
         - '1:1'
   execution_state: adapter_connected_unverified
+- capability_id: video.generate.minimax_h3
+  type: video
+  model_id: minimax_h3
+  display_name: MiniMax H3
+  operation: video.generate
+  parameter_schema:
+    type: object
+    properties:
+      prompt:
+        type: string
+        minLength: 1
+        maxLength: 10000
+      duration_seconds:
+        type: integer
+        minimum: 4
+        maximum: 15
+      mode:
+        enum:
+        - text_to_video
+        - image_to_video
+        - first_last_frame_to_video
+        - reference_to_video
+      resolution:
+        enum:
+        - 2K
+      aspect_ratio:
+        enum:
+        - '16:9'
+        - '9:16'
+        - '4:3'
+        - '3:4'
+        - '1:1'
+        - '21:9'
+  execution_state: adapter_connected_unverified
 - capability_id: video.generate.grok_video_v15_lite
   type: video
   model_id: grok_video_v15_lite
