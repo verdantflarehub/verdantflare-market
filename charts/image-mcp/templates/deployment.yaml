@@ -1,3 +1,6 @@
+{{- if ne (int .Values.replicas) 1 }}
+{{- fail "Image MCP requires exactly one replica" }}
+{{- end }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -29,7 +32,7 @@ metadata:
     apps.verdantflare.com/managed: 'true'
 spec:
   progressDeadlineSeconds: 600
-  replicas: {{ .Values.replicas | default 1 }}
+  replicas: 1
   revisionHistoryLimit: 10
   selector:
     matchLabels:
@@ -117,6 +120,8 @@ spec:
             secretKeyRef:
               key: IMAGE_MCP_BEARER_TOKEN
               name: image-mcp-auth
+        - name: IMAGE_UPGRADE_ADMISSION_PROTOCOL
+          value: "2"
         - name: IMAGE_UPGRADE_DRAIN_TOKEN
           valueFrom:
             secretKeyRef:
