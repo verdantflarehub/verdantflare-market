@@ -85,6 +85,12 @@ spec:
               key: token
               name: {{ (dig "secretName" "image-mcp-gpu-scheduler-auth" (.Values.gpuScheduler | default dict)) | quote }}
               optional: true
+        - name: FACEFUSION_REQUEST_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: facefusion-request-auth
+              key: token
+              optional: true
         - name: IMAGE_RUNTIME_TOKEN
           valueFrom:
             secretKeyRef:

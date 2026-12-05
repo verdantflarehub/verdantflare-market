@@ -62,6 +62,12 @@ spec:
           value: {{ .Values.gpuGrantPolicy | default "permissive" | quote }}
         - name: VF_GPU_GUARD_STATE_PATH
           value: /data/projects/.face_fusion_gpu_guard_state.json
+        - name: FACEFUSION_REQUEST_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: facefusion-request-auth
+              key: token
+              optional: true
         - name: IMAGE_RUNTIME_TOKEN
           valueFrom:
             secretKeyRef:
