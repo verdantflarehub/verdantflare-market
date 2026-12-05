@@ -1,5 +1,5 @@
 appId: video-lipsync
-appVersion: 0.1.0
+appVersion: "0.1.5"
 namespace: verdantflare-app
 workloadName: video-lipsync
 station:
@@ -9,7 +9,7 @@ station:
   templateHash: ""
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: video-lipsync-v0.1.0
+  tag: video-lipsync-v0.1.5
   pullPolicy: Always
 replicas: 0
 networkPolicy:
