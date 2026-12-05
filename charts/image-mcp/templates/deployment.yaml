@@ -117,6 +117,11 @@ spec:
             secretKeyRef:
               key: IMAGE_MCP_BEARER_TOKEN
               name: image-mcp-auth
+        - name: IMAGE_UPGRADE_DRAIN_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: token
+              name: image-upgrade-drain-auth
         - name: CODEX_ACTOR_AUTH
           value: local-image-extension
         - name: IMAGE_CHATGPT_CHANNEL_URL
