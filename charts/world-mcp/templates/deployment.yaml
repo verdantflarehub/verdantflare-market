@@ -39,8 +39,10 @@ spec:
       labels:
         app.kubernetes.io/name: world-mcp-server
         app.kubernetes.io/part-of: verdantflare
+        verdantflare.io/gpu-scheduler-client: 'true'
     spec:
-      automountServiceAccountToken: false
+      serviceAccountName: world-mcp-gpu
+      automountServiceAccountToken: true
       containers:
         - name: app
           image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
@@ -74,6 +76,8 @@ spec:
               value: {{ (dig "gpuSchedulerUrl" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.services | default dict)) | quote }}
             - name: WORLD_MIRROR_URL
               value: {{ (dig "worldMirrorUrl" "http://world-mirror.verdantflare-app.svc.cluster.local:8000" (.Values.services | default dict)) | quote }}
+            - name: WORLD_MIRROR_NAMESPACE
+              value: {{ .Release.Namespace | quote }}
             - name: WORLD_MCP_FREEZE_SUBMISSIONS
               value: {{ (dig "freezeSubmissions" "false" (.Values.services | default dict)) | quote }}
             - name: SSL_CERT_FILE
