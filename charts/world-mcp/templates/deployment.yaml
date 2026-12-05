@@ -105,9 +105,8 @@ spec:
             - name: GPU_SCHEDULER_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: gpu-worker-residency-auth
+                  name: world-mcp-gpu-scheduler-auth
                   key: token
-                  optional: true
             - name: ETCD_USERNAME
               valueFrom:
                 secretKeyRef:

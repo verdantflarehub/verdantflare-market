@@ -1,5 +1,5 @@
 appId: world-mcp
-appVersion: 0.1.4
+appVersion: 0.1.5
 namespace: verdantflare-app
 workloadName: world-mcp-server
 # Runtime replaces station.* with the authenticated installation identity.
@@ -12,7 +12,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: world-mcp-v0.1.4
+  tag: world-mcp-v0.1.5
   pullPolicy: Always
 replicas: 1
 services:
