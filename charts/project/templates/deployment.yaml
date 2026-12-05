@@ -49,7 +49,11 @@ spec:
         - name: PROJECT_CONTENT_CACHE_DIR
           value: /var/cache/project
         - name: PROJECT_CONTENT_CACHE_BYTES
-          value: {{ .Values.cache.bytes | int64 | quote }}
+          {{- if kindIs "string" .Values.cache.bytes }}
+          value: {{ .Values.cache.bytes | quote }}
+          {{- else }}
+          value: {{ .Values.cache.bytes | toJson | quote }}
+          {{- end }}
         - name: TMPDIR
           value: /tmp
         - name: PROJECT_DASHBOARD_DIR

@@ -1,0 +1,160 @@
+{
+  "appApiPolicyRef": "project-character-bridge-v1",
+  "backend": {
+    "origin": "https://app-project.verdantflare-app.svc.cluster.local:8443",
+    "tokenEnv": "STUDIO_APP_PROJECT_TOKEN",
+    "declarationPath": "/internal/dashboard/declaration",
+    "indexPath": "/internal/dashboard/index",
+    "assetPath": "/internal/dashboard/assets/",
+    "assetPrefix": "dashboard/"
+  },
+  "grants": [
+    "app.request",
+    "navigation.request",
+    "artifact.read",
+    "navigation.openApp",
+    "workspace.local"
+  ],
+  "rules": [
+    {
+      "method": "POST",
+      "path": "/api/v1/project/list",
+      "upstreamPath": "/api/v1/project/list",
+      "maxBody": 1048576,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/open",
+      "upstreamPath": "/api/v1/project/open",
+      "maxBody": 1048576,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/create",
+      "upstreamPath": "/api/v1/project/create",
+      "maxBody": 1048576,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/use_asset",
+      "upstreamPath": "/api/v1/project/use_asset",
+      "maxBody": 1048576,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/commit_status",
+      "upstreamPath": "/api/v1/project/commit_status",
+      "maxBody": 1048576,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/publication_prepare",
+      "upstreamPath": "/api/v1/project/publication_prepare",
+      "maxBody": 16384,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/publication_receipt",
+      "upstreamPath": "/api/v1/project/publication_receipt",
+      "maxBody": 16384,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/publication_associate",
+      "upstreamPath": "/api/v1/project/publication_associate",
+      "maxBody": 16384,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/edit",
+      "upstreamPath": "/api/v1/project/edit",
+      "maxBody": 1048576,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/delete",
+      "upstreamPath": "/api/v1/project/delete",
+      "maxBody": 16384,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/restore",
+      "upstreamPath": "/api/v1/project/restore",
+      "maxBody": 16384,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/lifecycle_status",
+      "upstreamPath": "/api/v1/project/lifecycle_status",
+      "maxBody": 16384,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/thumbnail",
+      "upstreamPath": "/api/v1/project/thumbnail",
+      "maxBody": 4096,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/review/open",
+      "upstreamPath": "/api/v1/project/review/open",
+      "maxBody": 1048576,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/review/append",
+      "upstreamPath": "/api/v1/project/review/append",
+      "maxBody": 1048576,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/review/status",
+      "upstreamPath": "/api/v1/project/review/status",
+      "maxBody": 1048576,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/crew_task_list",
+      "upstreamPath": "/api/v1/project/crew_task_list",
+      "maxBody": 16384,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/crew_task_opinions",
+      "upstreamPath": "/api/v1/project/crew_task_opinions",
+      "maxBody": 16384,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/character_import",
+      "upstreamPath": "/api/v1/project/character_import",
+      "maxBody": 1048576,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/character_review",
+      "upstreamPath": "/api/v1/project/character_review",
+      "maxBody": 1048576,
+      "timeoutSeconds": 60
+    }
+  ]
+}
