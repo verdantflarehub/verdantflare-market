@@ -1,0 +1,25 @@
+{
+  "appApiPolicyRef": "photocraft-mcp-v1",
+  "backend": {
+    "origin": "http://photocraft-mcp-server.verdantflare-app.svc.cluster.local:8444",
+    "tokenEnv": "STUDIO_APP_PHOTOCRAFT_TOKEN"
+  },
+  "grants": [
+    "app.request",
+    "artifact.read",
+    "artifact.write"
+  ],
+  "mcp": {
+    "service": "photocraft-mcp-server",
+    "tools": [
+      "photocraft.document.inspect",
+      "photocraft.operation.get",
+      "photocraft.portrait_retouch",
+      "photocraft.color_grade",
+      "photocraft.apply_sfx_makeup",
+      "photocraft.add_atmosphere",
+      "photocraft.composite_patch",
+      "photocraft.export_review"
+    ]
+  }
+}
