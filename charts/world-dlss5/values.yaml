@@ -1,0 +1,33 @@
+appId: world-dlss5
+appVersion: 0.1.0
+namespace: verdantflare-app
+workloadName: world-dlss5
+station:
+  stationId: ''
+  organizationId: ''
+  installationId: ''
+  templateHash: ''
+image:
+  repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+  tag: world-dlss5-v0.1.0
+  pullPolicy: Always
+replicas: 0
+storage:
+  workspaceClaim: world-reconstruct-tasks
+runtime:
+  peakBudgetMiB: 8192
+  daemonHost: "127.0.0.1"
+  daemonPort: "19502"
+  requireStationLease: "1"
+sidecar:
+  enabled: true
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: dlss5-nr-v0.1.0
+    pullPolicy: Always
+  modelClaim: ''
+nodeSelector:
+  kubernetes.io/hostname: verdentflare-5090
+networkPolicy:
+  enabled: true
+  clientName: world-mcp-server

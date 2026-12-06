@@ -1,0 +1,124 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: world-3dgs
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- with .Values.station }}
+    {{- with .stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with .organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with .installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with .templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
+    {{- end }}
+  labels:
+    app.kubernetes.io/component: engine
+    app.kubernetes.io/name: world-3dgs
+    app.kubernetes.io/part-of: verdantflare-world
+    app.kubernetes.io/version: {{ .Values.appVersion | default "0.1.0" | quote }}
+    apps.verdantflare.com/brand: vf
+    apps.verdantflare.com/group: world
+    apps.verdantflare.com/managed: 'true'
+    apps.verdantflare.com/world-model: 'true'
+    verdantflare.io/gpu-device: rtx-5090
+    verdantflare.io/route: route-b-gsplat
+spec:
+  progressDeadlineSeconds: 600
+  replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: world-3dgs
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: world-3dgs
+        app.kubernetes.io/part-of: verdantflare-world
+        apps.verdantflare.com/world-model: 'true'
+        verdantflare.io/gpu-device: rtx-5090
+        verdantflare.io/gpu-residency-target: 'true'
+        verdantflare.io/route: route-b-gsplat
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: runtime
+          image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" | quote }}
+          env:
+            - name: WORLD_3DGS_WORKSPACE
+              value: /workspace
+            - name: WORLD_3DGS_PEAK_BUDGET_MIB
+              value: {{ (dig "peakBudgetMiB" "16384" (.Values.runtime | default dict)) | quote }}
+            - name: WORLD_3DGS_MIN_PSNR
+              value: {{ (dig "minHeldOutPsnr" "26.0" (.Values.runtime | default dict)) | quote }}
+            - name: WORLD_3DGS_MAX_EMPTY_RATIO
+              value: {{ (dig "maxEmptyPixelRatio" "0.02" (.Values.runtime | default dict)) | quote }}
+            - name: REQUIRE_STATION_LEASE
+              value: {{ (dig "requireStationLease" "1" (.Values.runtime | default dict)) | quote }}
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+          ports:
+            - containerPort: 8000
+              name: http
+              protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: http
+              scheme: HTTP
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              nvidia.com/gpu: '1'
+            requests:
+              nvidia.com/gpu: '1'
+          volumeMounts:
+            - mountPath: /models
+              name: models
+              readOnly: true
+            - mountPath: /workspace
+              name: workspace
+            - mountPath: /dev/shm
+              name: shared-memory
+      dnsPolicy: ClusterFirst
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: {{ (dig "modelsClaim" "models-world-reconstruct" (.Values.storage | default dict)) }}
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: {{ (dig "workspaceClaim" "world-reconstruct-tasks" (.Values.storage | default dict)) }}
+        - name: shared-memory
+          emptyDir:
+            medium: Memory
+            sizeLimit: 16Gi

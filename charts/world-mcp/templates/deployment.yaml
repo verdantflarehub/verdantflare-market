@@ -76,6 +76,10 @@ spec:
               value: {{ (dig "gpuSchedulerUrl" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.services | default dict)) | quote }}
             - name: WORLD_MIRROR_URL
               value: {{ (dig "worldMirrorUrl" "http://world-mirror.verdantflare-app.svc.cluster.local:8000" (.Values.services | default dict)) | quote }}
+            - name: WORLD_3DGS_URL
+              value: {{ (dig "world3dgsUrl" "" (.Values.services | default dict)) | quote }}
+            - name: WORLD_DLSS5_URL
+              value: {{ (dig "worldDlss5Url" "" (.Values.services | default dict)) | quote }}
             - name: WORLD_MIRROR_NAMESPACE
               value: {{ .Release.Namespace | quote }}
             - name: WORLD_MCP_FREEZE_SUBMISSIONS

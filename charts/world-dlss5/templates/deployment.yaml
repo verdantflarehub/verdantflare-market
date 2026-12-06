@@ -1,0 +1,138 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: world-dlss5
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- with .Values.station }}
+    {{- with .stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with .organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with .installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with .templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
+    {{- end }}
+  labels:
+    app.kubernetes.io/component: engine
+    app.kubernetes.io/name: world-dlss5
+    app.kubernetes.io/part-of: verdantflare-world
+    app.kubernetes.io/version: {{ .Values.appVersion | default "0.1.0" | quote }}
+    apps.verdantflare.com/brand: vf
+    apps.verdantflare.com/group: world
+    apps.verdantflare.com/managed: 'true'
+    apps.verdantflare.com/world-model: 'true'
+    verdantflare.io/gpu-device: rtx-5090
+    verdantflare.io/route: route-c-dlss5
+spec:
+  progressDeadlineSeconds: 600
+  replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: world-dlss5
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: world-dlss5
+        app.kubernetes.io/part-of: verdantflare-world
+        apps.verdantflare.com/world-model: 'true'
+        verdantflare.io/gpu-device: rtx-5090
+        verdantflare.io/gpu-residency-target: 'true'
+        verdantflare.io/route: route-c-dlss5
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: runtime
+          image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" | quote }}
+          env:
+            - name: WORLD_DLSS5_WORKSPACE
+              value: /workspace
+            - name: WORLD_DLSS5_PEAK_BUDGET_MIB
+              value: {{ (dig "peakBudgetMiB" "8192" (.Values.runtime | default dict)) | quote }}
+            - name: DLSS5_DAEMON_HOST
+              value: {{ (dig "daemonHost" "127.0.0.1" (.Values.runtime | default dict)) | quote }}
+            - name: DLSS5_DAEMON_PORT
+              value: {{ (dig "daemonPort" "19502" (.Values.runtime | default dict)) | quote }}
+            - name: REQUIRE_STATION_LEASE
+              value: {{ (dig "requireStationLease" "1" (.Values.runtime | default dict)) | quote }}
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+          ports:
+            - containerPort: 8000
+              name: http
+              protocol: TCP
+          readinessProbe:
+            failureThreshold: 6
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 3
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /livez
+              port: http
+              scheme: HTTP
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 5
+          {{- if not (dig "enabled" true (.Values.sidecar | default dict)) }}
+          resources:
+            limits:
+              nvidia.com/gpu: '1'
+            requests:
+              nvidia.com/gpu: '1'
+          {{- end }}
+          volumeMounts:
+            - mountPath: /workspace
+              name: workspace
+            - mountPath: /dev/shm
+              name: shared-memory
+        {{- if (dig "enabled" true (.Values.sidecar | default dict)) }}
+        - name: dlss5-nr
+          image: {{ printf "%s:%s" (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.sidecar | default dict)) (dig "image" "tag" "dlss5-nr-v0.1.0" (.Values.sidecar | default dict)) | quote }}
+          imagePullPolicy: {{ (dig "image" "pullPolicy" "Always" (.Values.sidecar | default dict)) | quote }}
+          env:
+            - name: DLSS5_LISTEN_HOST
+              value: "127.0.0.1"
+            - name: DLSS5_LISTEN_PORT
+              value: {{ (dig "daemonPort" "19502" (.Values.runtime | default dict)) | quote }}
+          resources:
+            limits:
+              nvidia.com/gpu: '1'
+            requests:
+              nvidia.com/gpu: '1'
+          volumeMounts:
+            - mountPath: /dev/shm
+              name: shared-memory
+        {{- end }}
+      dnsPolicy: ClusterFirst
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: {{ (dig "workspaceClaim" "world-reconstruct-tasks" (.Values.storage | default dict)) }}
+        - name: shared-memory
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi

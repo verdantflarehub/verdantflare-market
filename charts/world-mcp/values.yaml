@@ -1,5 +1,5 @@
 appId: world-mcp
-appVersion: 0.1.9
+appVersion: 0.1.10
 namespace: verdantflare-app
 workloadName: world-mcp-server
 # Runtime replaces station.* with the authenticated installation identity.
@@ -12,7 +12,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: world-mcp-v0.1.9
+  tag: world-mcp-v0.1.10
   pullPolicy: Always
 replicas: 1
 services:
@@ -22,4 +22,6 @@ services:
   mcpAdvertiseUrl: https://world-mcp-server.verdantflare-app.svc.cluster.local:8444/mcp
   gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc.cluster.local:5056
   worldMirrorUrl: http://world-mirror.verdantflare-app.svc.cluster.local:8000
+  world3dgsUrl: http://world-3dgs.verdantflare-app.svc.cluster.local:8000
+  worldDlss5Url: http://world-dlss5.verdantflare-app.svc.cluster.local:8000
   freezeSubmissions: "false"
