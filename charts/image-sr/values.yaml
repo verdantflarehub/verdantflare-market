@@ -1,6 +1,5 @@
 appId: image-sr
 appVersion: 0.1.2
-namespace: verdantflare-app
 workloadName: image-sr
 replicas: 0
 station: {}

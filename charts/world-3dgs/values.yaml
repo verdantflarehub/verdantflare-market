@@ -1,5 +1,5 @@
 appId: world-3dgs
-appVersion: 0.1.0
+appVersion: 0.1.4
 namespace: verdantflare-app
 workloadName: world-3dgs
 station:
@@ -9,7 +9,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: world-3dgs-v0.1.0
+  tag: world-3dgs-v0.1.4
   pullPolicy: Always
 replicas: 0
 storage:

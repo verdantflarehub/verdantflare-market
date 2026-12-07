@@ -2,11 +2,11 @@ apiVersion: v2
 name: world-3dgs
 description: 5090 OptiX Cycles Dual-UV + gsplat 迭代 3DGS 双层片场模型服务（路线 B · AAA）：默认零副本，按需由 World MCP 经 GPU 调度拉起，无看板。
 type: application
-version: 0.1.0
-appVersion: 0.1.0
+version: 0.1.4
+appVersion: 0.1.4
 annotations:
   verdantflare.com/app-id: world-3dgs
   verdantflare.com/dependencies: '[{"appId":"world-mcp","versionRange":">=0.1.10"}]'
   verdantflare.com/capabilities: '["world.reconstruct"]'
   verdantflare.com/models: '["gsplat-cycles-dualuv-5090"]'
-  verdantflare.com/images: '[{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-3dgs-v0.1.0"}]'
+  verdantflare.com/images: '[{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-3dgs-v0.1.4"}]'

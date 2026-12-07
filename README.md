@@ -18,6 +18,7 @@ charts/
   hermes-agent/                  # 候选评审 Chart（非 Station 可安装）
   higgsfield/                    # Station 渠道应用（含 channel.yaml ConfigMap 挂载）
   image-mcp/                     # Station 领域 MCP 应用
+  image-sr/                      # Station 本地图像超分应用（Kandinsky ImageSR 2.0，按需启停）
   indextts2/                     # 候选评审 Chart（非 Station 可安装）
   music-mcp/                     # Station 领域 MCP 应用
   network/                       # Station 系统应用
