@@ -1,11 +1,12 @@
 appId: image-sr
-appVersion: 0.1.1
+appVersion: 0.1.2
+namespace: verdantflare-app
 workloadName: image-sr
 replicas: 0
 station: {}
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: image-sr-v0.1.1
+  tag: image-sr-v0.1.2
   pullPolicy: Always
 runtimeClassName: ''
 nodeSelector:
