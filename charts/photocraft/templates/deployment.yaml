@@ -27,6 +27,14 @@ spec:
             - name: http-mcp
               containerPort: 8444
           env:
+            - name: PHOTOCRAFT_APP_VERSION
+              value: {{ .Values.appVersion | quote }}
+            - name: PHOTOCRAFT_STORAGE_MODE
+              value: {{ .Values.services.storageMode | default "studio" | quote }}
+            - name: PHOTOCRAFT_ETCD_ENABLE
+              value: {{ .Values.services.etcdEnable | default "true" | quote }}
+            - name: PHOTOCRAFT_INSTALLATION_ID
+              value: {{ .Values.station.installationId | quote }}
             - name: PHOTOCRAFT_ARTIFACT_URL
               value: {{ .Values.services.artifactUrl | quote }}
             - name: PHOTOCRAFT_ETCD_ENDPOINTS
