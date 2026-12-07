@@ -1,50 +1,71 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.workloadName }}
-  namespace: {{ .Values.namespace }}
+  name: {{ .Values.workloadName | default "photocraft-mcp-server" }}
+  namespace: {{ .Release.Namespace }}
   labels:
-    app.kubernetes.io/name: {{ .Values.workloadName }}
-    verdantflare.com/app-id: {{ .Values.appId }}
+    app.kubernetes.io/name: {{ .Values.workloadName | default "photocraft-mcp-server" }}
+    verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name }}
+  annotations:
+    apps.verdantflare.com/managed: 'true'
+    apps.verdantflare.com/group: desktop
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- if .Values.station }}
+    {{- if .Values.station.stationId }}
+    station.verdantflare.com/station-id: {{ .Values.station.stationId | quote }}
+    {{- end }}
+    {{- if .Values.station.organizationId }}
+    station.verdantflare.com/organization-id: {{ .Values.station.organizationId | quote }}
+    {{- end }}
+    {{- if .Values.station.installationId }}
+    station.verdantflare.com/installation-id: {{ .Values.station.installationId | quote }}
+    {{- end }}
+    {{- if .Values.station.templateHash }}
+    station.verdantflare.com/template-hash: {{ .Values.station.templateHash | quote }}
+    {{- end }}
+    {{- end }}
 spec:
-  replicas: {{ .Values.replicas }}
+  replicas: {{ .Values.replicas | default 1 }}
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app.kubernetes.io/name: {{ .Values.workloadName }}
+      app.kubernetes.io/name: {{ .Values.workloadName | default "photocraft-mcp-server" }}
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: {{ .Values.workloadName }}
-        verdantflare.com/app-id: {{ .Values.appId }}
+        app.kubernetes.io/name: {{ .Values.workloadName | default "photocraft-mcp-server" }}
+        app.kubernetes.io/part-of: verdantflare-app
+        verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name }}
     spec:
+      automountServiceAccountToken: false
       containers:
-        - name: photocraft-mcp
+        - name: app
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
-          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" }}
           ports:
             - name: http-mcp
               containerPort: 8444
+              protocol: TCP
           env:
             - name: PHOTOCRAFT_APP_VERSION
-              value: {{ .Values.appVersion | quote }}
+              value: {{ .Values.appVersion | default .Chart.AppVersion | quote }}
             - name: PHOTOCRAFT_STORAGE_MODE
-              value: {{ .Values.services.storageMode | default "studio" | quote }}
+              value: {{ (dig "storageMode" "studio" (.Values.services | default dict)) | quote }}
             - name: PHOTOCRAFT_ETCD_ENABLE
-              value: {{ .Values.services.etcdEnable | default "true" | quote }}
+              value: {{ (dig "etcdEnable" "true" (.Values.services | default dict)) | quote }}
             - name: PHOTOCRAFT_INSTALLATION_ID
-              value: {{ .Values.station.installationId | quote }}
+              value: {{ (dig "installationId" "" (.Values.station | default dict)) | quote }}
             - name: PHOTOCRAFT_ARTIFACT_URL
-              value: {{ .Values.services.artifactUrl | quote }}
+              value: {{ (dig "artifactUrl" "https://artifact.verdantflare-station.svc.cluster.local:8094" (.Values.services | default dict)) | quote }}
             - name: PHOTOCRAFT_ETCD_ENDPOINTS
-              value: {{ .Values.services.etcdEndpoints | quote }}
+              value: {{ (dig "etcdEndpoints" "http://etcd.verdantflare-station.svc.cluster.local:2379" (.Values.services | default dict)) | quote }}
             - name: PHOTOCRAFT_PROJECT_URL
-              value: {{ .Values.services.projectServiceUrl | quote }}
+              value: {{ (dig "projectServiceUrl" "https://studio-project.verdantflare-station.svc.cluster.local:8095" (.Values.services | default dict)) | quote }}
             - name: PHOTOCRAFT_MCP_ADVERTISE_URL
-              value: {{ .Values.services.mcpAdvertiseUrl | quote }}
+              value: {{ (dig "mcpAdvertiseUrl" "http://photocraft-mcp-server.verdantflare-app.svc.cluster.local:8444/mcp" (.Values.services | default dict)) | quote }}
             - name: PHOTOCRAFT_HEALTH_ADVERTISE_URL
-              value: {{ .Values.services.healthAdvertiseUrl | quote }}
+              value: {{ (dig "healthAdvertiseUrl" "http://photocraft-mcp-server.verdantflare-app.svc.cluster.local:8444/healthz" (.Values.services | default dict)) | quote }}
           resources:
             requests:
               cpu: {{ .Values.resources.requests.cpu | quote }}
@@ -52,22 +73,33 @@ spec:
             limits:
               cpu: {{ .Values.resources.limits.cpu | quote }}
               memory: {{ .Values.resources.limits.memory | quote }}
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http-mcp
+            initialDelaySeconds: 10
+            periodSeconds: 15
           readinessProbe:
             httpGet:
               path: /healthz
-              port: 8444
+              port: http-mcp
             initialDelaySeconds: 5
             periodSeconds: 10
           volumeMounts:
             - name: models
               mountPath: /models
+              {{- if .Values.storage.usePvc }}
               readOnly: true
+              {{- end }}
             - name: assets
               mountPath: /assets
+              {{- if .Values.storage.usePvc }}
               readOnly: true
+              {{- end }}
             - name: data
               mountPath: /data/photocraft
       volumes:
+        {{- if .Values.storage.usePvc }}
         - name: models
           persistentVolumeClaim:
             claimName: {{ .Values.storage.modelsReadOnlyPvc }}
@@ -79,3 +111,11 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: {{ .Values.storage.dataPvc }}
+        {{- else }}
+        - name: models
+          emptyDir: {}
+        - name: assets
+          emptyDir: {}
+        - name: data
+          emptyDir: {}
+        {{- end }}

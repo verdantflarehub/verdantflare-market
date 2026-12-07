@@ -20,6 +20,7 @@ resources:
     cpu: '4'
     memory: 8Gi
 storage:
+  usePvc: false
   modelsReadOnlyPvc: photocraft-models-ro
   assetsReadOnlyPvc: photocraft-assets-ro
   dataPvc: photocraft-data
