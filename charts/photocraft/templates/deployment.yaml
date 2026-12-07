@@ -78,30 +78,6 @@ spec:
               value: {{ (dig "mcpAdvertiseUrl" "http://photocraft-mcp-server.verdantflare-app.svc.cluster.local:8444/mcp" (.Values.services | default dict)) | quote }}
             - name: PHOTOCRAFT_HEALTH_ADVERTISE_URL
               value: {{ (dig "healthAdvertiseUrl" "http://photocraft-mcp-server.verdantflare-app.svc.cluster.local:8444/healthz" (.Values.services | default dict)) | quote }}
-            - name: ETCD_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: etcd-client-photocraft
-                  key: active-username
-                  optional: true
-            - name: ETCD_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: etcd-client-photocraft
-                  key: active-password
-                  optional: true
-            - name: ETCD_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: etcd-client-photocraft
-                  key: active-username
-                  optional: true
-            - name: ETCD_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: etcd-client-photocraft
-                  key: active-password
-                  optional: true
           resources:
             requests:
               cpu: {{ .Values.resources.requests.cpu | quote }}
