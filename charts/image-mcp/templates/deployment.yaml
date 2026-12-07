@@ -192,24 +192,6 @@ spec:
             secretKeyRef:
               key: IMAGE_GOOGLE_CHANNEL_TOKEN
               name: image-channel-authority
-        - name: IMAGE_MIDJOURNEY_CHANNEL_URL
-          value: {{ (dig "midjourneyChannelUrl" (printf "http://midjourney-channel.%s.svc.cluster.local:8000" .Release.Namespace) (.Values.services | default dict)) | quote }}
-        - name: MIDJOURNEY_IMAGE_MAX_CONCURRENCY
-          value: {{ (dig "maxConcurrency" 4 (.Values.midjourney | default dict)) | quote }}
-        - name: IMAGE_CHANNEL_FIRST_VALIDATION_JSON
-          value: {{ $fv := dig "firstValidation" dict (.Values.midjourney | default dict) }}{{ if $fv }}{{ $fv | toJson | quote }}{{ else }}""{{ end }}
-        - name: IMAGE_MIDJOURNEY_ORGANIZATION_ID
-          valueFrom:
-            secretKeyRef:
-              name: midjourney-binding
-              key: organization-id
-              optional: true
-        - name: IMAGE_MIDJOURNEY_CHANNEL_TOKEN
-          valueFrom:
-            secretKeyRef:
-              name: midjourney-binding
-              key: internal-token
-              optional: true
         - name: IMAGE_GOOGLE_FLOW_CHANNEL_URL
           value: {{ (dig "googleFlowChannelUrl" (printf "http://google-flow-channel.%s.svc.cluster.local:8000" .Release.Namespace) (.Values.services | default dict)) | quote }}
         - name: IMAGE_GOOGLE_FLOW_CHANNEL_TOKEN
@@ -244,6 +226,10 @@ spec:
               key: IMAGE_ARTIFACT_SERVICE_TOKEN
               name: {{ (dig "artifactSecretName" "image-artifact-client" (.Values.services | default dict)) | quote }}
               optional: true
+        - name: IMAGE_SR_BASE_URL
+          value: http://image-sr.verdantflare-app.svc.cluster.local:8080
+        - name: IMAGE_SR_ENABLED
+          value: "true"
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
         imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" }}
         livenessProbe:
