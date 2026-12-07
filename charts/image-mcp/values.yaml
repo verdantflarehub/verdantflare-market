@@ -20,6 +20,7 @@ image:
   pullPolicy: Always
 replicas: 1
 services:
+  midjourneyChannelUrl: http://midjourney-channel.verdantflare-app.svc.cluster.local:8000
   etcdEndpoints: http://etcd.verdantflare-station.svc.cluster.local:2379
   artifactServiceUrl: https://artifact.verdantflare-station.svc.cluster.local:8094
   comfyuiInternalOrigin: http://comfyui-manager.verdantflare-app.svc.cluster.local:8091
@@ -47,3 +48,7 @@ persistence:
 pvcs: []
 
 mossSceneEditEnabled: true
+
+midjourney:
+  maxConcurrency: 4
+  firstValidation: {}

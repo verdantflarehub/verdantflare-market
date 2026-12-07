@@ -18,6 +18,7 @@ DEFAULT_STATION_CHARTS=(
   higgsfield
   image-face-fusion
   image-mcp
+  midjourney
   image-moss
   image-sr
   music-mcp

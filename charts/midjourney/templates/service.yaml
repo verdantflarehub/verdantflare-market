@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: midjourney-channel
+  namespace: {{ .Release.Namespace }}
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: midjourney-channel
+  ports:
+    - {name: execution, port: 8000, targetPort: execution}
+    - {name: management, port: 8001, targetPort: management}
+    - {name: desktop, port: 48083, targetPort: desktop}

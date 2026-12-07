@@ -1,0 +1,124 @@
+{{- $raw := toString .Values.slots.maxActive -}}
+{{- if not (regexMatch "^[1-6]$" $raw) -}}
+{{- fail "slots.maxActive must be an integer from 1 to 6" -}}
+{{- end -}}
+{{- $n := int .Values.slots.maxActive -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: midjourney-channel
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    station.verdantflare.com/app-id: midjourney
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: midjourney-channel
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: midjourney-channel
+      annotations:
+        checksum/channel: {{ .Files.Get "channel.yaml" | sha256sum }}
+        checksum/validation: {{ .Values.firstValidation | toJson | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+      nodeSelector: {{ .Values.nodeSelector | toJson }}
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+      containers:
+        - name: gateway
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          ports:
+            - {name: execution, containerPort: 8000}
+            - {name: management, containerPort: 8001}
+            - {name: desktop, containerPort: 48083}
+          env:
+            - {name: MIDJOURNEY_TOS_ACK, value: "true"}
+            - {name: GOMOUFOX_SKIP_FETCH, value: "1"}
+            - {name: MIDJOURNEY_DATA_DIR, value: /data/midjourney}
+            - {name: MIDJOURNEY_CHANNEL_FILE, value: /etc/verdantflare/channel.yaml}
+            - {name: MIDJOURNEY_DESKTOP_GEOMETRY, value: 1600x900}
+            - {name: MIDJOURNEY_MAX_ACTIVE_SLOTS, value: {{ $n | quote }}}
+            - {name: MIDJOURNEY_DEFAULT_PROXY, value: {{ .Values.proxy.defaultUrl | quote }}}
+            - {name: MIDJOURNEY_ALLOWED_PROXY_HOSTS, value: {{ .Values.proxy.allowedHosts | quote }}}
+            - {name: MIDJOURNEY_SCOPE_ID, value: {{ .Values.station.scopeId | quote }}}
+            - {name: MIDJOURNEY_EXECUTION_URL, value: "http://midjourney-channel.{{ .Release.Namespace }}.svc.cluster.local:8000"}
+            - {name: ETCD_ENDPOINT, value: {{ .Values.etcdUrl | quote }}}
+            - name: MIDJOURNEY_FIRST_VALIDATION_JSON
+              value: {{ if .Values.firstValidation }}{{ .Values.firstValidation | toJson | quote }}{{ else }}""{{ end }}
+            - name: MIDJOURNEY_INSTANCE_ID
+              valueFrom:
+                fieldRef: {fieldPath: metadata.uid}
+            - name: MIDJOURNEY_INTERNAL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.binding }}
+                  key: internal-token
+            - name: MIDJOURNEY_ORGANIZATION_ID
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.binding }}
+                  key: organization-id
+            - name: MIDJOURNEY_MANAGEMENT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.management }}
+                  key: token
+            - name: STATION_APP_MIDJOURNEY_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.runtime }}
+                  key: token
+            - name: ETCD_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.etcd }}
+                  key: username
+            - name: ETCD_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.etcd }}
+                  key: password
+          readinessProbe:
+            httpGet: {path: /health, port: execution}
+            initialDelaySeconds: 10
+          livenessProbe:
+            httpGet: {path: /health, port: execution}
+            initialDelaySeconds: 30
+          resources:
+            requests:
+              cpu: {{ add 1000 (mul 250 $n) | printf "%dm" | quote }}
+              memory: {{ add 1024 (mul 768 $n) | printf "%dMi" | quote }}
+            limits:
+              cpu: {{ add 2 $n | quote }}
+              memory: {{ add 1024 (mul 1024 $n) | printf "%dMi" | quote }}
+          volumeMounts:
+            - {name: data, mountPath: /data/midjourney}
+            - {name: shm, mountPath: /dev/shm}
+            - {name: runtime, mountPath: /run/midjourney}
+            - {name: channel, mountPath: /etc/verdantflare, readOnly: true}
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.existingClaim }}
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: {{ mul 512 $n | printf "%dMi" | quote }}
+        - name: runtime
+          emptyDir: {sizeLimit: 64Mi}
+        - name: channel
+          configMap: {name: midjourney-channel-metadata}

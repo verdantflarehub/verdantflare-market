@@ -1,0 +1,28 @@
+image:
+  repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+  tag: midjourney-v0.1.0
+  pullPolicy: IfNotPresent
+slots:
+  maxActive: 4
+nodeSelector: {}
+station:
+  scopeId: ""
+proxy:
+  defaultUrl: http://openclash.openclash.svc.cluster.local:1082
+  allowedHosts: openclash.openclash.svc.cluster.local
+  namespace: openclash
+  portStart: 1080
+  portEnd: 1099
+etcdUrl: http://etcd.verdantflare-station.svc.cluster.local:2379
+firstValidation: {}
+secrets:
+  binding: midjourney-binding
+  management: midjourney-management-access
+  runtime: midjourney-runtime-access
+  etcd: etcd-client-midjourney
+storage:
+  create: true
+  existingClaim: midjourney
+  storageClassName: local-nvme
+  volumeName: ""
+  size: 20Gi
