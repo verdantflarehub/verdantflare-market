@@ -2,7 +2,7 @@ apiVersion: v2
 name: photocraft
 description: PhotoCraft MCP：独立纯 CPU 非破坏性电影级后处理引擎、8 项公开工具与分层 .psd 工程服务。
 type: application
-version: 0.1.1
+version: 0.1.2
 appVersion: 0.1.1
 annotations:
   verdantflare.com/app-id: photocraft
