@@ -1,12 +1,17 @@
+appId: midjourney
+appVersion: "0.1.1"
+namespace: verdantflare-app
+workloadName: midjourney-channel
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: midjourney-v0.1.0
+  tag: midjourney-v0.1.1
   pullPolicy: Always
 slots:
   maxActive: 4
-nodeSelector: {}
+nodeSelector:
+  kubernetes.io/hostname: verdentflare-5090
 station:
-  scopeId: ""
+  scopeId: 01a0fae2-dbb6-700e-bcf7-99a39c757706
   stationId: ""
   organizationId: ""
   installationId: ""
