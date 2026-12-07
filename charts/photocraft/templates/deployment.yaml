@@ -72,6 +72,12 @@ spec:
                   name: etcd-client-photocraft
                   key: active-password
                   optional: true
+            - name: PHOTOCRAFT_INTERNAL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: studio-photocraft-access
+                  key: service-token
+                  optional: true
             - name: PHOTOCRAFT_PROJECT_URL
               value: {{ (dig "projectServiceUrl" "https://studio-project.verdantflare-station.svc.cluster.local:8095" (.Values.services | default dict)) | quote }}
             - name: PHOTOCRAFT_MCP_ADVERTISE_URL
