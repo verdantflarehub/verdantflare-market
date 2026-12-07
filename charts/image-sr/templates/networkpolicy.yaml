@@ -1,0 +1,27 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Values.workloadName }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Values.workloadName }}
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ .Values.networkPolicy.clientName }}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: verdantflare-station
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: station-runtime
+      ports:
+        - protocol: TCP
+          port: 8080
+{{- end }}

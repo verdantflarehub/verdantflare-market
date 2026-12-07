@@ -1,0 +1,127 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.workloadName | default "image-sr" }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/part-of: verdantflare-image
+    app.kubernetes.io/name: {{ .Values.workloadName | default "image-sr" }}
+    app.kubernetes.io/version: {{ .Values.appVersion | default .Chart.AppVersion | quote }}
+    app.kubernetes.io/component: worker
+    apps.verdantflare.com/managed: 'true'
+    apps.verdantflare.com/group: image
+  annotations:
+    apps.verdantflare.com/display-name: Kandinsky ImageSR 2.0
+    apps.verdantflare.com/models: Kandinsky ImageSR 2.0
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- if .Values.station }}
+    {{- if .Values.station.stationId }}
+    station.verdantflare.com/station-id: {{ .Values.station.stationId | quote }}
+    {{- end }}
+    {{- if .Values.station.organizationId }}
+    station.verdantflare.com/organization-id: {{ .Values.station.organizationId | quote }}
+    {{- end }}
+    {{- if .Values.station.installationId }}
+    station.verdantflare.com/installation-id: {{ .Values.station.installationId | quote }}
+    {{- end }}
+    {{- if .Values.station.templateHash }}
+    station.verdantflare.com/template-hash: {{ .Values.station.templateHash | quote }}
+    {{- end }}
+    {{- end }}
+spec:
+  replicas: {{ .Values.replicas }}
+  strategy:
+    type: Recreate
+  progressDeadlineSeconds: 1800
+  selector:
+    matchLabels: &selectorLabels
+      app.kubernetes.io/name: {{ .Values.workloadName | default "image-sr" }}
+  template:
+    metadata:
+      labels:
+        <<: *selectorLabels
+        app.kubernetes.io/part-of: verdantflare-image
+        verdantflare.io/gpu-residency-target: 'true'
+    spec:
+      automountServiceAccountToken: false
+      {{- with .Values.runtimeClassName }}
+      runtimeClassName: {{ . | quote }}
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: image-sr
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+            - name: CONTAINER_ID
+              value: pod-$(POD_UID)-runtime
+            - name: VF_GPU_GUARD_STATE_PATH
+              value: /data/projects/.image_sr_gpu_guard_state.json
+            - name: IMAGE_GPU_GRANT_POLICY
+              value: require
+            - name: IMAGE_SR_MODEL_ROOT
+              value: /models/image-sr/kandinsky-imagesr-2.0
+            - name: IMAGE_SR_RECEIPTS_DB
+              value: /data/projects/image/.image-sr-receipts.db
+            - name: IMAGE_SR_BACKEND
+              value: kandinsky
+            - name: IMAGE_SR_DEVICE
+              value: cuda
+            - name: IMAGE_SR_DTYPE
+              value: bfloat16
+            - name: IMAGE_SR_TIMEOUT
+              value: "120"
+            - name: IMAGE_SR_STARTUP_TIMEOUT
+              value: "180"
+            - name: IMAGE_SR_MAX_OUTPUT_PIXELS
+              value: "40000000"
+            - name: IMAGE_RUNTIME_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: image-mcp-gpu-scheduler-auth
+                  key: token
+                  optional: true
+          resources:
+            limits:
+              nvidia.com/gpu: "1"
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: http
+            periodSeconds: 15
+            failureThreshold: 3
+          volumeMounts:
+            - name: models
+              mountPath: /models/image-sr
+              readOnly: true
+            - name: projects
+              mountPath: /data/projects
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.modelsClaim | quote }}
+        - name: projects
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.projectsClaim | quote }}
