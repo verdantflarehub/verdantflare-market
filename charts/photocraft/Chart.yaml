@@ -2,11 +2,11 @@ apiVersion: v2
 name: photocraft
 description: PhotoCraft MCP：独立纯 CPU 非破坏性电影级后处理引擎、8 项公开工具与分层 .psd 工程服务。
 type: application
-version: 0.1.4
-appVersion: 0.1.2
+version: 0.1.5
+appVersion: 0.1.3
 annotations:
   verdantflare.com/app-id: photocraft
   verdantflare.com/dependencies: '[{"appId":"project","versionRange":">=0.1.0"}]'
   verdantflare.com/capabilities: '["photocraft.document.inspect","photocraft.operation.get","photocraft.portrait_retouch","photocraft.color_grade","photocraft.apply_sfx_makeup","photocraft.add_atmosphere","photocraft.composite_patch","photocraft.export_review"]'
   verdantflare.com/models: '["depth_anything_v2_small_fp16","birefnet_portrait_fp16","sam2.1_hiera_tiny_fp16","mediapipe_selfie_multiclass","mediapipe_face_landmarker","mediapipe_pose_landmarker_lite","mediapipe_hand_landmarker"]'
-  verdantflare.com/images: '[{"component":"app","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:photocraft-v0.1.2"}]'
+  verdantflare.com/images: '[{"component":"app","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:photocraft-v0.1.3"}]'
