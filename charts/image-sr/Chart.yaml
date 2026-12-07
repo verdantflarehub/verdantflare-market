@@ -2,8 +2,8 @@ apiVersion: v2
 name: image-sr
 description: Kandinsky ImageSR 2.0 super-resolution worker
 type: application
-version: 0.1.1
-appVersion: "0.1.1"
+version: 0.1.2
+appVersion: "0.1.2"
 annotations:
   verdantflare.com/models: '["Kandinsky ImageSR 2.0"]'
   verdantflare.com/capabilities: '["image.upscale"]'
