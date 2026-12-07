@@ -117,11 +117,14 @@ spec:
             initialDelaySeconds: 30
           resources:
             requests:
-              cpu: {{ add 1000 (mul 250 $n) | printf "%dm" | quote }}
-              memory: {{ add 1024 (mul 768 $n) | printf "%dMi" | quote }}
+              {{- $cpuReq := add 1000 (mul 250 $n) }}
+              {{- $memReq := add 1024 (mul 768 $n) }}
+              {{- $memLim := add 1024 (mul 1024 $n) }}
+              cpu: {{ if eq (mod $cpuReq 1000) 0 }}{{ div $cpuReq 1000 | quote }}{{ else }}{{ printf "%dm" $cpuReq | quote }}{{ end }}
+              memory: {{ if eq (mod $memReq 1024) 0 }}{{ printf "%dGi" (div $memReq 1024) | quote }}{{ else }}{{ printf "%dMi" $memReq | quote }}{{ end }}
             limits:
               cpu: {{ add 2 $n | quote }}
-              memory: {{ add 1024 (mul 1024 $n) | printf "%dMi" | quote }}
+              memory: {{ if eq (mod $memLim 1024) 0 }}{{ printf "%dGi" (div $memLim 1024) | quote }}{{ else }}{{ printf "%dMi" $memLim | quote }}{{ end }}
           volumeMounts:
             - {name: data, mountPath: /data/midjourney}
             - {name: shm, mountPath: /dev/shm}
@@ -134,7 +137,8 @@ spec:
         - name: shm
           emptyDir:
             medium: Memory
-            sizeLimit: {{ mul 512 $n | printf "%dMi" | quote }}
+            {{- $shm := mul 512 $n }}
+            sizeLimit: {{ if eq (mod $shm 1024) 0 }}{{ printf "%dGi" (div $shm 1024) | quote }}{{ else }}{{ printf "%dMi" $shm | quote }}{{ end }}
         - name: runtime
           emptyDir: {sizeLimit: 64Mi}
         - name: channel
