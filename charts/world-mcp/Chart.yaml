@@ -2,11 +2,11 @@ apiVersion: v2
 name: world-mcp
 description: World MCP：3D 场景重建作业唯一所有者、MCP 工具、看板与 GPU 调度入口。
 type: application
-version: 0.1.10
-appVersion: 0.1.10
+version: 0.1.12
+appVersion: 0.1.12
 annotations:
   verdantflare.com/app-id: world-mcp
   verdantflare.com/dependencies: '[{"appId":"project","versionRange":">=0.1.0"}]'
   verdantflare.com/capabilities: '["world.reconstruct","world.job_status","world.job_cancel","world.job_result","world.publish"]'
   verdantflare.com/models: '[]'
-  verdantflare.com/images: '[{"component":"app","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-mcp-v0.1.10"}]'
+  verdantflare.com/images: '[{"component":"app","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-mcp-v0.1.12"}]'
