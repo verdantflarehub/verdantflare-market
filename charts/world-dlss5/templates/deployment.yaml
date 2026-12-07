@@ -41,6 +41,8 @@ spec:
     type: Recreate
   template:
     metadata:
+      annotations:
+        checksum/daemon-config: {{ include (print $.Template.BasePath "/daemon-configmap.yaml") . | sha256sum }}
       labels:
         app.kubernetes.io/name: world-dlss5
         app.kubernetes.io/part-of: verdantflare-world
@@ -65,6 +67,8 @@ spec:
               value: {{ (dig "daemonPort" "19502" (.Values.runtime | default dict)) | quote }}
             - name: REQUIRE_STATION_LEASE
               value: {{ (dig "requireStationLease" "1" (.Values.runtime | default dict)) | quote }}
+            - name: DLSS5_SIDECAR_ENABLED
+              value: {{ if (dig "enabled" true (.Values.sidecar | default dict)) }}"1"{{ else }}"0"{{ end }}
             - name: POD_UID
               valueFrom:
                 fieldRef:
@@ -105,13 +109,42 @@ spec:
               name: shared-memory
         {{- if (dig "enabled" true (.Values.sidecar | default dict)) }}
         - name: dlss5-nr
-          image: {{ printf "%s:%s" (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.sidecar | default dict)) (dig "image" "tag" "dlss5-nr-v0.1.0" (.Values.sidecar | default dict)) | quote }}
+          image: {{ printf "%s:%s" (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.sidecar | default dict)) (dig "image" "tag" "dlss5-nr-0.1.2" (.Values.sidecar | default dict)) | quote }}
           imagePullPolicy: {{ (dig "image" "pullPolicy" "Always" (.Values.sidecar | default dict)) | quote }}
+          command:
+            - /bin/sh
+            - -c
+            - |
+              mkdir -p /work/runtime /work/srbin
+              DLL=$(find /host_data/models/dlss5-nr -maxdepth 3 -name "nvngx_dlssnr.dll" 2>/dev/null | head -n 1)
+              if [ -n "$DLL" ]; then
+                cp -f "$DLL" /work/runtime/nvngx_dlssnr.dll
+                echo "[dlss5-nr] staged runtime DLL from $DLL"
+              fi
+              /work/setup_prefix.sh /work/pfx
+              mkdir -p /work/out /work/home
+              rm -f /tmp/.X99-lock
+              Xvfb :99 -noreset -screen 0 1280x720x24 -nolisten tcp >/tmp/xvfb.log 2>&1 &
+              sleep 1
+              DAEMON_EXE=$(find /host_data/models/dlss5-nr -maxdepth 3 -name "dlss5_stream_daemon.exe" 2>/dev/null | head -n 1)
+              if [ -n "$DAEMON_EXE" ]; then
+                cp -f "$DAEMON_EXE" /work/srbin/dlss5_stream_daemon.exe
+                echo "[dlss5-nr] launching native dlss5_stream_daemon.exe on 127.0.0.1:19502"
+                export DISPLAY=:99 WINEPREFIX=/work/pfx HOME=/work/home WINEDEBUG=-all
+                export WINEDLLOVERRIDES="vulkan-1=n,b;nvapi64=n,b;dxgi=n,b;d3d11=n,b;d3d12=n,b;nvcuda=n,b"
+                export DXVK_ENABLE_NVAPI=1 GATE_W=1344 GATE_H=768 DAEMON_PORT=19502
+                exec /opt/proton_files/bin/wine /work/srbin/dlss5_stream_daemon.exe
+              fi
+              exec python3 /opt/dlss5-daemon/dlss5_daemon.py
           env:
             - name: DLSS5_LISTEN_HOST
               value: "127.0.0.1"
             - name: DLSS5_LISTEN_PORT
               value: {{ (dig "daemonPort" "19502" (.Values.runtime | default dict)) | quote }}
+            - name: NVIDIA_DRIVER_CAPABILITIES
+              value: "all"
+            - name: NVIDIA_VISIBLE_DEVICES
+              value: "all"
           resources:
             limits:
               nvidia.com/gpu: '1'
@@ -120,6 +153,15 @@ spec:
           volumeMounts:
             - mountPath: /dev/shm
               name: shared-memory
+            - mountPath: /opt/dlss5-daemon
+              name: dlss5-daemon-script
+              readOnly: true
+            - mountPath: /host_data/models/dlss5-nr
+              name: dlss5-nr-runtime
+              readOnly: true
+            - mountPath: /usr/lib/x86_64-linux-gnu/nvidia/wine
+              name: nvidia-wine-libs
+              readOnly: true
         {{- end }}
       dnsPolicy: ClusterFirst
       {{- with .Values.nodeSelector }}
@@ -136,3 +178,17 @@ spec:
           emptyDir:
             medium: Memory
             sizeLimit: 8Gi
+        {{- if (dig "enabled" true (.Values.sidecar | default dict)) }}
+        - name: dlss5-daemon-script
+          configMap:
+            name: world-dlss5-daemon
+            defaultMode: 0755
+        - name: dlss5-nr-runtime
+          hostPath:
+            path: /data/models/dlss5-nr
+            type: Directory
+        - name: nvidia-wine-libs
+          hostPath:
+            path: /usr/lib/x86_64-linux-gnu/nvidia/wine
+            type: Directory
+        {{- end }}

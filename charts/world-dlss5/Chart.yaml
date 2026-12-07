@@ -2,8 +2,8 @@ apiVersion: v2
 name: world-dlss5
 description: RTX 5090 DLSS 5 (honest_tench) Sim2Real 停帧与 6-Cam BEV 增强模型服务（路线 C · 仅展示用途）：默认零副本，按需由 World MCP 经 GPU 调度拉起，无看板。
 type: application
-version: 0.1.0
-appVersion: 0.1.0
+version: 0.1.1
+appVersion: 0.1.2
 annotations:
   verdantflare.com/app-id: world-dlss5
   verdantflare.com/dependencies: '[{"appId":"world-mcp","versionRange":">=0.1.10"}]'
