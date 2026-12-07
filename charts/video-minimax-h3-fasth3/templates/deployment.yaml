@@ -71,7 +71,7 @@ spec:
         - name: FASTH3_MIN_FREE_VRAM_MIB
           value: {{ (dig "minFreeVramMib" "28672" (.Values.runtime | default dict)) | quote }}
         - name: FASTH3_RUNTIME_VERSION
-          value: {{ printf "video-minimax-h3-fasth3-v%s" (.Values.appVersion | default "0.1.0") | quote }}
+          value: {{ .Values.image.tag | default (printf "video-minimax-h3-fasth3-v%s" (.Values.appVersion | default .Chart.AppVersion)) | quote }}
         - name: FASTH3_RUNTIME_TOKEN
           valueFrom:
             secretKeyRef:
