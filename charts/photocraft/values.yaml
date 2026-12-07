@@ -1,5 +1,5 @@
 appId: photocraft
-appVersion: 0.1.4
+appVersion: 0.1.5
 namespace: verdantflare-app
 workloadName: photocraft-mcp-server
 station:
@@ -9,7 +9,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: photocraft-v0.1.4
+  tag: photocraft-v0.1.5
   pullPolicy: Always
 replicas: 1
 resources:
@@ -20,7 +20,7 @@ resources:
     cpu: '4'
     memory: 8Gi
 storage:
-  usePvc: false
+  usePvc: true
   modelsReadOnlyPvc: photocraft-models-ro
   assetsReadOnlyPvc: photocraft-assets-ro
   dataPvc: photocraft-data
@@ -29,6 +29,6 @@ services:
   etcdEnable: 'true'
   artifactUrl: https://artifact.verdantflare-station.svc.cluster.local:8094
   etcdEndpoints: http://etcd.verdantflare-station.svc.cluster.local:2379
-  projectServiceUrl: https://studio-project.verdantflare-station.svc.cluster.local:8095
+  projectServiceUrl: https://app-project.verdantflare-app.svc.cluster.local:8443
   mcpAdvertiseUrl: http://photocraft-mcp-server.verdantflare-app.svc.cluster.local:8444/mcp
   healthAdvertiseUrl: http://photocraft-mcp-server.verdantflare-app.svc.cluster.local:8444/healthz

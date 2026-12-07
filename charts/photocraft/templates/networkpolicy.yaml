@@ -42,3 +42,10 @@ spec:
           port: 8094
         - protocol: TCP
           port: 2379
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: app-project
+      ports:
+        - protocol: TCP
+          port: 8443
