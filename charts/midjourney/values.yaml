@@ -1,12 +1,16 @@
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
   tag: midjourney-v0.1.0
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
 slots:
   maxActive: 4
 nodeSelector: {}
 station:
   scopeId: ""
+  stationId: ""
+  organizationId: ""
+  installationId: ""
+  templateHash: ""
 proxy:
   defaultUrl: http://openclash.openclash.svc.cluster.local:1082
   allowedHosts: openclash.openclash.svc.cluster.local
