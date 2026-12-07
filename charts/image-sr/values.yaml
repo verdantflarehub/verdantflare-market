@@ -1,0 +1,22 @@
+appId: image-sr
+appVersion: 0.1.1
+workloadName: image-sr
+replicas: 0
+station: {}
+image:
+  repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+  tag: image-sr-v0.1.1
+  pullPolicy: Always
+runtimeClassName: ''
+nodeSelector:
+  nvidia.com/gpu.present: "true"
+  nvidia.com/gpu.sharing-strategy: time-slicing
+storage:
+  create: false
+  storageClassName: local-nvme
+  modelsClaim: models-image-sr
+  modelsSize: 30Gi
+  projectsClaim: image-projects
+networkPolicy:
+  enabled: true
+  clientName: image-mcp-server
