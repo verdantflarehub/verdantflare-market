@@ -74,8 +74,10 @@ spec:
             - {name: MIDJOURNEY_SCOPE_ID, value: {{ .Values.station.scopeId | quote }}}
             - {name: MIDJOURNEY_EXECUTION_URL, value: "http://midjourney-channel.{{ .Release.Namespace }}.svc.cluster.local:8000"}
             - {name: ETCD_ENDPOINT, value: {{ .Values.etcdUrl | quote }}}
+            {{- if .Values.firstValidation }}
             - name: MIDJOURNEY_FIRST_VALIDATION_JSON
-              value: {{ if .Values.firstValidation }}{{ .Values.firstValidation | toJson | quote }}{{ else }}""{{ end }}
+              value: {{ .Values.firstValidation | toJson | quote }}
+            {{- end }}
             - name: MIDJOURNEY_INSTANCE_ID
               valueFrom:
                 fieldRef: {fieldPath: metadata.uid}
