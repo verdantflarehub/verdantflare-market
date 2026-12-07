@@ -51,12 +51,7 @@ spec:
       containers:
       - env:
         - name: SERVICE_VERSION
-          {{- if .Values.station.recoveryBaselineId }}
-          {{/* Image reads IMAGE_MCP_SERVICE_VERSION from the image. Keep the retired value for the protected migration from the 0.2.75 Pod template. */}}
-          value: "v0.2.75"
-          {{- else }}
           value: {{ printf "v%s" (.Values.appVersion | default .Chart.AppVersion) | quote }}
-          {{- end }}
         - name: MOSS_SCENE_EDIT_ENABLED
           value: {{ .Values.mossSceneEditEnabled | quote }}
         - name: MOSS_IMAGE_API_URL
