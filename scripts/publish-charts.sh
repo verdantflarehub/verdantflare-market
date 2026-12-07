@@ -19,6 +19,7 @@ DEFAULT_STATION_CHARTS=(
   image-face-fusion
   image-mcp
   image-moss
+  image-sr
   music-mcp
   network
   project
