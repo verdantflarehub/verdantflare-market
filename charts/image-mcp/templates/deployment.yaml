@@ -193,11 +193,11 @@ spec:
               key: IMAGE_GOOGLE_CHANNEL_TOKEN
               name: image-channel-authority
         - name: IMAGE_MIDJOURNEY_CHANNEL_URL
-          value: {{ .Values.services.midjourneyChannelUrl | quote }}
+          value: {{ (dig "midjourneyChannelUrl" (printf "http://midjourney-channel.%s.svc.cluster.local:8000" .Release.Namespace) (.Values.services | default dict)) | quote }}
         - name: MIDJOURNEY_IMAGE_MAX_CONCURRENCY
-          value: {{ .Values.midjourney.maxConcurrency | quote }}
+          value: {{ (dig "maxConcurrency" 4 (.Values.midjourney | default dict)) | quote }}
         - name: IMAGE_CHANNEL_FIRST_VALIDATION_JSON
-          value: {{ if .Values.midjourney.firstValidation }}{{ .Values.midjourney.firstValidation | toJson | quote }}{{ else }}""{{ end }}
+          value: {{ $fv := dig "firstValidation" dict (.Values.midjourney | default dict) }}{{ if $fv }}{{ $fv | toJson | quote }}{{ else }}""{{ end }}
         - name: IMAGE_MIDJOURNEY_ORGANIZATION_ID
           valueFrom:
             secretKeyRef:
