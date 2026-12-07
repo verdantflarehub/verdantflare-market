@@ -78,8 +78,20 @@ spec:
                   name: studio-photocraft-access
                   key: service-token
                   optional: true
+            - name: PHOTOCRAFT_PROJECT_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: studio-project-artifact-gateway
+                  key: STUDIO_PROJECT_SERVICE_TOKEN
+                  optional: true
+            - name: PHOTOCRAFT_ARTIFACT_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: studio-project-artifact-gateway
+                  key: STUDIO_ARTIFACT_SERVICE_TOKEN
+                  optional: true
             - name: PHOTOCRAFT_PROJECT_URL
-              value: {{ (dig "projectServiceUrl" "https://studio-project.verdantflare-station.svc.cluster.local:8095" (.Values.services | default dict)) | quote }}
+              value: {{ (dig "projectServiceUrl" "https://app-project.verdantflare-app.svc.cluster.local:8443" (.Values.services | default dict)) | quote }}
             - name: PHOTOCRAFT_MCP_ADVERTISE_URL
               value: {{ (dig "mcpAdvertiseUrl" "http://photocraft-mcp-server.verdantflare-app.svc.cluster.local:8444/mcp" (.Values.services | default dict)) | quote }}
             - name: PHOTOCRAFT_HEALTH_ADVERTISE_URL
