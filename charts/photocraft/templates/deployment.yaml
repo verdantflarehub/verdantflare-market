@@ -81,8 +81,8 @@ spec:
             - name: PHOTOCRAFT_PROJECT_SERVICE_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: studio-project-artifact-gateway
-                  key: STUDIO_PROJECT_SERVICE_TOKEN
+                  name: app-project-secret
+                  key: PROJECT_SERVICE_TOKEN
                   optional: true
             - name: PHOTOCRAFT_ARTIFACT_SERVICE_TOKEN
               valueFrom:
