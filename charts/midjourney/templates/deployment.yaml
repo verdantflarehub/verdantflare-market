@@ -8,8 +8,25 @@ kind: Deployment
 metadata:
   name: midjourney-channel
   namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: midjourney-channel
+    apps.verdantflare.com/managed: "true"
   annotations:
     station.verdantflare.com/app-id: midjourney
+    {{- if .Values.station }}
+    {{- if .Values.station.stationId }}
+    station.verdantflare.com/station-id: {{ .Values.station.stationId | quote }}
+    {{- end }}
+    {{- if .Values.station.organizationId }}
+    station.verdantflare.com/organization-id: {{ .Values.station.organizationId | quote }}
+    {{- end }}
+    {{- if .Values.station.installationId }}
+    station.verdantflare.com/installation-id: {{ .Values.station.installationId | quote }}
+    {{- end }}
+    {{- if .Values.station.templateHash }}
+    station.verdantflare.com/template-hash: {{ .Values.station.templateHash | quote }}
+    {{- end }}
+    {{- end }}
 spec:
   replicas: 1
   strategy:
