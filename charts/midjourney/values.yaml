@@ -1,5 +1,5 @@
 appId: midjourney
-appVersion: "0.1.7"
+appVersion: "0.1.8"
 namespace: verdantflare-app
 workloadName: midjourney-channel
 image:
