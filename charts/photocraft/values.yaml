@@ -1,5 +1,5 @@
 appId: photocraft
-appVersion: 0.1.8
+appVersion: 0.1.9
 namespace: verdantflare-app
 workloadName: photocraft-mcp-server
 station:
@@ -9,7 +9,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: photocraft-v0.1.8
+  tag: photocraft-v0.1.9
   pullPolicy: Always
 replicas: 1
 resources:
