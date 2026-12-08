@@ -1,10 +1,10 @@
 appId: midjourney
-appVersion: "0.1.11"
+appVersion: "0.1.12"
 namespace: verdantflare-app
 workloadName: midjourney-channel
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: midjourney-v0.1.11
+  tag: midjourney-v0.1.12
   pullPolicy: Always
 slots:
   maxActive: 4
