@@ -2,12 +2,12 @@ apiVersion: v2
 name: midjourney
 description: Midjourney membership channel with isolated browser slots
 type: application
-version: 0.1.11
-appVersion: "0.1.10"
+version: 0.1.12
+appVersion: "0.1.11"
 annotations:
   verdantflare.com/app-id: midjourney
   verdantflare.com/logo-file: logo.svg
   verdantflare.com/channel-file: channel.yaml
   verdantflare.com/capabilities: '["midjourney.membership"]'
   verdantflare.com/models: '[]'
-  verdantflare.com/images: '[{"component":"gateway","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:midjourney-v0.1.10"}]'
+  verdantflare.com/images: '[{"component":"gateway","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:midjourney-v0.1.11"}]'
