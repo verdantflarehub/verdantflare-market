@@ -1,5 +1,5 @@
 {
-  "appApiPolicyRef": "project-character-bridge-v1",
+  "appApiPolicyRef": "project-character-cards-v1",
   "backend": {
     "origin": "https://app-project.verdantflare-app.svc.cluster.local:8443",
     "tokenEnv": "STUDIO_APP_PROJECT_TOKEN",
@@ -155,6 +155,13 @@
       "upstreamPath": "/api/v1/project/character_review",
       "maxBody": 1048576,
       "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/character_cards",
+      "upstreamPath": "/api/v1/project/character_cards",
+      "maxBody": 16384,
+      "timeoutSeconds": 15
     }
   ]
 }
