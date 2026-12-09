@@ -1,0 +1,34 @@
+{
+  "name": "retouch",
+  "image": "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:photocraft-v0.1.9",
+  "maxConcurrency": 1,
+  "requiresGPU": false,
+  "activeDeadlineSeconds": 600,
+  "ttlSecondsAfterFinished": 300,
+  "modelsReadOnlyMount": "/models",
+  "params": {
+    "project_id": {
+      "type": "string",
+      "required": true,
+      "maxLen": 128,
+      "envName": "PHOTOCRAFT_PROJECT_ID"
+    },
+    "input_artifact": {
+      "type": "artifact_id",
+      "required": true,
+      "envName": "PHOTOCRAFT_INPUT_ARTIFACT"
+    },
+    "operation": {
+      "type": "string",
+      "required": true,
+      "enum": ["portrait_retouch", "color_grade", "apply_sfx_makeup", "add_atmosphere", "composite_patch", "export_review"],
+      "envName": "PHOTOCRAFT_OPERATION"
+    },
+    "output_format": {
+      "type": "string",
+      "required": false,
+      "enum": ["png", "psd", "webp"],
+      "envName": "PHOTOCRAFT_OUTPUT_FORMAT"
+    }
+  }
+}
