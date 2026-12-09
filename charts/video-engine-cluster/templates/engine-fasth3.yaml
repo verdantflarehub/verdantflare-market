@@ -1,0 +1,259 @@
+{{- $cfg := (index .Values "video-minimax-h3-fasth3") | default dict }}
+{{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
+{{- $appId := (dig "appId" "" $cfg) | default .Values.appId | default .Chart.Name }}
+{{- $appVer := (dig "appVersion" "0.1.4" $cfg) }}
+{{- $imgRepo := (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" $cfg) }}
+{{- $imgTag := (dig "image" "tag" (printf "video-minimax-h3-fasth3-v%s" $appVer) $cfg) }}
+{{- $imgPull := (dig "image" "pullPolicy" "Always" $cfg) }}
+{{- $np := (dig "networkPolicy" dict $cfg) }}
+{{- $rt := (dig "runtime" dict $cfg) }}
+{{- $storage := (dig "storage" dict $cfg) }}
+{{- $channelYaml := "schemaVersion: 1\nappId: video-minimax-h3-fasth3\nproviderId: fasth3\ndisplayName: MiniMax H3 · FastH3\ncategory: local-channel\nversion: 0.1.0\nlogo: logo.svg\ncapabilities:\n- video.generate\nservice:\n  name: video-minimax-h3-fasth3\n  port: 8000\n" }}
+{{- if (dig "enabled" true $np) }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: video-minimax-h3-fasth3
+  namespace: {{ .Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: video-minimax-h3-fasth3
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ (dig "clientName" "video-mcp-server" $np) }}
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ (dig "operatorClientName" "video-engine-cluster-control" $np) }}
+              app.kubernetes.io/component: control-plane
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: verdantflare-station
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: station-runtime
+      ports:
+        - protocol: TCP
+          port: 8000
+---
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: video-minimax-h3-fasth3-metadata
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    station.verdantflare.com/app-id: {{ $appId | quote }}
+  labels:
+    app.kubernetes.io/name: video-minimax-h3-fasth3
+data:
+  channel.yaml: |
+{{- (trimSuffix "\n" $channelYaml) | nindent 4 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: video-minimax-h3-fasth3
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    station.verdantflare.com/app-id: {{ $appId | quote }}
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
+  labels:
+    app.kubernetes.io/name: video-minimax-h3-fasth3
+    app.kubernetes.io/part-of: verdantflare-video
+spec:
+  ports:
+  - name: http
+    port: 8000
+    protocol: TCP
+    targetPort: http
+  selector:
+    app.kubernetes.io/name: video-minimax-h3-fasth3
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: video-minimax-h3-fasth3
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    station.verdantflare.com/app-id: {{ $appId | quote }}
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
+  labels:
+    app.kubernetes.io/component: engine
+    app.kubernetes.io/name: video-minimax-h3-fasth3
+    app.kubernetes.io/part-of: verdantflare-video
+    app.kubernetes.io/version: {{ $appVer | quote }}
+    apps.verdantflare.com/brand: minimax
+    apps.verdantflare.com/group: video
+    apps.verdantflare.com/managed: 'true'
+    verdantflare.io/channel: fasth3
+    verdantflare.io/gpu-device: rtx-5090
+    verdantflare.io/route: h3-fasth3
+    verdantflare.ai/appcenter-service: "false"
+spec:
+  progressDeadlineSeconds: 600
+  replicas: {{ if kindIs "invalid" $cfg.replicas }}1{{ else }}{{ $cfg.replicas }}{{ end }}
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: video-minimax-h3-fasth3
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        checksum/channel-metadata: {{ sha256sum $channelYaml }}
+      labels:
+        app.kubernetes.io/name: video-minimax-h3-fasth3
+        app.kubernetes.io/part-of: verdantflare-video
+        verdantflare.io/channel: fasth3
+        verdantflare.io/gpu-device: rtx-5090
+        verdantflare.io/gpu-residency-target: 'true'
+        verdantflare.io/route: h3-fasth3
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: CHANNEL_METADATA_FILE
+          value: /etc/verdantflare/channel.yaml
+        - name: FASTH3_REFERENCE_BASE_URL
+          value: {{ (dig "referenceBaseUrl" "" $cfg) | default (printf "http://video-mcp-server.%s.svc.cluster.local:8000" .Release.Namespace) | quote }}
+        - name: FASTH3_MODEL_ROOT
+          value: /models/MiniMax-H3
+        - name: H3_BASE_MODEL_ROOT
+          value: /models/MiniMax-H3
+        - name: FASTH3_COMPONENT_MODEL_ROOT
+          value: /models/MiniMax-H3/singularity
+        - name: FASTH3_AUDIO_VAE_NAME
+          value: minimax_h3_audio_vae_fp32.safetensors
+        - name: FASTH3_TASK_ROOT
+          value: /data/projects/fasth3/tasks
+        - name: FASTH3_MIN_FREE_VRAM_MIB
+          value: {{ (dig "minFreeVramMib" "28672" $rt) | quote }}
+        - name: FASTH3_RUNTIME_VERSION
+          value: {{ $imgTag | quote }}
+        - name: FASTH3_RUNTIME_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: VIDEO_MCP_BEARER_TOKEN
+              name: video-mcp-auth
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: expandable_segments:True
+        - name: VIDEO_GPU_GRANT_POLICY
+          value: {{ (dig "gpuGrantPolicy" "permissive" $rt) | quote }}
+        - name: VF_GPU_GUARD_STATE_PATH
+          value: /data/projects/fasth3/.gpu_guard_state.json
+        - name: STATION_GPU_SCHEDULER_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: gpu-worker-residency-auth
+              key: token
+              optional: true
+        - name: POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        - name: CONTAINER_ID
+          value: pod-$(POD_UID)-runtime
+        image: "{{ $imgRepo }}:{{ $imgTag }}"
+        imagePullPolicy: {{ $imgPull }}
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /live
+            port: http
+            scheme: HTTP
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: runtime
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: http
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            nvidia.com/gpu: '1'
+          requests:
+            nvidia.com/gpu: '1'
+        startupProbe:
+          failureThreshold: 2880
+          httpGet:
+            path: /live
+            port: http
+            scheme: HTTP
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 5
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /models/MiniMax-H3
+          name: models
+          readOnly: true
+        - mountPath: /data/projects
+          name: projects
+        - mountPath: /etc/verdantflare/channel.yaml
+          name: channel-metadata
+          readOnly: true
+          subPath: channel.yaml
+        - mountPath: /dev/shm
+          name: shared-memory
+      dnsPolicy: ClusterFirst
+      nodeSelector:
+        kubernetes.io/hostname: verdentflare-5090
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: models
+        persistentVolumeClaim:
+          claimName: {{ (dig "existingClaim" "models-minimax-h3" $storage) }}
+      - name: projects
+        persistentVolumeClaim:
+          claimName: {{ (dig "projectsClaim" "video-projects" $storage) }}
+      - configMap:
+          name: video-minimax-h3-fasth3-metadata
+        name: channel-metadata
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 32Gi
+        name: shared-memory

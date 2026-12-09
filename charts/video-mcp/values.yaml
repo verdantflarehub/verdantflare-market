@@ -1,8 +1,15 @@
 appId: video-mcp
+etcd:
+  secretName: etcd-client-video
 channelDiscovery:
   etcdUrl: http://etcd.verdantflare-station.svc.cluster.local:2379
   scopeId: ""
-  allowUnverified: []
+  allowUnverified:
+    - higgsfield
+    - google-flow
+    - fal
+    - grok
+    - google
 appVersion: 0.17.124
 namespace: verdantflare-app
 workloadName: video-mcp-server
