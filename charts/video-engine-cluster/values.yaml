@@ -1,5 +1,5 @@
 appId: video-engine-cluster
-appVersion: "0.1.1"
+appVersion: "0.1.2"
 namespace: verdantflare-app
 station:
   stationId: ""

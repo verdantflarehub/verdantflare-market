@@ -221,7 +221,15 @@ spec:
         - name: ETCD_ENDPOINTS
           value: {{ (dig "etcdEndpoints" "http://etcd.verdantflare-station.svc.cluster.local:2379" (.Values.services | default dict)) | quote }}
         - name: CHANNEL_DISCOVERY_ETCD_URL
+          {{- if .Values.channelDiscovery.etcdUrl }}
           value: {{ .Values.channelDiscovery.etcdUrl | quote }}
+          {{- else }}
+          valueFrom:
+            secretKeyRef:
+              key: discovery-endpoint
+              name: {{ (dig "secretName" "etcd-client-video" (.Values.etcd | default dict)) | quote }}
+              optional: true
+          {{- end }}
         - name: CHANNEL_DISCOVERY_SCOPE_ID
           {{- if .Values.channelDiscovery.scopeId }}
           value: {{ .Values.channelDiscovery.scopeId | quote }}
