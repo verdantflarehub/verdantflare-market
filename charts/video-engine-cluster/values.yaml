@@ -1,5 +1,5 @@
 appId: video-engine-cluster
-appVersion: "0.1.3"
+appVersion: "0.1.4"
 namespace: verdantflare-app
 station:
   stationId: ""
@@ -12,10 +12,10 @@ global:
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: video-engine-cluster-control-v0.1.1
+    tag: video-engine-cluster-control-v0.1.4
     pullPolicy: IfNotPresent
-  runtimeUrl: http://station-runtime.verdantflare-station.svc:5056
-  gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc:5056
+  runtimeUrl: http://station-runtime.verdantflare-station.svc.cluster.local:5056
+  gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc.cluster.local:5056
   # MCP runtime self-registration (/verdantflare/mcp/services/video-engine-cluster);
   # credentials come from the Runtime-issued etcd-client-video-engine-cluster Secret.
   etcdEndpoints: http://etcd.verdantflare-station.svc.cluster.local:2379

@@ -1,6 +1,6 @@
 {
   "name": "retouch",
-  "image": "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:photocraft-v0.1.16",
+  "image": "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:photocraft-v0.1.17",
   "maxConcurrency": 1,
   "requiresGPU": false,
   "activeDeadlineSeconds": 600,

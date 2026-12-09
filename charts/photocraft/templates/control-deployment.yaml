@@ -60,7 +60,7 @@ spec:
         runAsUser: 65532
       containers:
         - name: control
-          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "photocraft-control-v0.2.1" (.Values.control | default dict)) }}"
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "photocraft-control-v0.2.2" (.Values.control | default dict)) }}"
           imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
           ports:
             - name: http
@@ -100,6 +100,16 @@ spec:
                   name: studio-photocraft-access
                   key: service-token
                   optional: true
+            - name: PHOTOCRAFT_PROJECT_URL
+              value: {{ (dig "projectServiceUrl" "https://app-project.verdantflare-app.svc.cluster.local:8443" (.Values.services | default dict)) | quote }}
+            - name: PHOTOCRAFT_PROJECT_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: app-project-secret
+                  key: PROJECT_SERVICE_TOKEN
+                  optional: true
+            - name: PHOTOCRAFT_JOB_TEMPLATE_IMAGE
+              value: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
             - name: STUDIO_APP_PHOTOCRAFT_TOKEN
               valueFrom:
                 secretKeyRef:
