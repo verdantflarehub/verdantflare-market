@@ -162,10 +162,10 @@ spec:
           requests:
             cpu: 250m
             memory: 1Gi
-            nvidia.com/gpu: 1
+            nvidia.com/gpu: '1'
           limits:
             memory: 16Gi
-            nvidia.com/gpu: 1
+            nvidia.com/gpu: '1'
         startupProbe:
           httpGet:
             path: /health
