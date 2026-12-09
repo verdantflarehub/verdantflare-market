@@ -42,10 +42,6 @@ spec:
           port: 8094
         - protocol: TCP
           port: 2379
-        - protocol: TCP
-          port: 5432
-        - protocol: TCP
-          port: 5056
     - to:
         - podSelector:
             matchLabels:
