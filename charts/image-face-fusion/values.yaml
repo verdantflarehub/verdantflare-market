@@ -1,7 +1,13 @@
 appId: image-face-fusion
 appVersion: 0.2.6
 workloadName: image-face-fusion
+replicas: 0
 station: {}
+control:
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: image-face-fusion-control-v0.2.0
+    pullPolicy: IfNotPresent
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
   tag: image-face-fusion-v0.2.6

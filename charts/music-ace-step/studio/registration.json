@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "appId": "music-ace-step",
+  "displayName": "Music ACE-Step 1.5",
+  "backend": {
+    "origin": "http://music-ace-step-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://music-ace-step-control.verdantflare-app.svc:8080/mcp",
+    "tools": ["acestep.generate"]
+  }
+}

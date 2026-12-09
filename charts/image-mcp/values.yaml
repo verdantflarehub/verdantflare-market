@@ -1,5 +1,5 @@
 appId: image-mcp
-appVersion: "0.2.108"
+appVersion: "0.2.109"
 namespace: verdantflare-app
 workloadName: image-mcp-server
 serviceAccount:
@@ -16,9 +16,13 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: image-mcp-server-v0.2.108
+  tag: image-mcp-server-v0.2.109
   pullPolicy: Always
 replicas: 1
+operators:
+  imageSrMcpUrl: http://image-sr-control.verdantflare-app.svc.cluster.local:8080/mcp
+  imageMossMcpUrl: http://image-moss-control.verdantflare-app.svc.cluster.local:8080/mcp
+  faceFusionMcpUrl: http://image-face-fusion-control.verdantflare-app.svc.cluster.local:8080/mcp
 services:
   etcdEndpoints: http://etcd.verdantflare-station.svc.cluster.local:2379
   artifactServiceUrl: https://artifact.verdantflare-station.svc.cluster.local:8094

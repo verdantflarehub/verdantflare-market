@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "appId": "image-sr",
+  "displayName": "Kandinsky ImageSR 2.0",
+  "backend": {
+    "origin": "http://image-sr-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://image-sr-control.verdantflare-app.svc:8080/mcp",
+    "tools": ["imagesr.upscale"]
+  }
+}

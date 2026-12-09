@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "appId": "video-engine-cluster",
+  "displayName": "视频引擎簇",
+  "backend": {
+    "origin": "http://video-engine-cluster-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://video-engine-cluster-control.verdantflare-app.svc:8080/mcp",
+    "tools": [
+      "videoh3.generate",
+      "videoh3.regenerate2k",
+      "videoh3.interpolate",
+      "videoh3.depth",
+      "videoh3.status"
+    ]
+  }
+}

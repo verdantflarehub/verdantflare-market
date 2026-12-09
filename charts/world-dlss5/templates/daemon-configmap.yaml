@@ -1,0 +1,133 @@
+{{- if (dig "enabled" true (.Values.sidecar | default dict)) }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: world-dlss5-daemon
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/component: engine
+    app.kubernetes.io/name: world-dlss5
+    app.kubernetes.io/part-of: verdantflare-world
+data:
+  dlss5_daemon.py: |
+    #!/usr/bin/env python3
+    """Loopback TCP daemon (127.0.0.1:19502) bridging world-dlss5 runtime to RTX 5090 DLSS 5 (honest_tench)."""
+    import os
+    import socket
+    import struct
+    import subprocess
+    import sys
+    import threading
+    import time
+    from pathlib import Path
+
+    HOST = os.environ.get("DLSS5_LISTEN_HOST", "127.0.0.1")
+    PORT = int(os.environ.get("DLSS5_LISTEN_PORT", "19502"))
+    W, H = 1344, 768
+    FRAME_BYTES = W * H * 4
+    FRAMES_DIR = Path("/work/frames")
+    LOCK = threading.Lock()
+
+    def recv_exact(conn: socket.socket, n: int) -> bytes:
+        buf = bytearray(n)
+        mv = memoryview(buf)
+        got = 0
+        while got < n:
+            chunk = conn.recv_into(mv[got:])
+            if chunk <= 0:
+                raise ConnectionError(f"short read: {got}/{n}")
+            got += chunk
+        return bytes(buf)
+
+    def run_passes(rgba: bytes, passes: int, preset: int, intensity: float, tone: float, structure: float) -> tuple[bytes, float]:
+        FRAMES_DIR.mkdir(parents=True, exist_ok=True)
+        for old in FRAMES_DIR.glob("*.raw"):
+            old.unlink(missing_ok=True)
+        in_file = FRAMES_DIR / "in_000001.raw"
+        out_file = FRAMES_DIR / "out_000001.raw"
+        in_file.write_bytes(rgba)
+
+        env = os.environ.copy()
+        env.update({
+            "DISPLAY": ":99",
+            "WINEPREFIX": "/work/pfx",
+            "HOME": "/work/home",
+            "WINEDEBUG": "-all",
+            "WINEDLLOVERRIDES": "vulkan-1=n,b;nvapi64=n,b;dxgi=n,b;d3d11=n,b;d3d12=n,b;nvcuda=n,b",
+            "DXVK_ENABLE_NVAPI": "1",
+            "GATE_W": str(W),
+            "GATE_H": str(H),
+            "GATE_NR_PRESET": str(preset),
+            "GATE_NR_INTENSITY": f"{intensity:.3f}",
+            "GATE_NR_TONE": f"{tone:.3f}",
+            "GATE_NR_STRUCTURE": f"{structure:.3f}",
+        })
+        t0 = time.perf_counter()
+        n_passes = max(1, min(passes, 4))
+        for p in range(1, n_passes + 1):
+            last_err = ""
+            ok = False
+            for attempt in range(1, 9):
+                out_file.unlink(missing_ok=True)
+                res = subprocess.run(
+                    ["/opt/proton_files/bin/wine", "/work/srbin/nvngx.dll_gate4.exe", "film"],
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=60,
+                )
+                if res.returncode == 0 and out_file.is_file() and out_file.stat().st_size == FRAME_BYTES:
+                    ok = True
+                    break
+                last_err = f"attempt={attempt} rc={res.returncode} stderr={res.stderr[-250:]}"
+                time.sleep(0.1)
+            if not ok:
+                raise RuntimeError(f"nvngx.dll_gate4 pass {p} failed: {last_err}")
+            if p < n_passes:
+                in_file.write_bytes(out_file.read_bytes())
+        gpu_ms = (time.perf_counter() - t0) * 1000.0
+        out_bytes = out_file.read_bytes()
+        if len(out_bytes) != FRAME_BYTES:
+            raise RuntimeError(f"unexpected output size {len(out_bytes)} != {FRAME_BYTES}")
+        return out_bytes, gpu_ms
+
+    def handle_conn(conn: socket.socket):
+        try:
+            conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            first = conn.recv(20)
+            if not first:
+                return
+            while len(first) < 20:
+                chunk = conn.recv(20 - len(first))
+                if not chunk:
+                    raise ConnectionError(f"short header: {len(first)}/20")
+                first += chunk
+            passes, preset, intensity, tone, structure = struct.unpack("<IIfff", first)
+            rgba = recv_exact(conn, FRAME_BYTES)
+            with LOCK:
+                out_bytes, gpu_ms = run_passes(rgba, passes, preset, intensity, tone, structure)
+            conn.sendall(struct.pack("<fI", gpu_ms, 0))
+            conn.sendall(out_bytes)
+            print(f"[dlss5-daemon] ok passes={passes} gpu_ms={gpu_ms:.1f}", flush=True)
+        except Exception as exc:
+            print(f"[dlss5-daemon] error: {exc}", file=sys.stderr, flush=True)
+            try:
+                conn.sendall(struct.pack("<fI", 0.0, 1))
+            except Exception:
+                pass
+        finally:
+            conn.close()
+
+    def main():
+        srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        srv.bind((HOST, PORT))
+        srv.listen(8)
+        print(f"[dlss5-daemon] listening on {HOST}:{PORT} ({W}x{H} RGBA)", flush=True)
+        while True:
+            conn, _ = srv.accept()
+            threading.Thread(target=handle_conn, args=(conn,), daemon=True).start()
+
+    if __name__ == "__main__":
+        main()
+{{- end }}

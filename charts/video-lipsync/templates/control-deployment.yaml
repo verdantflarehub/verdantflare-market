@@ -1,0 +1,133 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: video-lipsync
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: video-lipsync-control
+    apps.verdantflare.com/managed: "true"
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: video-lipsync-control
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: video-lipsync-control
+    app.kubernetes.io/component: control-plane
+    app.kubernetes.io/part-of: verdantflare-video
+    apps.verdantflare.com/managed: "true"
+    apps.verdantflare.com/group: video
+  annotations:
+    verdantflare.ai/appcenter-service: "true"
+    apps.verdantflare.com/display-name: LatentSync 口型同步
+    station.verdantflare.com/app-id: video-lipsync
+    {{- $st := ((.Values.global).station | default .Values.station) }}
+    {{- if $st }}
+    {{- if $st.stationId }}
+    station.verdantflare.com/station-id: {{ $st.stationId | quote }}
+    {{- end }}
+    {{- if $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ $st.organizationId | quote }}
+    {{- end }}
+    {{- if $st.installationId }}
+    station.verdantflare.com/installation-id: {{ $st.installationId | quote }}
+    {{- end }}
+    {{- end }}
+spec:
+  replicas: 1
+  progressDeadlineSeconds: 180
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: video-lipsync-control
+      app.kubernetes.io/component: control-plane
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: video-lipsync-control
+        app.kubernetes.io/component: control-plane
+        verdantflare.ai/operator-db: "true"
+    spec:
+      serviceAccountName: video-lipsync
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+      containers:
+        - name: control
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "video-lipsync-control-v0.1.0" (.Values.control | default dict)) }}"
+          imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: VF_APP_ID
+              value: "video-lipsync"
+            - name: STATION_RUNTIME_URL
+              value: {{ (dig "runtimeUrl" "http://station-runtime.verdantflare-station.svc:5056" (.Values.control | default dict)) | quote }}
+            - name: STATION_GPU_SCHEDULER_URL
+              value: {{ (dig "gpuSchedulerUrl" "http://station-runtime.verdantflare-station.svc:5056" (.Values.control | default dict)) | quote }}
+            - name: OPERATOR_ENGINE_TOKEN_PATH
+              value: "/var/run/secrets/verdantflare/operator-engine/token"
+            - name: ARTIFACT_CONTENT_BASE
+              value: "/video/artifacts/"
+            - name: VIDEO_LIPSYNC_RUNTIME_URL
+              value: {{ printf "http://video-lipsync.%s.svc.cluster.local:8000" .Release.Namespace | quote }}
+          envFrom:
+            - secretRef:
+                name: video-lipsync-db-secret
+                optional: true
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 200m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: operator-engine-token
+              mountPath: /var/run/secrets/verdantflare/operator-engine
+              readOnly: true
+      volumes:
+        - name: operator-engine-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  audience: verdantflare-operator-engine
+                  expirationSeconds: 3600
+                  path: token
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: video-lipsync-control
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: video-lipsync-control
+    app.kubernetes.io/component: control-plane
+spec:
+  selector:
+    app.kubernetes.io/name: video-lipsync-control
+    app.kubernetes.io/component: control-plane
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

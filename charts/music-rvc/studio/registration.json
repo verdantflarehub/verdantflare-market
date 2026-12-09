@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "appId": "music-rvc",
+  "displayName": "Music RVC v2",
+  "backend": {
+    "origin": "http://music-rvc-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://music-rvc-control.verdantflare-app.svc:8080/mcp",
+    "tools": ["rvc.convert"]
+  }
+}

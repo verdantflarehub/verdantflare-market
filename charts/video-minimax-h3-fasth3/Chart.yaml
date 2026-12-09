@@ -2,9 +2,10 @@ apiVersion: v2
 name: video-minimax-h3-fasth3
 description: 本地 RTX 5090 参考驱动音视频生成主引擎：基于 FastH3 Omni NVFP4 QAD（8 NFE）为 Video MCP 提供 768p @ 24 FPS 生成能力。
 type: application
-version: 0.1.5
+version: 0.1.6
 appVersion: "0.1.4"
 annotations:
+  verdantflare.com/part-of: video-engine-cluster
   verdantflare.com/app-id: video-minimax-h3-fasth3
   verdantflare.com/logo-file: logo.svg
   verdantflare.com/channel-file: channel.yaml

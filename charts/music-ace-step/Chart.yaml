@@ -1,0 +1,11 @@
+apiVersion: v2
+name: music-ace-step
+description: ACE-Step 1.5 conditioned audio repaint and duet layer operator app
+type: application
+version: 0.2.0
+appVersion: "0.1.2"
+annotations:
+  verdantflare.com/app-id: music-ace-step
+  verdantflare.com/models: '["ACE-Step 1.5"]'
+  verdantflare.com/capabilities: '["acestep.generate", "music.redraw"]'
+  verdantflare.com/images: '[{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-ace-step-v0.1.2"}]'

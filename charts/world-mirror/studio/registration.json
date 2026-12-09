@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "appId": "world-mirror",
+  "displayName": "HY-WorldMirror 2.0",
+  "backend": {
+    "origin": "http://world-mirror-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://world-mirror-control.verdantflare-app.svc:8080/mcp",
+    "tools": ["worldmirror.reconstruct"]
+  }
+}

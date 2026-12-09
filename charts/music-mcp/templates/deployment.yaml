@@ -113,6 +113,18 @@ spec:
           value: {{ (dig "mixerUrl" (printf "http://music-audio-mixer.%s.svc.cluster.local:8000" .Release.Namespace) (.Values.services | default dict)) | quote }}
         - name: MUSIC_EDITOR_URL
           value: {{ (dig "musicEditorUrl" (printf "http://music-ace-step.%s.svc.cluster.local:8001" .Release.Namespace) (.Values.services | default dict)) | quote }}
+        {{- with .Values.operators }}
+        - name: MUSIC3_OPERATOR_MCP_URL
+          value: {{ .music3McpUrl | default "" | quote }}
+        - name: ACESTEP_OPERATOR_MCP_URL
+          value: {{ .acestepMcpUrl | default "" | quote }}
+        - name: UVR5_OPERATOR_MCP_URL
+          value: {{ .uvr5McpUrl | default "" | quote }}
+        - name: RVC_OPERATOR_MCP_URL
+          value: {{ .rvcMcpUrl | default "" | quote }}
+        - name: YUE2_OPERATOR_MCP_URL
+          value: {{ .yue2McpUrl | default "" | quote }}
+        {{- end }}
         - name: MUSIC_MCP_BEARER_TOKEN
           valueFrom:
             secretKeyRef:

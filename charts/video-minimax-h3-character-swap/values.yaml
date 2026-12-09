@@ -15,6 +15,7 @@ replicas: 0
 networkPolicy:
   enabled: true
   clientName: video-mcp-server
+  operatorClientName: video-minimax-h3-character-swap-control
 runtime:
   minFreeVramMib: "28672"
   artifactRoot: /data/projects/video
@@ -31,3 +32,10 @@ persistence:
   volumeName: ""
   size: 200Gi
 pvcs: []
+control:
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: h3-charswap-control-v0.1.0
+    pullPolicy: IfNotPresent
+  runtimeUrl: http://station-runtime.verdantflare-station.svc:5056
+  gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc:5056

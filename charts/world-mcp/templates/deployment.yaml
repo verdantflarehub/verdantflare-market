@@ -80,6 +80,14 @@ spec:
               value: {{ (dig "world3dgsUrl" "" (.Values.services | default dict)) | quote }}
             - name: WORLD_DLSS5_URL
               value: {{ (dig "worldDlss5Url" "" (.Values.services | default dict)) | quote }}
+            {{- with .Values.operators }}
+            - name: WORLDMIRROR_OPERATOR_MCP_URL
+              value: {{ .worldMirrorMcpUrl | default "" | quote }}
+            - name: WORLD3DGS_OPERATOR_MCP_URL
+              value: {{ .world3dgsMcpUrl | default "" | quote }}
+            - name: WORLDDLSS5_OPERATOR_MCP_URL
+              value: {{ .worldDlss5McpUrl | default "" | quote }}
+            {{- end }}
             - name: WORLD_MIRROR_NAMESPACE
               value: {{ .Release.Namespace | quote }}
             - name: WORLD_MCP_FREEZE_SUBMISSIONS

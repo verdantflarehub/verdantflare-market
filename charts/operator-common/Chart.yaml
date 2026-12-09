@@ -1,0 +1,5 @@
+apiVersion: v2
+name: operator-common
+description: Shared Helm library chart for VerdantFlare Operator Apps (zero K8s RBAC lightweight CPU control plane + inference annotation helpers)
+type: library
+version: 0.1.0

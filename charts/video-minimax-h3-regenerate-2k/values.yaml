@@ -15,6 +15,7 @@ replicas: 0
 networkPolicy:
   enabled: true
   clientName: video-mcp-server
+  operatorClientName: video-engine-cluster-control
 runtime:
   minFreeVramMib: "26624"
   artifactRoot: /data/projects/video

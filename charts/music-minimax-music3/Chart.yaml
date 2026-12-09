@@ -1,0 +1,11 @@
+apiVersion: v2
+name: music-minimax-music3
+description: MiniMax Music 3 full-song generation operator app (2-GPU lease + Chengdu cross-cluster bridge)
+type: application
+version: 0.2.0
+appVersion: "0.1.6"
+annotations:
+  verdantflare.com/app-id: music-minimax-music3
+  verdantflare.com/models: '["MiniMax Music 3"]'
+  verdantflare.com/capabilities: '["music3.generate", "music.generate"]'
+  verdantflare.com/images: '[{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-minimax-music3-v0.1.6"}]'

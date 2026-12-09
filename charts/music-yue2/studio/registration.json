@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "appId": "music-yue2",
+  "displayName": "Music YuE2",
+  "backend": {
+    "origin": "http://music-yue2-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://music-yue2-control.verdantflare-app.svc:8080/mcp",
+    "tools": ["yue2.generate"]
+  }
+}

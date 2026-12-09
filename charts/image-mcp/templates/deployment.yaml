@@ -241,6 +241,14 @@ spec:
           value: http://image-sr.verdantflare-app.svc.cluster.local:8080
         - name: IMAGE_SR_ENABLED
           value: "true"
+        {{- with .Values.operators }}
+        - name: IMAGESR_OPERATOR_MCP_URL
+          value: {{ .imageSrMcpUrl | default "" | quote }}
+        - name: IMAGEMOSS_OPERATOR_MCP_URL
+          value: {{ .imageMossMcpUrl | default "" | quote }}
+        - name: FACEFUSION_OPERATOR_MCP_URL
+          value: {{ .faceFusionMcpUrl | default "" | quote }}
+        {{- end }}
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
         imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" }}
         livenessProbe:

@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.workloadName | default "music-minimax-music3" }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/part-of: verdantflare-music
+    app.kubernetes.io/name: {{ .Values.workloadName | default "music-minimax-music3" }}
+    app.kubernetes.io/component: worker
+    apps.verdantflare.com/managed: "true"
+    apps.verdantflare.com/group: music
+    apps.verdantflare.com/brand: minimax
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    apps.verdantflare.com/display-name: MiniMax Music 3
+    apps.verdantflare.com/models: MiniMax Music 3
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+spec:
+  replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}
+  progressDeadlineSeconds: 3600
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Values.workloadName | default "music-minimax-music3" }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/part-of: verdantflare-music
+        app.kubernetes.io/name: {{ .Values.workloadName | default "music-minimax-music3" }}
+        verdantflare.io/gpu-residency-target: "true"
+    spec:
+      automountServiceAccountToken: false
+      hostIPC: true
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: api
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" }}
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: MUSIC_GPU_GRANT_POLICY
+              value: "require"
+            - name: VF_GPU_GUARD_STATE_PATH
+              value: "/data/projects/.music3_gpu_guard_state.json"
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+            - name: CONTAINER_ID
+              value: "pod-$(POD_UID)-api"
+          resources:
+            requests:
+              nvidia.com/gpu: "2"
+            limits:
+              nvidia.com/gpu: "2"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 30
+          volumeMounts:
+            - name: models
+              mountPath: /models/MiniMax-Music3
+              readOnly: true
+            - name: shared-memory
+              mountPath: /dev/shm
+            - name: projects
+              mountPath: /data/projects
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.modelsClaim | quote }}
+        - name: shared-memory
+          emptyDir:
+            medium: Memory
+            sizeLimit: 32Gi
+        - name: projects
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.projectsClaim | quote }}

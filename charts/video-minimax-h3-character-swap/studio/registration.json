@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "appId": "video-minimax-h3-character-swap",
+  "displayName": "H3 换人",
+  "backend": {
+    "origin": "http://video-minimax-h3-character-swap-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://video-minimax-h3-character-swap-control.verdantflare-app.svc:8080/mcp",
+    "tools": [
+      "h3charswap.swap",
+      "h3charswap.status"
+    ]
+  }
+}

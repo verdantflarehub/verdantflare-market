@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "appId": "speech-cosyvoice3",
+  "displayName": "Fun-CosyVoice3-0.5B",
+  "backend": {
+    "origin": "http://speech-cosyvoice3-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://speech-cosyvoice3-control.verdantflare-app.svc:8080/mcp",
+    "tools": ["cosyvoice3.synthesize"]
+  }
+}

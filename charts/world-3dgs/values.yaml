@@ -12,6 +12,11 @@ image:
   tag: world-3dgs-v0.1.4
   pullPolicy: Always
 replicas: 0
+control:
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: world-3dgs-control-v0.2.0
+    pullPolicy: IfNotPresent
 storage:
   modelsClaim: models-world-reconstruct
   workspaceClaim: world-reconstruct-tasks
