@@ -16,7 +16,7 @@ image:
 runtimeClassName: ''
 nodeSelector: {}
 storage:
-  create: true
+  create: false
   storageClassName: ''
   modelsClaim: models-facefusion
   modelsSize: 20Gi
