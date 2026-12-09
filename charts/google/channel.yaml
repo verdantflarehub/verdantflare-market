@@ -76,16 +76,16 @@ capabilities:
     input_summary: 供应商已关闭，新请求不可用
     output_summary: 仅保留原调用查询与恢复
     parameter_schema: *retired_video_parameters
-  - capability_id: image.generate.nano_banana_2_1
+  - capability_id: image.generate.nano_banana_3
     type: image
-    model_id: gemini-nano-banana-2.1
-    display_name: Nano Banana 2.1
+    model_id: gemini-nano-banana-3
+    display_name: Nano Banana 3
     model_logo: nano-banana.png
     model_logo_mime: image/png
     operation: image.generate
     execution_state: enabled
-    card_group: nano-banana-2-1
-    card_title: Nano Banana 2.1
+    card_group: nano-banana-3
+    card_title: Nano Banana 3
     input_summary: 提示词
     output_summary: PNG 图像 · $0.0336/张
     parameter_schema: &image_generate_parameters
@@ -117,16 +117,16 @@ capabilities:
         images:
           type: array
           maxItems: 0
-  - capability_id: image.edit.nano_banana_2_1
+  - capability_id: image.edit.nano_banana_3
     type: image
-    model_id: gemini-nano-banana-2.1
-    display_name: Nano Banana 2.1
+    model_id: gemini-nano-banana-3
+    display_name: Nano Banana 3
     model_logo: nano-banana.png
     model_logo_mime: image/png
     operation: image.edit
     execution_state: enabled
-    card_group: nano-banana-2-1
-    card_title: Nano Banana 2.1
+    card_group: nano-banana-3
+    card_title: Nano Banana 3
     input_summary: 提示词 · 1–6 张参考图（0 张蒙版）
     output_summary: PNG 图像 · $0.0336/张
     parameter_schema: &image_edit_parameters
@@ -176,6 +176,32 @@ capabilities:
               data:
                 type: string
                 minLength: 1
+  - capability_id: image.generate.nano_banana_2_1
+    type: image
+    model_id: gemini-nano-banana-2.1
+    display_name: Nano Banana 2.1
+    model_logo: nano-banana.png
+    model_logo_mime: image/png
+    operation: image.generate
+    execution_state: enabled
+    card_group: nano-banana-2-1
+    card_title: Nano Banana 2.1
+    input_summary: 提示词
+    output_summary: PNG 图像 · $0.0336/张
+    parameter_schema: *image_generate_parameters
+  - capability_id: image.edit.nano_banana_2_1
+    type: image
+    model_id: gemini-nano-banana-2.1
+    display_name: Nano Banana 2.1
+    model_logo: nano-banana.png
+    model_logo_mime: image/png
+    operation: image.edit
+    execution_state: enabled
+    card_group: nano-banana-2-1
+    card_title: Nano Banana 2.1
+    input_summary: 提示词 · 1–6 张参考图（0 张蒙版）
+    output_summary: PNG 图像 · $0.0336/张
+    parameter_schema: *image_edit_parameters
 
   - capability_id: image.generate.nano_banana_pro
     type: image
