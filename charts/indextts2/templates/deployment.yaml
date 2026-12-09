@@ -6,6 +6,9 @@ metadata:
   namespace: {{ .Release.Namespace }}
   labels:
     {{- include "indextts2.labels" . | nindent 4 }}
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    station.verdantflare.com/app-id: {{ .Values.appId | default "speech-indextts2" | quote }}
 spec:
   replicas: {{ .Values.replicaCount }}
   strategy:

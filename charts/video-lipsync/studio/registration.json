@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "appId": "video-lipsync",
+  "displayName": "LatentSync 口型同步",
+  "backend": {
+    "origin": "http://video-lipsync-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://video-lipsync-control.verdantflare-app.svc:8080/mcp",
+    "tools": [
+      "videolipsync.sync",
+      "videolipsync.status"
+    ]
+  }
+}

@@ -22,6 +22,7 @@ nodeSelector:
 networkPolicy:
   enabled: true
   clientName: video-mcp-server
+  operatorClientName: video-engine-cluster-control
 storage:
   create: false
   storageClassName: local-nvme

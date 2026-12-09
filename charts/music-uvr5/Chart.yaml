@@ -1,0 +1,11 @@
+apiVersion: v2
+name: music-uvr5
+description: UVR5 MelBand RoFormer stem separation operator app (resident 1-replica 1-GPU)
+type: application
+version: 0.2.0
+appVersion: "0.1.11"
+annotations:
+  verdantflare.com/app-id: music-uvr5
+  verdantflare.com/models: '["UVR5 MelBand RoFormer"]'
+  verdantflare.com/capabilities: '["uvr5.separate", "stems.separate"]'
+  verdantflare.com/images: '[{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-uvr5-v0.1.11"}]'

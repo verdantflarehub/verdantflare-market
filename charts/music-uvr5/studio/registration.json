@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "appId": "music-uvr5",
+  "displayName": "Music UVR5 RoFormer",
+  "backend": {
+    "origin": "http://music-uvr5-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://music-uvr5-control.verdantflare-app.svc:8080/mcp",
+    "tools": ["uvr5.separate"]
+  }
+}

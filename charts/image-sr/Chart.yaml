@@ -8,4 +8,4 @@ annotations:
   verdantflare.com/models: '["Kandinsky ImageSR 2.0"]'
   verdantflare.com/capabilities: '["imagesr.upscale", "image.upscale"]'
   verdantflare.com/app-id: image-sr
-  verdantflare.com/images: '[{"component":"image-sr","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:image-sr-v0.1.2"}]'
+  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:image-sr-control-v0.2.0"},{"component":"image-sr","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:image-sr-v0.1.2"}]'

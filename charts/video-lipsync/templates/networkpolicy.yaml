@@ -15,6 +15,10 @@ spec:
     - podSelector:
         matchLabels:
           app.kubernetes.io/name: {{ (.Values.networkPolicy).clientName | default "video-mcp-server" }}
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: {{ (dig "operatorClientName" "video-lipsync-control" (.Values.networkPolicy | default dict)) }}
+          app.kubernetes.io/component: control-plane
     - namespaceSelector:
         matchLabels:
           kubernetes.io/metadata.name: verdantflare-station

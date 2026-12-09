@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "appId": "world-dlss5",
+  "displayName": "DLSS 5 Sim2Real",
+  "backend": {
+    "origin": "http://world-dlss5-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://world-dlss5-control.verdantflare-app.svc:8080/mcp",
+    "tools": ["worlddlss5.enhance"]
+  }
+}

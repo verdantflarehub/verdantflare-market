@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.workloadName | default "music-yue2" }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/part-of: verdantflare-music
+    app.kubernetes.io/name: {{ .Values.workloadName | default "music-yue2" }}
+    app.kubernetes.io/component: worker
+    apps.verdantflare.com/managed: "true"
+    apps.verdantflare.com/group: music
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    apps.verdantflare.com/display-name: Music YuE2
+    apps.verdantflare.com/models: YuE2-3B,YuE2-Vae,SheetSage2
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+spec:
+  replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}
+  progressDeadlineSeconds: 3600
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Values.workloadName | default "music-yue2" }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/part-of: verdantflare-music
+        app.kubernetes.io/name: {{ .Values.workloadName | default "music-yue2" }}
+        verdantflare.io/gpu-residency-target: "true"
+    spec:
+      automountServiceAccountToken: false
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: api
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" }}
+          ports:
+            - name: http
+              containerPort: 8002
+          env:
+            - name: YUE2_MODEL_ROOT
+              value: "/models/yue2"
+            - name: YUE2_PORT
+              value: "8002"
+            - name: MUSIC_GPU_GRANT_POLICY
+              value: "require"
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+            - name: CONTAINER_ID
+              value: "pod-$(POD_UID)-api"
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+            limits:
+              nvidia.com/gpu: "1"
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 30
+          volumeMounts:
+            - name: data
+              mountPath: /models/yue2
+              readOnly: true
+            - name: temporary
+              mountPath: /tmp/music-yue2
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.dataClaim | quote }}
+        - name: temporary
+          emptyDir:
+            sizeLimit: 20Gi

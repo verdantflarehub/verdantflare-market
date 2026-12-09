@@ -1,0 +1,45 @@
+appId: video-engine-cluster
+appVersion: "0.1.0"
+namespace: verdantflare-app
+station:
+  stationId: ""
+  organizationId: ""
+  installationId: ""
+  templateHash: ""
+# Station identity shared with the five heavy workloads (subcharts read global.station first).
+global:
+  station: {}
+control:
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: video-engine-cluster-control-v0.1.0
+    pullPolicy: IfNotPresent
+  runtimeUrl: http://station-runtime.verdantflare-station.svc:5056
+  gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc:5056
+  engineAuthSecret: video-mcp-auth
+# Heavy workloads: no AppCenter probe body of their own; scope and lifecycle
+# belong to the video-engine-cluster app (appId override below).
+video-minimax-h3-fasth3:
+  appId: video-engine-cluster
+  # FastH3 stays warm as the primary H3 route; Singularity is the cold standby.
+  replicas: 1
+  networkPolicy:
+    operatorClientName: video-engine-cluster-control
+video-minimax-h3-regenerate-2k:
+  appId: video-engine-cluster
+  replicas: 0
+  networkPolicy:
+    operatorClientName: video-engine-cluster-control
+video-minimax-h3-singularity:
+  appId: video-engine-cluster
+  replicas: 0
+video-frame-interpolation:
+  appId: video-engine-cluster
+  replicas: 1
+  networkPolicy:
+    operatorClientName: video-engine-cluster-control
+video-depth-anything:
+  appId: video-engine-cluster
+  replicas: 0
+  networkPolicy:
+    operatorClientName: video-engine-cluster-control

@@ -12,6 +12,11 @@ image:
   tag: world-dlss5-v0.1.0
   pullPolicy: Always
 replicas: 0
+control:
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: world-dlss5-control-v0.2.0
+    pullPolicy: IfNotPresent
 storage:
   workspaceClaim: world-reconstruct-tasks
 runtime:

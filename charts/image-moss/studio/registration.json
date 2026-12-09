@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "appId": "image-moss",
+  "displayName": "MOSS Image",
+  "backend": {
+    "origin": "http://image-moss-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://image-moss-control.verdantflare-app.svc:8080/mcp",
+    "tools": ["imagemoss.generate"]
+  }
+}

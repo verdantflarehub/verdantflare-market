@@ -21,3 +21,4 @@ modelEndpoint: https://hf-mirror.com
 networkPolicy:
   enabled: true
   clientName: video-mcp-server
+  operatorClientName: video-engine-cluster-control

@@ -4,6 +4,7 @@ metadata:
   name: world-dlss5
   namespace: {{ .Release.Namespace }}
   annotations:
+    verdantflare.ai/appcenter-service: "false"
     station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
     {{- with .Values.station }}
     {{- with .stationId }}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "appId": "world-3dgs",
+  "displayName": "Cycles Dual-UV + 3DGS",
+  "backend": {
+    "origin": "http://world-3dgs-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://world-3dgs-control.verdantflare-app.svc:8080/mcp",
+    "tools": ["world3dgs.reconstruct"]
+  }
+}

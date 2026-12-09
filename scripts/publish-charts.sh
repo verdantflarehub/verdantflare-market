@@ -96,7 +96,9 @@ for chart in "${TARGET_CHARTS[@]}"; do
 
   echo "=== Validating ${chart} ==="
   helm lint "${chart_dir}"
-  helm template "${chart}" "${chart_dir}" --namespace verdantflare-app >/dev/null
+  if ! grep -Eq '^type:\s*library\b' "${chart_dir}/Chart.yaml"; then
+    helm template "${chart}" "${chart_dir}" --namespace verdantflare-app >/dev/null
+  fi
 
   chart_meta="$(python3 -c '
 import json, sys, yaml

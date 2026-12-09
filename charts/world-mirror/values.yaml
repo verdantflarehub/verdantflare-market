@@ -12,6 +12,11 @@ image:
   tag: world-mirror-v0.1.6
   pullPolicy: Always
 replicas: 0
+control:
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: world-mirror-control-v0.2.0
+    pullPolicy: IfNotPresent
 storage:
   modelsClaim: models-world-reconstruct
   workspaceClaim: world-reconstruct-tasks

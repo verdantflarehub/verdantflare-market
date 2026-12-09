@@ -7,8 +7,11 @@ metadata:
     app.kubernetes.io/name: {{ .Values.workloadName | default "image-face-fusion" }}
     app.kubernetes.io/version: {{ .Values.appVersion | default .Chart.AppVersion | quote }}
     apps.verdantflare.com/managed: 'true'
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
 spec:
-  replicas: 1
+  replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}
   strategy:
     type: Recreate
   progressDeadlineSeconds: 3600

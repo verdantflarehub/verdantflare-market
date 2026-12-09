@@ -14,6 +14,10 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: {{ .Values.networkPolicy.clientName }}
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ (dig "operatorClientName" "video-engine-cluster-control" (.Values.networkPolicy | default dict)) }}
+              app.kubernetes.io/component: control-plane
       ports:
         - protocol: TCP
           port: 8000

@@ -1,11 +1,18 @@
 # Static review candidate. Replace only after controlled image and Station review.
+appId: speech-indextts2
+control:
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: speech-indextts2-control-v0.2.0
+    pullPolicy: IfNotPresent
+
 image:
   repository: registry.invalid/verdantflare/indextts2
   tag: "0.1.0"
   digest: ""
   pullPolicy: Always
 
-replicaCount: 1
+replicaCount: 0
 service:
   port: 7860
 

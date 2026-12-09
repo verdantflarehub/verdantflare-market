@@ -12,6 +12,7 @@ metadata:
     apps.verdantflare.com/group: image
     apps.verdantflare.com/brand: openmoss
   annotations:
+    verdantflare.ai/appcenter-service: "false"
     apps.verdantflare.com/display-name: MOSS Image
     apps.verdantflare.com/models: MOSS Image
     station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}

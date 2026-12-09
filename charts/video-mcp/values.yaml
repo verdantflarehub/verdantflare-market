@@ -3,7 +3,7 @@ channelDiscovery:
   etcdUrl: http://etcd.verdantflare-station.svc.cluster.local:2379
   scopeId: ""
   allowUnverified: []
-appVersion: 0.17.120
+appVersion: 0.17.124
 namespace: verdantflare-app
 workloadName: video-mcp-server
 station:
@@ -13,14 +13,20 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: video-mcp-server-v0.17.120
+  tag: video-mcp-server-v0.17.124
   pullPolicy: Always
 replicas: 1
 gpuTask:
-  serviceAccount: video-mcp-gpu
-  role: h3
+  # Kubernetes Lease coordination and Deployment scaling are retired; engines
+  # belong to video-engine-cluster, video-lipsync and the H3 character swap operator.
+  serviceAccount: ""
+  role: ""
   idleSeconds: "600"
   queueSeconds: "1200"
+operators:
+  engineClusterMcpUrl: http://video-engine-cluster-control.verdantflare-app.svc.cluster.local:8080/mcp
+  lipsyncMcpUrl: http://video-lipsync-control.verdantflare-app.svc.cluster.local:8080/mcp
+  characterSwapMcpUrl: http://video-minimax-h3-character-swap-control.verdantflare-app.svc.cluster.local:8080/mcp
 gpuScheduler:
   url: http://station-runtime.verdantflare-station.svc.cluster.local:5056
   secretName: video-mcp-gpu-scheduler-auth

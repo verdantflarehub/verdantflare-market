@@ -1,0 +1,91 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.workloadName | default "speech-cosyvoice3" }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/part-of: verdantflare-speech
+    app.kubernetes.io/name: {{ .Values.workloadName | default "speech-cosyvoice3" }}
+    app.kubernetes.io/component: worker
+    apps.verdantflare.com/managed: "true"
+    apps.verdantflare.com/group: speech
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    apps.verdantflare.com/display-name: Fun-CosyVoice3-0.5B
+    apps.verdantflare.com/models: Fun-CosyVoice3-0.5B-2512
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+spec:
+  replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}
+  strategy:
+    type: Recreate
+  progressDeadlineSeconds: 1800
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Values.workloadName | default "speech-cosyvoice3" }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ .Values.workloadName | default "speech-cosyvoice3" }}
+        app.kubernetes.io/part-of: verdantflare-speech
+        speech.verdantflarehub.com/role: runtime
+        verdantflare.io/gpu-residency-target: "true"
+    spec:
+      automountServiceAccountToken: false
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: speech-cosyvoice3
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" }}
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: SPEECH_GPU_GRANT_POLICY
+              value: "require"
+            - name: VF_GPU_GUARD_STATE_PATH
+              value: "/data/cosyvoice3_gpu_guard_state.json"
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+            - name: CONTAINER_ID
+              value: "pod-$(POD_UID)-speech-cosyvoice3"
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+            limits:
+              nvidia.com/gpu: "1"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: http
+            periodSeconds: 20
+          volumeMounts:
+            - name: models
+              mountPath: /models
+              readOnly: true
+            - name: asr-models
+              mountPath: /models-asr
+              readOnly: true
+            - name: runtime
+              mountPath: /data
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.modelsClaim | quote }}
+            readOnly: true
+        - name: asr-models
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.asrModelsClaim | quote }}
+            readOnly: true
+        - name: runtime
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.runtimeClaim | quote }}

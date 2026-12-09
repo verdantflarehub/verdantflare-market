@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "appId": "music-minimax-music3",
+  "displayName": "MiniMax Music 3",
+  "backend": {
+    "origin": "http://music-minimax-music3-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://music-minimax-music3-control.verdantflare-app.svc:8080/mcp",
+    "tools": ["music3.generate"]
+  }
+}

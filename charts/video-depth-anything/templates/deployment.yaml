@@ -7,8 +7,17 @@ metadata:
     app.kubernetes.io/name: video-depth-anything
     app.kubernetes.io/version: {{ .Values.appVersion | default "0.2.5" | quote }}
     apps.verdantflare.com/managed: 'true'
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- $st := ((.Values.global).station | default .Values.station) }}
+    {{- if $st }}
+    {{- if $st.installationId }}
+    station.verdantflare.com/installation-id: {{ $st.installationId | quote }}
+    {{- end }}
+    {{- end }}
 spec:
-  replicas: 1
+  replicas: {{ if kindIs "invalid" .Values.replicas }}1{{ else }}{{ .Values.replicas }}{{ end }}
   strategy:
     type: Recreate
   progressDeadlineSeconds: 3600

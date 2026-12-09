@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "appId": "speech-indextts2",
+  "displayName": "IndexTTS2",
+  "backend": {
+    "origin": "http://speech-indextts2-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://speech-indextts2-control.verdantflare-app.svc:8080/mcp",
+    "tools": ["indextts2.synthesize"]
+  }
+}

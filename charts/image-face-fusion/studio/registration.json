@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "appId": "image-face-fusion",
+  "displayName": "FaceFusion 3.9.0",
+  "backend": {
+    "origin": "http://image-face-fusion-control.verdantflare-app.svc:8080"
+  },
+  "mcp": {
+    "service": "http://image-face-fusion-control.verdantflare-app.svc:8080/mcp",
+    "tools": ["facefusion.swap"]
+  }
+}

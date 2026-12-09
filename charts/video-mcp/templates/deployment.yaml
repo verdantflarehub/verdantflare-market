@@ -44,8 +44,9 @@ spec:
     spec:
       {{- with (dig "serviceAccount" "" (.Values.gpuTask | default dict)) }}
       serviceAccountName: {{ . | quote }}
-      automountServiceAccountToken: true
       {{- end }}
+      # Video MCP holds no Kubernetes RBAC: no K8s Lease, no Deployment scale.
+      automountServiceAccountToken: false
       containers:
       - env:
         - name: SERVICE_VERSION
@@ -59,6 +60,14 @@ spec:
           value: {{ .idleSeconds | default "600" | quote }}
         - name: GPU_QUEUE_SECONDS
           value: {{ .queueSeconds | default "1200" | quote }}
+        {{- end }}
+        {{- with .Values.operators }}
+        - name: VIDEO_ENGINE_CLUSTER_MCP_URL
+          value: {{ .engineClusterMcpUrl | default "" | quote }}
+        - name: VIDEO_LIPSYNC_OPERATOR_MCP_URL
+          value: {{ .lipsyncMcpUrl | default "" | quote }}
+        - name: H3_CHARSWAP_OPERATOR_MCP_URL
+          value: {{ .characterSwapMcpUrl | default "" | quote }}
         {{- end }}
         - name: STATION_GPU_SCHEDULER_URL
           value: {{ (dig "url" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.gpuScheduler | default dict)) | quote }}

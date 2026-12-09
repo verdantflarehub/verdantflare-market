@@ -1,0 +1,21 @@
+appId: speech-cosyvoice3
+appVersion: "0.1.0"
+workloadName: speech-cosyvoice3
+replicas: 0
+station: {}
+control:
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: speech-cosyvoice3-control-v0.2.0
+    pullPolicy: IfNotPresent
+image:
+  repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+  tag: speech-indextts2-v0.1.11
+  pullPolicy: Always
+nodeSelector:
+  nvidia.com/gpu.present: "true"
+  nvidia.com/gpu.sharing-strategy: time-slicing
+storage:
+  modelsClaim: speech-models
+  asrModelsClaim: lyrics-aligner-models
+  runtimeClaim: speech-runtime

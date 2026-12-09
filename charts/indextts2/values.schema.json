@@ -11,6 +11,13 @@
     "probes"
   ],
   "properties": {
+    "appId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "control": {
+      "type": "object"
+    },
     "image": {
       "type": "object",
       "required": [
@@ -39,7 +46,9 @@
       "additionalProperties": false
     },
     "replicaCount": {
-      "const": 1
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1
     },
     "service": {
       "type": "object",

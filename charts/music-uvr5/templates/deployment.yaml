@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.workloadName | default "music-uvr5" }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/part-of: verdantflare-music
+    app.kubernetes.io/name: {{ .Values.workloadName | default "music-uvr5" }}
+    app.kubernetes.io/component: worker
+    apps.verdantflare.com/managed: "true"
+    apps.verdantflare.com/group: music
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    apps.verdantflare.com/display-name: Music UVR5 RoFormer
+    apps.verdantflare.com/models: UVR5 MelBand RoFormer
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+spec:
+  replicas: {{ if kindIs "invalid" .Values.replicas }}1{{ else }}{{ .Values.replicas }}{{ end }}
+  progressDeadlineSeconds: 10800
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Values.workloadName | default "music-uvr5" }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/part-of: verdantflare-music
+        app.kubernetes.io/name: {{ .Values.workloadName | default "music-uvr5" }}
+        verdantflare.io/gpu-residency-target: "true"
+    spec:
+      automountServiceAccountToken: false
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: api
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" }}
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: UVR5_MODEL_ROOT
+              value: "/models/audio-separator"
+            - name: MUSIC_GPU_GRANT_POLICY
+              value: "require"
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+            - name: CONTAINER_ID
+              value: "pod-$(POD_UID)-api"
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+            limits:
+              nvidia.com/gpu: "1"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 30
+          volumeMounts:
+            - name: models
+              mountPath: /models/audio-separator
+              readOnly: true
+            - name: temporary
+              mountPath: /tmp/uvr5
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.modelsClaim | quote }}
+        - name: temporary
+          emptyDir:
+            sizeLimit: 20Gi

@@ -40,8 +40,8 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: control
-          image: "{{ .Values.control.image.repository | default "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" }}:{{ .Values.control.image.tag | default "image-sr-control-v0.2.0" }}"
-          imagePullPolicy: {{ .Values.image.pullPolicy | default "IfNotPresent" }}
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "image-sr-control-v0.2.0" (.Values.control | default dict)) }}"
+          imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
           ports:
             - name: http
               containerPort: 8080
