@@ -1,0 +1,213 @@
+{{- $cfg := (index .Values "video-depth-anything") | default dict }}
+{{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
+{{- $appId := (dig "appId" "" $cfg) | default .Values.appId | default .Chart.Name }}
+{{- $appVer := (dig "appVersion" "0.2.5" $cfg) }}
+{{- $imgRepo := (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" $cfg) }}
+{{- $imgTag := (dig "image" "tag" (printf "video-depth-anything-v%s" $appVer) $cfg) }}
+{{- $imgPull := (dig "image" "pullPolicy" "Always" $cfg) }}
+{{- $np := (dig "networkPolicy" dict $cfg) }}
+{{- $storage := (dig "storage" dict $cfg) }}
+{{- if (dig "enabled" true $np) }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: video-depth-anything
+  namespace: {{ .Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: video-depth-anything
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ (dig "clientName" "video-mcp-server" $np) }}
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ (dig "operatorClientName" "video-engine-cluster-control" $np) }}
+              app.kubernetes.io/component: control-plane
+      ports:
+        - protocol: TCP
+          port: 8000
+---
+{{- end }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: video-depth-anything
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    station.verdantflare.com/app-id: {{ $appId | quote }}
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: video-depth-anything
+  ports:
+  - name: http
+    port: 8000
+    targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: video-depth-anything
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: video-depth-anything
+    app.kubernetes.io/version: {{ $appVer | quote }}
+    apps.verdantflare.com/managed: 'true'
+    verdantflare.ai/appcenter-service: "false"
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    station.verdantflare.com/app-id: {{ $appId | quote }}
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
+spec:
+  replicas: {{ if kindIs "invalid" $cfg.replicas }}0{{ else }}{{ $cfg.replicas }}{{ end }}
+  strategy:
+    type: Recreate
+  progressDeadlineSeconds: 3600
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: video-depth-anything
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: video-depth-anything
+        verdantflare.io/gpu-residency-target: 'true'
+    spec:
+      automountServiceAccountToken: false
+      {{- with (dig "runtimeClassName" "" $cfg) }}
+      runtimeClassName: {{ . | quote }}
+      {{- end }}
+      initContainers:
+      - name: prepare-models
+        image: "{{ $imgRepo }}:{{ $imgTag }}"
+        imagePullPolicy: {{ $imgPull }}
+        command:
+        - python3
+        - /app/download_model.py
+        env:
+        - name: DEPTH_MODEL_ROOT
+          value: /models/depth
+        - name: NVIDIA_VISIBLE_DEVICES
+          value: void
+        - name: HF_ENDPOINT
+          value: {{ (dig "modelEndpoint" "https://hf-mirror.com" $cfg) | quote }}
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            memory: 2Gi
+        volumeMounts:
+        - name: models
+          mountPath: /models/depth
+      containers:
+      - name: api
+        image: "{{ $imgRepo }}:{{ $imgTag }}"
+        imagePullPolicy: {{ $imgPull }}
+        env:
+        - name: DEPTH_MODEL_ROOT
+          value: /models/depth
+        - name: DEPTH_GPU_MODE
+          value: native
+        - name: DEPTH_GPU_GRANT_POLICY
+          value: {{ (dig "gpuGrantPolicy" "permissive" $cfg) | quote }}
+        - name: VF_GPU_GUARD_STATE_PATH
+          value: /data/depth/.gpu_guard_state.json
+        - name: STATION_GPU_SCHEDULER_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: gpu-worker-residency-auth
+              key: token
+              optional: true
+        - name: POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        - name: CONTAINER_ID
+          value: pod-$(POD_UID)-runtime
+        - name: DEPTH_PROJECT_ROOT
+          value: /data/depth
+        - name: VIDEO_ARTIFACT_ROOT
+          value: /source/video-mcp
+        ports:
+        - name: http
+          containerPort: 8000
+        resources:
+          requests:
+            cpu: 250m
+            memory: 1Gi
+            nvidia.com/gpu: 1
+          limits:
+            memory: 16Gi
+            nvidia.com/gpu: 1
+        startupProbe:
+          httpGet:
+            path: /health
+            port: http
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 180
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          periodSeconds: 10
+          timeoutSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 6
+        volumeMounts:
+        - name: models
+          mountPath: /models/depth
+          readOnly: true
+        - name: projects
+          mountPath: /source/video-mcp
+          subPath: {{ (dig "artifactSubPath" "video" $storage) | quote }}
+          readOnly: true
+        - name: output
+          mountPath: /data/depth
+      volumes:
+      - name: models
+        persistentVolumeClaim:
+          claimName: {{ (dig "modelsClaim" "models-depth-anything" $storage) | quote }}
+      - name: projects
+        persistentVolumeClaim:
+          claimName: {{ (dig "projectsClaim" "video-projects" $storage) | quote }}
+      - name: output
+        persistentVolumeClaim:
+          claimName: {{ (dig "outputClaim" "depth-projects" $storage) | quote }}
+      terminationGracePeriodSeconds: 120
+      {{- with (dig "nodeSelector" dict $cfg) }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

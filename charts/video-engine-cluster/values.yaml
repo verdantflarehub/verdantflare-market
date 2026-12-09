@@ -22,29 +22,143 @@ control:
   # Secret (key "token") holding STUDIO_APP_VIDEO_ENGINE_CLUSTER_TOKEN; the same value must be configured on Studio.
   studioAccessSecret: video-engine-cluster-studio-access
   engineAuthSecret: video-mcp-auth
-# Heavy workloads: no AppCenter probe body of their own; scope and lifecycle
-# belong to the video-engine-cluster app (appId override below).
+# Heavy workloads: inlined directly into video-engine-cluster templates so
+# Chart.yaml declares zero external Station AppDependencies; scope and lifecycle
+# belong to the video-engine-cluster app.
 video-minimax-h3-fasth3:
   appId: video-engine-cluster
+  appVersion: "0.1.4"
   # FastH3 stays warm as the primary H3 route; Singularity is the cold standby.
   replicas: 1
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: video-minimax-h3-fasth3-v0.1.4
+    pullPolicy: Always
   networkPolicy:
+    enabled: true
+    clientName: video-mcp-server
     operatorClientName: video-engine-cluster-control
+  runtime:
+    minFreeVramMib: "28672"
+  storage:
+    create: false
+    existingClaim: models-minimax-h3
+    projectsClaim: video-projects
+    storageClassName: local-nvme
+    volumeName: ""
+    size: 200Gi
+  persistence:
+    create: false
+    storageClassName: local-nvme
+    volumeName: ""
+    size: 200Gi
+  pvcs: []
+  referenceBaseUrl: ""
 video-minimax-h3-regenerate-2k:
   appId: video-engine-cluster
+  appVersion: "0.1.4"
   replicas: 0
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: video-minimax-h3-regenerate-2k-v0.1.4
+    pullPolicy: Always
   networkPolicy:
+    enabled: true
+    clientName: video-mcp-server
     operatorClientName: video-engine-cluster-control
+  runtime:
+    minFreeVramMib: "26624"
+    artifactRoot: /data/projects/video
+  storage:
+    create: false
+    existingClaim: models-minimax-h3
+    projectsClaim: video-projects
+    storageClassName: local-nvme
+    volumeName: ""
+    size: 200Gi
+  persistence:
+    create: false
+    storageClassName: local-nvme
+    volumeName: ""
+    size: 200Gi
+  pvcs: []
 video-minimax-h3-singularity:
   appId: video-engine-cluster
+  appVersion: "0.1.41"
   replicas: 0
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: video-minimax-h3-singularity-v0.1.41
+    pullPolicy: Always
+  runtime:
+    minFreeVramMib: "28672"
+  storage:
+    create: false
+    existingClaim: models-minimax-h3
+    projectsClaim: video-projects
+    storageClassName: local-nvme
+    volumeName: ""
+    size: 200Gi
+  persistence:
+    create: false
+    storageClassName: local-nvme
+    volumeName: ""
+    size: 200Gi
+  pvcs: []
+  referenceBaseUrl: ""
 video-frame-interpolation:
   appId: video-engine-cluster
+  appVersion: "0.2.7"
   replicas: 1
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: video-frame-interpolation-v0.2.7
+    pullPolicy: Always
+  runtime:
+    maxEdge: "3072"
+    gpuSharingStrategy: "time-slicing"
+    artifactRoot: /source/video
+  nodeSelector:
+    nvidia.com/gpu.present: "true"
+    nvidia.com/gpu.sharing-strategy: time-slicing
   networkPolicy:
+    enabled: true
+    clientName: video-mcp-server
     operatorClientName: video-engine-cluster-control
+  storage:
+    create: false
+    storageClassName: local-nvme
+    modelsClaim: video-rife-models
+    modelsSize: 1Gi
+    tasksClaim: video-rife-tasks
+    tasksSize: 50Gi
+    projectsClaim: video-projects
+  persistence:
+    create: false
+    storageClassName: local-nvme
+    size: 50Gi
+  pvcs: []
 video-depth-anything:
   appId: video-engine-cluster
+  appVersion: "0.2.5"
   replicas: 0
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: video-depth-anything-v0.2.5
+    pullPolicy: Always
+  runtimeClassName: ""
+  nodeSelector: {}
+  storage:
+    create: false
+    storageClassName: ""
+    modelsClaim: models-depth-anything
+    modelsSize: 10Gi
+    projectsClaim: video-projects
+    outputClaim: depth-projects
+    outputSize: 100Gi
+    artifactSubPath: video
+  modelEndpoint: https://hf-mirror.com
   networkPolicy:
+    enabled: true
+    clientName: video-mcp-server
     operatorClientName: video-engine-cluster-control

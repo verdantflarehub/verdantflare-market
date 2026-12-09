@@ -223,9 +223,22 @@ spec:
         - name: CHANNEL_DISCOVERY_ETCD_URL
           value: {{ .Values.channelDiscovery.etcdUrl | quote }}
         - name: CHANNEL_DISCOVERY_SCOPE_ID
+          {{- if .Values.channelDiscovery.scopeId }}
           value: {{ .Values.channelDiscovery.scopeId | quote }}
+          {{- else }}
+          valueFrom:
+            secretKeyRef:
+              key: discovery-scope
+              name: {{ (dig "secretName" "etcd-client-video" (.Values.etcd | default dict)) | quote }}
+              optional: true
+          {{- end }}
+        {{- $allowList := .Values.channelDiscovery.allowUnverified }}
         - name: VIDEO_CHANNEL_ALLOW_UNVERIFIED
-          value: {{ join "," .Values.channelDiscovery.allowUnverified | quote }}
+          {{- if kindIs "string" $allowList }}
+          value: {{ $allowList | quote }}
+          {{- else }}
+          value: "{{- range $i, $v := $allowList }}{{ if $i }},{{ end }}{{ $v }}{{- end }}"
+          {{- end }}
         - name: MCP_SERVICE_ENDPOINT
           value: {{ (dig "mcpServiceEndpoint" (printf "http://video-mcp-server.%s.svc.cluster.local:8000/mcp" .Release.Namespace) (.Values.services | default dict)) | quote }}
         - name: MCP_HEALTH_ENDPOINT
@@ -288,13 +301,13 @@ spec:
           valueFrom:
             secretKeyRef:
               key: active-username
-              name: etcd-client-video
+              name: {{ (dig "secretName" "etcd-client-video" (.Values.etcd | default dict)) | quote }}
               optional: true
         - name: ETCD_PASSWORD
           valueFrom:
             secretKeyRef:
               key: active-password
-              name: etcd-client-video
+              name: {{ (dig "secretName" "etcd-client-video" (.Values.etcd | default dict)) | quote }}
               optional: true
         - name: VIDEO_GROK_CHANNEL_URL
           value: {{ (dig "grokChannelUrl" (printf "http://grok-channel.%s.svc.cluster.local:8001" .Release.Namespace) (.Values.services | default dict)) | quote }}

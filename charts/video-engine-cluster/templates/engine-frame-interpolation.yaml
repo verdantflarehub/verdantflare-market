@@ -1,0 +1,199 @@
+{{- $cfg := (index .Values "video-frame-interpolation") | default dict }}
+{{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
+{{- $appId := (dig "appId" "" $cfg) | default .Values.appId | default .Chart.Name }}
+{{- $appVer := (dig "appVersion" "0.2.7" $cfg) }}
+{{- $imgRepo := (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" $cfg) }}
+{{- $imgTag := (dig "image" "tag" (printf "video-frame-interpolation-v%s" $appVer) $cfg) }}
+{{- $imgPull := (dig "image" "pullPolicy" "Always" $cfg) }}
+{{- $np := (dig "networkPolicy" dict $cfg) }}
+{{- $rt := (dig "runtime" dict $cfg) }}
+{{- $storage := (dig "storage" dict $cfg) }}
+{{- if (dig "enabled" true $np) }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: video-frame-interpolation
+  namespace: {{ .Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: video-frame-interpolation
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ (dig "clientName" "video-mcp-server" $np) }}
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ (dig "operatorClientName" "video-engine-cluster-control" $np) }}
+              app.kubernetes.io/component: control-plane
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: verdantflare-station
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: station-runtime
+      ports:
+        - protocol: TCP
+          port: 8000
+---
+{{- end }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: video-frame-interpolation
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    station.verdantflare.com/app-id: {{ $appId | quote }}
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
+  labels:
+    app.kubernetes.io/name: video-frame-interpolation
+    app.kubernetes.io/part-of: verdantflare-video
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: video-frame-interpolation
+  ports:
+  - name: http
+    port: 8000
+    protocol: TCP
+    targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: video-frame-interpolation
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    station.verdantflare.com/app-id: {{ $appId | quote }}
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
+  labels:
+    app.kubernetes.io/name: video-frame-interpolation
+    app.kubernetes.io/part-of: verdantflare-video
+    app.kubernetes.io/version: {{ $appVer | quote }}
+    apps.verdantflare.com/brand: github
+    apps.verdantflare.com/group: video
+    apps.verdantflare.com/managed: 'true'
+    verdantflare.ai/appcenter-service: "false"
+spec:
+  replicas: {{ if kindIs "invalid" $cfg.replicas }}1{{ else }}{{ $cfg.replicas }}{{ end }}
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: video-frame-interpolation
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: video-frame-interpolation
+        app.kubernetes.io/part-of: verdantflare-video
+        verdantflare.io/gpu-residency-target: 'true'
+    spec:
+      automountServiceAccountToken: false
+      {{- with (dig "nodeSelector" dict $cfg) }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+      - name: api
+        image: "{{ $imgRepo }}:{{ $imgTag }}"
+        imagePullPolicy: {{ $imgPull }}
+        env:
+        - name: VIDEO_MODEL_ROOT
+          value: /models/bundle
+        - name: VIDEO_PROCESSING_ROOT
+          value: /data/interpolate
+        - name: VIDEO_ARTIFACT_ROOT
+          value: {{ (dig "artifactRoot" "/source/video" $rt) | quote }}
+        - name: VIDEO_INTERPOLATION_MAX_EDGE
+          value: {{ (dig "maxEdge" "3072" $rt) | quote }}
+        - name: VIDEO_GPU_SHARING_STRATEGY
+          value: {{ (dig "gpuSharingStrategy" "time-slicing" $rt) | quote }}
+        - name: VIDEO_GPU_GRANT_POLICY
+          value: {{ (dig "gpuGrantPolicy" "permissive" $rt) | quote }}
+        - name: VF_GPU_GUARD_STATE_PATH
+          value: /data/interpolate/.gpu_guard_state.json
+        - name: STATION_GPU_SCHEDULER_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: gpu-worker-residency-auth
+              key: token
+              optional: true
+        - name: POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        - name: CONTAINER_ID
+          value: pod-$(POD_UID)-runtime
+        ports:
+        - name: http
+          containerPort: 8000
+          protocol: TCP
+        resources:
+          requests:
+            nvidia.com/gpu: '1'
+          limits:
+            nvidia.com/gpu: '1'
+        volumeMounts:
+        - name: models
+          mountPath: /models
+          readOnly: true
+        - name: tasks
+          mountPath: /data/interpolate
+        - name: sources
+          mountPath: /source
+          readOnly: true
+        startupProbe:
+          httpGet:
+            path: /health
+            port: http
+          periodSeconds: 10
+          failureThreshold: 180
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          periodSeconds: 10
+          timeoutSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 5
+      volumes:
+      - name: models
+        persistentVolumeClaim:
+          claimName: {{ (dig "modelsClaim" "video-rife-models" $storage) | quote }}
+      - name: tasks
+        persistentVolumeClaim:
+          claimName: {{ (dig "tasksClaim" "video-rife-tasks" $storage) | quote }}
+      - name: sources
+        persistentVolumeClaim:
+          claimName: {{ (dig "projectsClaim" "video-projects" $storage) | quote }}

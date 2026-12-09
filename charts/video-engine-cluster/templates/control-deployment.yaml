@@ -169,10 +169,25 @@ kind: Service
 metadata:
   name: video-engine-cluster-control
   namespace: {{ .Release.Namespace }}
+  annotations:
+    station.verdantflare.com/app-id: video-engine-cluster
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
   labels:
     app.kubernetes.io/name: video-engine-cluster-control
     app.kubernetes.io/component: control-plane
 spec:
+  type: ClusterIP
   selector:
     app.kubernetes.io/name: video-engine-cluster-control
     app.kubernetes.io/component: control-plane
