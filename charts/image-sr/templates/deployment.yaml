@@ -82,7 +82,7 @@ spec:
             - name: IMAGE_SR_DTYPE
               value: bfloat16
             - name: IMAGE_SR_TIMEOUT
-              value: "120"
+              value: "300"
             - name: IMAGE_SR_STARTUP_TIMEOUT
               value: "180"
             - name: IMAGE_SR_MAX_OUTPUT_PIXELS

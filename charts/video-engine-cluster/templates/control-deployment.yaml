@@ -54,12 +54,10 @@ spec:
     spec:
       serviceAccountName: video-engine-cluster
       automountServiceAccountToken: false
-      securityContext:
-        runAsNonRoot: true
-        runAsUser: 65532
+      securityContext: {}
       containers:
         - name: control
-          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "video-engine-cluster-control-v0.1.1" (.Values.control | default dict)) }}"
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "video-engine-cluster-control-v0.1.4" (.Values.control | default dict)) }}"
           imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
           ports:
             - name: http
@@ -68,9 +66,9 @@ spec:
             - name: VF_APP_ID
               value: "video-engine-cluster"
             - name: STATION_RUNTIME_URL
-              value: {{ (dig "runtimeUrl" "http://station-runtime.verdantflare-station.svc:5056" (.Values.control | default dict)) | quote }}
+              value: {{ (dig "runtimeUrl" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.control | default dict)) | quote }}
             - name: STATION_GPU_SCHEDULER_URL
-              value: {{ (dig "gpuSchedulerUrl" "http://station-runtime.verdantflare-station.svc:5056" (.Values.control | default dict)) | quote }}
+              value: {{ (dig "gpuSchedulerUrl" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.control | default dict)) | quote }}
             - name: OPERATOR_ENGINE_TOKEN_PATH
               value: "/var/run/secrets/verdantflare/operator-engine/token"
             - name: ARTIFACT_CONTENT_BASE
@@ -123,6 +121,30 @@ spec:
                   name: {{ (dig "engineAuthSecret" "video-mcp-auth" (.Values.control | default dict)) }}
                   key: VIDEO_MCP_BEARER_TOKEN
                   optional: true
+            - name: STATION_GPU_SCHEDULER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: gpu-worker-residency-auth
+                  key: token
+                  optional: true
+            - name: VIDEO_ARTIFACT_ROOT
+              value: "/data/projects/video"
+            - name: VIDEO_REFERENCE_BASE_URL
+              value: {{ printf "http://video-mcp-server.%s.svc.cluster.local:8000" .Release.Namespace | quote }}
+            - name: VIDEO_PROJECT_SERVICE_URL
+              value: {{ printf "https://app-project.%s.svc.cluster.local:8443" .Release.Namespace | quote }}
+            - name: VIDEO_PROJECT_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: video-app-project-service
+                  key: VIDEO_PROJECT_SERVICE_TOKEN
+                  optional: true
+            - name: VIDEO_PROJECT_CA_PEM
+              valueFrom:
+                configMapKeyRef:
+                  name: video-project-ca-v1
+                  key: ca.crt
+                  optional: true
           envFrom:
             - secretRef:
                 name: video-engine-cluster-db-secret
@@ -141,11 +163,11 @@ spec:
             periodSeconds: 10
           resources:
             requests:
-              cpu: 10m
-              memory: 16Mi
+              cpu: "10m"
+              memory: "16Mi"
             limits:
-              cpu: 200m
-              memory: 64Mi
+              cpu: "200m"
+              memory: "64Mi"
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -155,6 +177,8 @@ spec:
             - name: operator-engine-token
               mountPath: /var/run/secrets/verdantflare/operator-engine
               readOnly: true
+            - name: projects
+              mountPath: /data/projects
       volumes:
         - name: operator-engine-token
           projected:
@@ -163,6 +187,9 @@ spec:
                   audience: verdantflare-operator-engine
                   expirationSeconds: 3600
                   path: token
+        - name: projects
+          persistentVolumeClaim:
+            claimName: "video-projects"
 ---
 apiVersion: v1
 kind: Service

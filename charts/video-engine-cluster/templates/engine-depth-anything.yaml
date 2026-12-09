@@ -119,10 +119,10 @@ spec:
           value: {{ (dig "modelEndpoint" "https://hf-mirror.com" $cfg) | quote }}
         resources:
           requests:
-            cpu: 100m
-            memory: 256Mi
+            cpu: "100m"
+            memory: "256Mi"
           limits:
-            memory: 2Gi
+            memory: "2Gi"
         volumeMounts:
         - name: models
           mountPath: /models/depth
@@ -160,12 +160,12 @@ spec:
           containerPort: 8000
         resources:
           requests:
-            cpu: 250m
-            memory: 1Gi
-            nvidia.com/gpu: '1'
+            cpu: "250m"
+            memory: "1Gi"
+            nvidia.com/gpu: "1"
           limits:
-            memory: 16Gi
-            nvidia.com/gpu: '1'
+            memory: "16Gi"
+            nvidia.com/gpu: "1"
         startupProbe:
           httpGet:
             path: /health

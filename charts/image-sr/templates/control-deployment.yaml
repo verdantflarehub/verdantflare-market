@@ -54,12 +54,10 @@ spec:
     spec:
       serviceAccountName: image-sr
       automountServiceAccountToken: false
-      securityContext:
-        runAsNonRoot: true
-        runAsUser: 65532
+      securityContext: {}
       containers:
         - name: control
-          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "image-sr-control-v0.2.1" (.Values.control | default dict)) }}"
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "image-sr-control-v0.2.2" (.Values.control | default dict)) }}"
           imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
           ports:
             - name: http
@@ -97,6 +95,38 @@ spec:
                   name: {{ (dig "studioAccessSecret" "image-sr-studio-access" (.Values.control | default dict)) }}
                   key: token
                   optional: true
+            - name: IMAGE_ARTIFACT_ROOT
+              value: "/data/projects/image"
+            - name: IMAGE_SR_BASE_URL
+              value: {{ printf "http://image-sr.%s.svc.cluster.local:8080" .Release.Namespace | quote }}
+            - name: IMAGE_RUNTIME_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: image-mcp-gpu-scheduler-auth
+                  key: token
+                  optional: true
+            - name: IMAGE_PROJECT_SERVICE_URL
+              value: {{ printf "https://app-project.%s.svc.cluster.local:8443" .Release.Namespace | quote }}
+            - name: IMAGE_PROJECT_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: image-channel-authority
+                  key: IMAGE_PROJECT_SERVICE_TOKEN
+                  optional: true
+            - name: IMAGE_PROJECT_CA_PEM
+              valueFrom:
+                configMapKeyRef:
+                  name: image-project-ca-v1
+                  key: ca.crt
+                  optional: true
+            - name: IMAGE_ARTIFACT_SERVICE_URL
+              value: "https://artifact.verdantflare-station.svc.cluster.local:8094"
+            - name: IMAGE_ARTIFACT_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: image-artifact-client
+                  key: IMAGE_ARTIFACT_SERVICE_TOKEN
+                  optional: true
           envFrom:
             - secretRef:
                 name: image-sr-db-secret
@@ -132,6 +162,8 @@ spec:
             - name: operator-engine-token
               mountPath: /var/run/secrets/verdantflare/operator-engine
               readOnly: true
+            - name: projects
+              mountPath: /data/projects
       volumes:
         - name: operator-engine-token
           projected:
@@ -140,6 +172,9 @@ spec:
                   audience: verdantflare-operator-engine
                   expirationSeconds: 3600
                   path: token
+        - name: projects
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.projectsClaim | default "image-projects" | quote }}
 ---
 apiVersion: v1
 kind: Service
