@@ -1,14 +1,14 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ .Values.workloadName | default "music-rvc" }}
+  name: music-rvc
   namespace: {{ .Release.Namespace }}
   labels:
     app.kubernetes.io/part-of: verdantflare-music
-    app.kubernetes.io/name: {{ .Values.workloadName | default "music-rvc" }}
+    app.kubernetes.io/name: music-rvc
 spec:
   selector:
-    app.kubernetes.io/name: {{ .Values.workloadName | default "music-rvc" }}
+    app.kubernetes.io/name: music-rvc
   ports:
     - name: http
       port: 8000

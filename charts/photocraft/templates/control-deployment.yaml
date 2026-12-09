@@ -1,0 +1,168 @@
+{{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: photocraft
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: photocraft-control
+    apps.verdantflare.com/managed: "true"
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: photocraft-control
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: photocraft-control
+    app.kubernetes.io/component: control-plane
+    app.kubernetes.io/part-of: verdantflare-app
+    apps.verdantflare.com/managed: "true"
+    apps.verdantflare.com/group: desktop
+    verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name }}
+    verdantflare.ai/appcenter-service: "true"
+  annotations:
+    verdantflare.ai/appcenter-service: "true"
+    apps.verdantflare.com/display-name: PhotoCraft
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
+spec:
+  replicas: 1
+  progressDeadlineSeconds: 180
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: photocraft-control
+      app.kubernetes.io/component: control-plane
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: photocraft-control
+        app.kubernetes.io/component: control-plane
+        verdantflare.ai/operator-db: "true"
+        verdantflare.com/app-id: photocraft
+    spec:
+      serviceAccountName: photocraft
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+      containers:
+        - name: control
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "photocraft-control-v0.2.1" (.Values.control | default dict)) }}"
+          imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: VF_APP_ID
+              value: "photocraft"
+            - name: VF_APP_VERSION
+              value: {{ .Chart.AppVersion | quote }}
+            - name: INSTALLATION_ID
+              value: {{ $st.installationId | default "" | quote }}
+            - name: MCP_SERVICE_ENDPOINT
+              value: "http://photocraft-control.verdantflare-app.svc.cluster.local:8080/mcp"
+            - name: PHOTOCRAFT_ENGINE_MCP_URL
+              value: {{ (dig "mcpAdvertiseUrl" "http://photocraft-mcp-server.verdantflare-app.svc.cluster.local:8444/mcp" (.Values.services | default dict)) | quote }}
+            - name: STATION_RUNTIME_URL
+              value: {{ (dig "runtimeUrl" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.control | default dict)) | quote }}
+            - name: OPERATOR_ENGINE_TOKEN_PATH
+              value: "/var/run/secrets/verdantflare/operator-engine/token"
+            - name: ETCD_ENDPOINTS
+              value: {{ (dig "etcdEndpoints" "http://etcd.verdantflare-station.svc.cluster.local:2379" (.Values.services | default dict)) | quote }}
+            - name: ETCD_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: etcd-client-photocraft
+                  key: active-username
+                  optional: true
+            - name: ETCD_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: etcd-client-photocraft
+                  key: active-password
+                  optional: true
+            - name: PHOTOCRAFT_INTERNAL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: studio-photocraft-access
+                  key: service-token
+                  optional: true
+            - name: STUDIO_APP_PHOTOCRAFT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ (dig "studioAccessSecret" "photocraft-studio-access" (.Values.control | default dict)) }}
+                  key: token
+                  optional: true
+          envFrom:
+            - secretRef:
+                name: photocraft-db-secret
+                optional: true
+            - secretRef:
+                name: {{ (dig "studioAccessSecret" "photocraft-studio-access" (.Values.control | default dict)) }}
+                optional: true
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 200m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: operator-engine-token
+              mountPath: /var/run/secrets/verdantflare/operator-engine
+              readOnly: true
+      volumes:
+        - name: operator-engine-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  audience: verdantflare-operator-engine
+                  expirationSeconds: 3600
+                  path: token
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: photocraft-control
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: photocraft-control
+    app.kubernetes.io/component: control-plane
+spec:
+  selector:
+    app.kubernetes.io/name: photocraft-control
+    app.kubernetes.io/component: control-plane
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

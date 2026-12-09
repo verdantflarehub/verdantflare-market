@@ -34,6 +34,7 @@ metadata:
     verdantflare.io/lora-revision: 7e75982b97cd5a41d2dcfa1904ee88d0686d6fd1
     verdantflare.io/model-revision: 7aa89f2bcb53c426428acdeba17d53c513393609
     verdantflare.io/route: h3-singularity
+    verdantflare.ai/appcenter-service: "false"
 spec:
   progressDeadlineSeconds: 600
   replicas: {{ if kindIs "invalid" .Values.replicas }}1{{ else }}{{ .Values.replicas }}{{ end }}
@@ -208,7 +209,7 @@ spec:
         persistentVolumeClaim:
           claimName: {{ .Values.storage.projectsClaim | default "video-projects" }}
       - configMap:
-          name: {{ .Values.workloadName | default "video-minimax-h3-singularity" }}-metadata
+          name: video-minimax-h3-singularity-metadata
         name: channel-metadata
       - emptyDir:
           medium: Memory

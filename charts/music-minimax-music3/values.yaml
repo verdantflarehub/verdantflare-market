@@ -1,5 +1,6 @@
 appId: music-minimax-music3
-appVersion: "0.1.6"
+appVersion: "0.1.7"
+namespace: verdantflare-app
 workloadName: music-minimax-music3
 replicas: 0
 station: {}
@@ -9,7 +10,7 @@ chengduBridge:
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: music-minimax-music3-control-v0.2.0
+    tag: music-minimax-music3-control-v0.2.1
     pullPolicy: IfNotPresent
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
@@ -21,3 +22,6 @@ nodeSelector:
 storage:
   modelsClaim: music3-models
   projectsClaim: music-projects
+networkPolicy:
+  enabled: true
+  clientName: music-mcp-server

@@ -31,6 +31,7 @@ metadata:
     apps.verdantflare.com/world-model: 'true'
     verdantflare.io/gpu-device: rtx-5090
     verdantflare.io/route: route-a-worldmirror2
+    verdantflare.ai/appcenter-service: "false"
 spec:
   progressDeadlineSeconds: 600
   replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}

@@ -1,16 +1,17 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.workloadName | default "image-moss" }}
+  name: image-moss
   namespace: {{ .Release.Namespace }}
   labels:
     app.kubernetes.io/part-of: verdantflare-image
-    app.kubernetes.io/name: {{ .Values.workloadName | default "image-moss" }}
+    app.kubernetes.io/name: image-moss
     app.kubernetes.io/version: {{ .Values.appVersion | default .Chart.AppVersion | quote }}
     app.kubernetes.io/component: worker
     apps.verdantflare.com/managed: 'true'
     apps.verdantflare.com/group: image
     apps.verdantflare.com/brand: openmoss
+    verdantflare.ai/appcenter-service: "false"
   annotations:
     verdantflare.ai/appcenter-service: "false"
     apps.verdantflare.com/display-name: MOSS Image
@@ -31,13 +32,13 @@ metadata:
     {{- end }}
     {{- end }}
 spec:
-  replicas: {{ if kindIs "invalid" .Values.replicas }}1{{ else }}{{ .Values.replicas }}{{ end }}
+  replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}
   strategy:
     type: Recreate
   progressDeadlineSeconds: 1800
   selector:
     matchLabels: &selectorLabels
-      app.kubernetes.io/name: {{ .Values.workloadName | default "image-moss" }}
+      app.kubernetes.io/name: image-moss
   template:
     metadata:
       labels:

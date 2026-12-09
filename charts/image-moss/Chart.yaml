@@ -1,11 +1,11 @@
 apiVersion: v2
 name: image-moss
-description: Internal MOSS Image (INT8-ConvRot) runtime backed by headless ComfyUI
+description: Internal MOSS Image (INT8-ConvRot) runtime backed by headless ComfyUI and lightweight control plane
 type: application
-version: 0.2.0
-appVersion: 0.2.5
+version: 0.2.1
+appVersion: "0.2.6"
 annotations:
+  verdantflare.com/app-id: image-moss
   verdantflare.com/models: '["MOSS Image", "Qwen3.5-9B INT8-ConvRot", "FLUX.2-VAE-Small"]'
   verdantflare.com/capabilities: '["imagemoss.generate", "image.generate"]'
-  verdantflare.com/app-id: image-moss
-  verdantflare.com/images: '[{"component": "api", "image": "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:image-moss-v0.2.5"}, {"component": "prepare-models", "image": "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:image-moss-v0.2.5"}]'
+  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:image-moss-control-v0.2.1"},{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:image-moss-v0.2.5"},{"component":"prepare-models","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:image-moss-v0.2.5"}]'

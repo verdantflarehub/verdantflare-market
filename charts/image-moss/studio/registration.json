@@ -1,12 +1,112 @@
 {
-  "schemaVersion": 1,
-  "appId": "image-moss",
-  "displayName": "MOSS Image",
+  "appApiPolicyRef": "image-moss-operator-v1",
   "backend": {
-    "origin": "http://image-moss-control.verdantflare-app.svc:8080"
+    "origin": "http://image-moss-control.verdantflare-app.svc.cluster.local:8080",
+    "tokenEnv": "STUDIO_APP_IMAGE_MOSS_TOKEN",
+    "declarationPath": "/studio/dashboard-declaration.json",
+    "indexPath": "/studio/asset-index.json",
+    "assetPath": "/studio/assets/",
+    "assetPrefix": "dashboard/"
   },
+  "grants": [
+    "app.request",
+    "artifact.read",
+    "artifact.write"
+  ],
+  "rules": [
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks",
+      "upstreamPath": "/api/v1/tasks",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tasks",
+      "upstreamPath": "/api/v1/tasks",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks/:taskId",
+      "upstreamPath": "/api/v1/tasks/:taskId",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/engine/status",
+      "upstreamPath": "/api/v1/engine/status",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/engine/events",
+      "upstreamPath": "/api/v1/engine/events",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/engine/logs",
+      "upstreamPath": "/api/v1/engine/logs",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/engine/logs/:container",
+      "upstreamPath": "/api/v1/engine/logs/:container",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/engine/jobs",
+      "upstreamPath": "/api/v1/engine/jobs",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/engine/warm",
+      "upstreamPath": "/api/v1/engine/warm",
+      "maxBody": 16384,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/engine/reclaim",
+      "upstreamPath": "/api/v1/engine/reclaim",
+      "maxBody": 16384,
+      "timeoutSeconds": 60,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/engine/jobs",
+      "upstreamPath": "/api/v1/engine/jobs",
+      "maxBody": 65536,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/engine/jobs/:jobName",
+      "upstreamPath": "/api/v1/engine/jobs/:jobName",
+      "maxBody": 0,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    }
+  ],
   "mcp": {
-    "service": "http://image-moss-control.verdantflare-app.svc:8080/mcp",
-    "tools": ["imagemoss.generate"]
+    "service": "image-moss-control",
+    "tools": [
+      "imagemoss.generate"
+    ]
   }
 }

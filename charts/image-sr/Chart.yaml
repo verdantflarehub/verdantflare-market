@@ -1,11 +1,11 @@
 apiVersion: v2
 name: image-sr
-description: Kandinsky ImageSR 2.0 super-resolution worker
+description: Kandinsky ImageSR 2.0 super-resolution operator app with Studio AppDashboard and lightweight control plane
 type: application
-version: 0.2.0
-appVersion: "0.2.0"
+version: 0.2.1
+appVersion: "0.2.1"
 annotations:
+  verdantflare.com/app-id: image-sr
   verdantflare.com/models: '["Kandinsky ImageSR 2.0"]'
   verdantflare.com/capabilities: '["imagesr.upscale", "image.upscale"]'
-  verdantflare.com/app-id: image-sr
-  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:image-sr-control-v0.2.0"},{"component":"image-sr","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:image-sr-v0.1.2"}]'
+  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:image-sr-control-v0.2.1"},{"component":"image-sr","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:image-sr-v0.1.2"}]'

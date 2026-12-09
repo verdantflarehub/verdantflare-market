@@ -1,5 +1,6 @@
 appId: music-uvr5
-appVersion: "0.1.11"
+appVersion: "0.1.12"
+namespace: verdantflare-app
 workloadName: music-uvr5
 replicas: 1
 residencyMode: resident-gpu
@@ -7,7 +8,7 @@ station: {}
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: music-uvr5-control-v0.2.0
+    tag: music-uvr5-control-v0.2.1
     pullPolicy: IfNotPresent
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
@@ -18,3 +19,6 @@ nodeSelector:
   nvidia.com/gpu.sharing-strategy: time-slicing
 storage:
   modelsClaim: uvr5-models
+networkPolicy:
+  enabled: true
+  clientName: music-mcp-server

@@ -1,11 +1,11 @@
 apiVersion: v2
 name: music-rvc
-description: RVC v2 voice conversion and training operator app (CPU resident, 0 GPU lease)
+description: RVC v2 voice conversion and training operator app (CPU resident, 0 GPU lease + Studio AppDashboard)
 type: application
-version: 0.2.0
-appVersion: "0.2.5"
+version: 0.2.1
+appVersion: "0.2.6"
 annotations:
   verdantflare.com/app-id: music-rvc
   verdantflare.com/models: '["RVC v2"]'
   verdantflare.com/capabilities: '["rvc.convert", "voice.convert", "voice.train", "voice.prepare"]'
-  verdantflare.com/images: '[{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-rvc-v0.2.5"}]'
+  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-rvc-control-v0.2.1"},{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-rvc-v0.2.5"}]'

@@ -1,5 +1,5 @@
 appId: video-engine-cluster
-appVersion: "0.1.0"
+appVersion: "0.1.1"
 namespace: verdantflare-app
 station:
   stationId: ""
@@ -12,10 +12,15 @@ global:
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: video-engine-cluster-control-v0.1.0
+    tag: video-engine-cluster-control-v0.1.1
     pullPolicy: IfNotPresent
   runtimeUrl: http://station-runtime.verdantflare-station.svc:5056
   gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc:5056
+  # MCP runtime self-registration (/verdantflare/mcp/services/video-engine-cluster);
+  # credentials come from the Runtime-issued etcd-client-video-engine-cluster Secret.
+  etcdEndpoints: http://etcd.verdantflare-station.svc.cluster.local:2379
+  # Secret (key "token") holding STUDIO_APP_VIDEO_ENGINE_CLUSTER_TOKEN; the same value must be configured on Studio.
+  studioAccessSecret: video-engine-cluster-studio-access
   engineAuthSecret: video-mcp-auth
 # Heavy workloads: no AppCenter probe body of their own; scope and lifecycle
 # belong to the video-engine-cluster app (appId override below).

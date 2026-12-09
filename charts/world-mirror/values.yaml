@@ -1,5 +1,5 @@
 appId: world-mirror
-appVersion: 0.1.6
+appVersion: "0.1.7"
 namespace: verdantflare-app
 workloadName: world-mirror
 station:
@@ -15,7 +15,7 @@ replicas: 0
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: world-mirror-control-v0.2.0
+    tag: world-mirror-control-v0.2.1
     pullPolicy: IfNotPresent
 storage:
   modelsClaim: models-world-reconstruct

@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ .Values.workloadName | default "video-lipsync" }}-metadata
+  name: video-lipsync-metadata
   namespace: {{ .Release.Namespace }}
 data:
   channel.yaml: |-

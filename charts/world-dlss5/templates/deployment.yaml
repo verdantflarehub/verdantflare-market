@@ -31,6 +31,7 @@ metadata:
     apps.verdantflare.com/world-model: 'true'
     verdantflare.io/gpu-device: rtx-5090
     verdantflare.io/route: route-c-dlss5
+    verdantflare.ai/appcenter-service: "false"
 spec:
   progressDeadlineSeconds: 600
   replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}
@@ -43,7 +44,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/daemon-config: {{ include (print $.Template.BasePath "/daemon-configmap.yaml") . | sha256sum }}
+        checksum/daemon-config: {{ (.Values.runtime | default dict) | toJson | sha256sum }}
       labels:
         app.kubernetes.io/name: world-dlss5
         app.kubernetes.io/part-of: verdantflare-world
@@ -185,11 +186,21 @@ spec:
             name: world-dlss5-daemon
             defaultMode: 0755
         - name: dlss5-nr-runtime
-          hostPath:
-            path: /data/models/dlss5-nr
-            type: Directory
+          {{- $modelClaim := (dig "modelClaim" "" (.Values.sidecar | default dict)) }}
+          {{- if $modelClaim }}
+          persistentVolumeClaim:
+            claimName: {{ $modelClaim | quote }}
+            readOnly: true
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
         - name: nvidia-wine-libs
-          hostPath:
-            path: /usr/lib/x86_64-linux-gnu/nvidia/wine
-            type: Directory
+          {{- $wineClaim := (dig "wineLibsClaim" "" (.Values.sidecar | default dict)) }}
+          {{- if $wineClaim }}
+          persistentVolumeClaim:
+            claimName: {{ $wineClaim | quote }}
+            readOnly: true
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
         {{- end }}

@@ -28,6 +28,7 @@ metadata:
     apps.verdantflare.com/brand: github
     apps.verdantflare.com/group: video
     apps.verdantflare.com/managed: 'true'
+    verdantflare.ai/appcenter-service: "false"
 spec:
   replicas: {{ if kindIs "invalid" .Values.replicas }}1{{ else }}{{ .Values.replicas }}{{ end }}
   strategy:

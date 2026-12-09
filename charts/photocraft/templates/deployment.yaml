@@ -1,12 +1,14 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.workloadName | default "photocraft-mcp-server" }}
+  name: photocraft-mcp-server
   namespace: {{ .Release.Namespace }}
   labels:
-    app.kubernetes.io/name: {{ .Values.workloadName | default "photocraft-mcp-server" }}
+    app.kubernetes.io/name: photocraft-mcp-server
     verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name }}
+    verdantflare.ai/appcenter-service: "false"
   annotations:
+    verdantflare.ai/appcenter-service: "false"
     apps.verdantflare.com/managed: 'true'
     apps.verdantflare.com/group: desktop
     station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
@@ -30,11 +32,11 @@ spec:
     type: Recreate
   selector:
     matchLabels:
-      app.kubernetes.io/name: {{ .Values.workloadName | default "photocraft-mcp-server" }}
+      app.kubernetes.io/name: photocraft-mcp-server
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: {{ .Values.workloadName | default "photocraft-mcp-server" }}
+        app.kubernetes.io/name: photocraft-mcp-server
         app.kubernetes.io/part-of: verdantflare-app
         verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name }}
     spec:

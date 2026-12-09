@@ -1,0 +1,35 @@
+{{- if (dig "create" false (.Values.storage | default dict)) }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.storage.modelsClaim | default "speech-models" }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/part-of: verdantflare-speech
+spec:
+  accessModes:
+    - ReadWriteOnce
+  {{- with .Values.storage.storageClassName }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.storage.modelsSize | default "40Gi" }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.storage.runtimeClaim | default "speech-runtime" }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/part-of: verdantflare-speech
+spec:
+  accessModes:
+    - ReadWriteOnce
+  {{- with .Values.storage.storageClassName }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.storage.runtimeSize | default "20Gi" }}
+{{- end }}
