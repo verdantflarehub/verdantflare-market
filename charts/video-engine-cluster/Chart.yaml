@@ -2,8 +2,8 @@ apiVersion: v2
 name: video-engine-cluster
 description: 视频引擎簇算子应用：FastH3、Regenerate 2K、Singularity 冷备、RIFE 常驻补帧与 Depth 五个紧耦合 GPU 工作负载合体安装，轻控制面统一承载任务台账、租约串联与引擎监控。
 type: application
-version: 0.1.2
-appVersion: "0.1.1"
+version: 0.1.3
+appVersion: "0.1.2"
 annotations:
   verdantflare.com/app-id: video-engine-cluster
   verdantflare.com/capabilities: '["videoh3.generate", "videoh3.regenerate2k", "videoh3.interpolate", "videoh3.depth", "video.regenerate_2k", "video.interpolate", "video.depth"]'

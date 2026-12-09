@@ -10,7 +10,7 @@ channelDiscovery:
     - fal
     - grok
     - google
-appVersion: 0.17.124
+appVersion: 0.17.125
 namespace: verdantflare-app
 workloadName: video-mcp-server
 station:
