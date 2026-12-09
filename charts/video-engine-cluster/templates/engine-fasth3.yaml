@@ -120,7 +120,7 @@ metadata:
     verdantflare.ai/appcenter-service: "false"
 spec:
   progressDeadlineSeconds: 600
-  replicas: {{ if kindIs "invalid" $cfg.replicas }}1{{ else }}{{ $cfg.replicas }}{{ end }}
+  replicas: {{ if kindIs "invalid" $cfg.replicas }}0{{ else }}{{ $cfg.replicas }}{{ end }}
   revisionHistoryLimit: 10
   selector:
     matchLabels:

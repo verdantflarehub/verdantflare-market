@@ -101,7 +101,7 @@ metadata:
     apps.verdantflare.com/managed: 'true'
     verdantflare.ai/appcenter-service: "false"
 spec:
-  replicas: {{ if kindIs "invalid" $cfg.replicas }}1{{ else }}{{ $cfg.replicas }}{{ end }}
+  replicas: {{ if kindIs "invalid" $cfg.replicas }}0{{ else }}{{ $cfg.replicas }}{{ end }}
   strategy:
     type: Recreate
   selector:
