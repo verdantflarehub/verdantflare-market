@@ -1,5 +1,6 @@
 appId: video-depth-anything
 appVersion: 0.2.5
+namespace: verdantflare-app
 workloadName: video-depth-anything
 station: {}
 image:
@@ -9,7 +10,7 @@ image:
 runtimeClassName: ''
 nodeSelector: {}
 storage:
-  create: true
+  create: false
   storageClassName: ''
   modelsClaim: models-depth-anything
   modelsSize: 10Gi

@@ -1,15 +1,15 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ .Values.workloadName | default "speech-cosyvoice3" }}
+  name: speech-cosyvoice3
   namespace: {{ .Release.Namespace }}
   labels:
     app.kubernetes.io/part-of: verdantflare-speech
-    app.kubernetes.io/name: {{ .Values.workloadName | default "speech-cosyvoice3" }}
+    app.kubernetes.io/name: speech-cosyvoice3
 spec:
   type: ClusterIP
   selector:
-    app.kubernetes.io/name: {{ .Values.workloadName | default "speech-cosyvoice3" }}
+    app.kubernetes.io/name: speech-cosyvoice3
   ports:
     - name: http
       port: 8080

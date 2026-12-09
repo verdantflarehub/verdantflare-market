@@ -1,10 +1,11 @@
+{{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: image-moss
   namespace: {{ .Release.Namespace }}
   labels:
-    app.kubernetes.io/name: image-moss
+    app.kubernetes.io/name: image-moss-control
     apps.verdantflare.com/managed: "true"
 automountServiceAccountToken: false
 ---
@@ -14,33 +15,51 @@ metadata:
   name: image-moss-control
   namespace: {{ .Release.Namespace }}
   labels:
-    app.kubernetes.io/name: image-moss
+    app.kubernetes.io/name: image-moss-control
     app.kubernetes.io/component: control-plane
+    app.kubernetes.io/part-of: verdantflare-image
     apps.verdantflare.com/managed: "true"
     apps.verdantflare.com/group: image
+    verdantflare.ai/appcenter-service: "true"
   annotations:
     verdantflare.ai/appcenter-service: "true"
     apps.verdantflare.com/display-name: MOSS Image
     station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
 spec:
   replicas: 1
   progressDeadlineSeconds: 180
   selector:
     matchLabels:
-      app.kubernetes.io/name: image-moss
+      app.kubernetes.io/name: image-moss-control
       app.kubernetes.io/component: control-plane
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: image-moss
+        app.kubernetes.io/name: image-moss-control
         app.kubernetes.io/component: control-plane
         verdantflare.ai/operator-db: "true"
+        verdantflare.com/app-id: image-moss
     spec:
       serviceAccountName: image-moss
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
       containers:
         - name: control
-          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "image-moss-control-v0.2.0" (.Values.control | default dict)) }}"
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "image-moss-control-v0.2.1" (.Values.control | default dict)) }}"
           imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
           ports:
             - name: http
@@ -48,13 +67,42 @@ spec:
           env:
             - name: VF_APP_ID
               value: "image-moss"
+            - name: VF_APP_VERSION
+              value: {{ .Chart.AppVersion | quote }}
+            - name: INSTALLATION_ID
+              value: {{ $st.installationId | default "" | quote }}
+            - name: MCP_SERVICE_ENDPOINT
+              value: "http://image-moss-control.verdantflare-app.svc.cluster.local:8080/mcp"
             - name: STATION_RUNTIME_URL
-              value: "http://station-runtime.verdantflare-station.svc:5056"
+              value: {{ (dig "runtimeUrl" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.control | default dict)) | quote }}
             - name: OPERATOR_ENGINE_TOKEN_PATH
               value: "/var/run/secrets/verdantflare/operator-engine/token"
+            - name: ETCD_ENDPOINTS
+              value: {{ (dig "etcdEndpoints" "http://etcd.verdantflare-station.svc.cluster.local:2379" (.Values.control | default dict)) | quote }}
+            - name: ETCD_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: etcd-client-image-moss
+                  key: active-username
+                  optional: true
+            - name: ETCD_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: etcd-client-image-moss
+                  key: active-password
+                  optional: true
+            - name: STUDIO_APP_IMAGE_MOSS_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ (dig "studioAccessSecret" "image-moss-studio-access" (.Values.control | default dict)) }}
+                  key: token
+                  optional: true
           envFrom:
             - secretRef:
                 name: image-moss-db-secret
+                optional: true
+            - secretRef:
+                name: {{ (dig "studioAccessSecret" "image-moss-studio-access" (.Values.control | default dict)) }}
                 optional: true
           livenessProbe:
             httpGet:
@@ -75,6 +123,11 @@ spec:
             limits:
               cpu: 200m
               memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           volumeMounts:
             - name: operator-engine-token
               mountPath: /var/run/secrets/verdantflare/operator-engine
@@ -94,11 +147,11 @@ metadata:
   name: image-moss-control
   namespace: {{ .Release.Namespace }}
   labels:
-    app.kubernetes.io/name: image-moss
+    app.kubernetes.io/name: image-moss-control
     app.kubernetes.io/component: control-plane
 spec:
   selector:
-    app.kubernetes.io/name: image-moss
+    app.kubernetes.io/name: image-moss-control
     app.kubernetes.io/component: control-plane
   ports:
     - name: http

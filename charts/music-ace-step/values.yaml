@@ -1,12 +1,13 @@
 appId: music-ace-step
-appVersion: "0.1.2"
+appVersion: "0.1.3"
+namespace: verdantflare-app
 workloadName: music-ace-step
 replicas: 0
 station: {}
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: music-ace-step-control-v0.2.0
+    tag: music-ace-step-control-v0.2.1
     pullPolicy: IfNotPresent
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
@@ -17,3 +18,6 @@ nodeSelector:
   nvidia.com/gpu.sharing-strategy: time-slicing
 storage:
   dataClaim: music-ace-step-data
+networkPolicy:
+  enabled: true
+  clientName: music-mcp-server

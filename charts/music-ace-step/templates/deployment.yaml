@@ -1,19 +1,33 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.workloadName | default "music-ace-step" }}
+  name: music-ace-step
   namespace: {{ .Release.Namespace }}
   labels:
     app.kubernetes.io/part-of: verdantflare-music
-    app.kubernetes.io/name: {{ .Values.workloadName | default "music-ace-step" }}
+    app.kubernetes.io/name: music-ace-step
     app.kubernetes.io/component: worker
     apps.verdantflare.com/managed: "true"
     apps.verdantflare.com/group: music
+    verdantflare.ai/appcenter-service: "false"
   annotations:
     verdantflare.ai/appcenter-service: "false"
     apps.verdantflare.com/display-name: Music ACE-Step 1.5
     apps.verdantflare.com/models: ACE-Step 1.5
     station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
 spec:
   replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}
   progressDeadlineSeconds: 3600
@@ -21,12 +35,12 @@ spec:
     type: Recreate
   selector:
     matchLabels:
-      app.kubernetes.io/name: {{ .Values.workloadName | default "music-ace-step" }}
+      app.kubernetes.io/name: music-ace-step
   template:
     metadata:
       labels:
         app.kubernetes.io/part-of: verdantflare-music
-        app.kubernetes.io/name: {{ .Values.workloadName | default "music-ace-step" }}
+        app.kubernetes.io/name: music-ace-step
         verdantflare.io/gpu-residency-target: "true"
     spec:
       automountServiceAccountToken: false

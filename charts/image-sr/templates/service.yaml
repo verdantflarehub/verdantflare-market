@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ .Values.workloadName | default "image-sr" }}
+  name: image-sr
   namespace: {{ .Release.Namespace }}
   annotations:
     station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
@@ -21,11 +21,11 @@ metadata:
     {{- end }}
   labels:
     app.kubernetes.io/part-of: verdantflare-image
-    app.kubernetes.io/name: {{ .Values.workloadName | default "image-sr" }}
+    app.kubernetes.io/name: image-sr
 spec:
   type: ClusterIP
   selector:
-    app.kubernetes.io/name: {{ .Values.workloadName | default "image-sr" }}
+    app.kubernetes.io/name: image-sr
   ports:
   - name: http
     port: 8080

@@ -1,4 +1,6 @@
 appId: video-minimax-h3-character-swap
+# Runtime engine release (image video-minimax-h3-character-swap-v<appVersion>);
+# the Market appVersion lives in Chart.yaml and is passed to the control plane.
 appVersion: 0.1.1
 namespace: verdantflare-app
 workloadName: video-minimax-h3-character-swap
@@ -35,7 +37,12 @@ pvcs: []
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: h3-charswap-control-v0.1.0
+    tag: h3-charswap-control-v0.1.1
     pullPolicy: IfNotPresent
   runtimeUrl: http://station-runtime.verdantflare-station.svc:5056
   gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc:5056
+  # MCP runtime self-registration (/verdantflare/mcp/services/video-minimax-h3-character-swap);
+  # credentials come from the Runtime-issued etcd-client-video-minimax-h3-character-swap Secret.
+  etcdEndpoints: http://etcd.verdantflare-station.svc.cluster.local:2379
+  # Secret (key "token") holding STUDIO_APP_VIDEO_MINIMAX_H3_CHARACTER_SWAP_TOKEN; the same value must be configured on Studio.
+  studioAccessSecret: video-minimax-h3-character-swap-studio-access

@@ -1,3 +1,5 @@
+{{- /* Station binding: Runtime injects station.* (engine-cluster subcharts read global.station first). */}}
+{{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -19,21 +21,22 @@ metadata:
     app.kubernetes.io/part-of: verdantflare-video
     apps.verdantflare.com/managed: "true"
     apps.verdantflare.com/group: video
+    verdantflare.ai/appcenter-service: "true"
   annotations:
     verdantflare.ai/appcenter-service: "true"
     apps.verdantflare.com/display-name: LatentSync 口型同步
     station.verdantflare.com/app-id: video-lipsync
-    {{- $st := ((.Values.global).station | default .Values.station) }}
-    {{- if $st }}
-    {{- if $st.stationId }}
-    station.verdantflare.com/station-id: {{ $st.stationId | quote }}
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
     {{- end }}
-    {{- if $st.organizationId }}
-    station.verdantflare.com/organization-id: {{ $st.organizationId | quote }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
     {{- end }}
-    {{- if $st.installationId }}
-    station.verdantflare.com/installation-id: {{ $st.installationId | quote }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
     {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
     {{- end }}
 spec:
   replicas: 1
@@ -56,7 +59,7 @@ spec:
         runAsUser: 65532
       containers:
         - name: control
-          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "video-lipsync-control-v0.1.0" (.Values.control | default dict)) }}"
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "video-lipsync-control-v0.1.1" (.Values.control | default dict)) }}"
           imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
           ports:
             - name: http
@@ -72,6 +75,32 @@ spec:
               value: "/var/run/secrets/verdantflare/operator-engine/token"
             - name: ARTIFACT_CONTENT_BASE
               value: "/video/artifacts/"
+            - name: VF_APP_VERSION
+              value: {{ .Chart.AppVersion | quote }}
+            - name: INSTALLATION_ID
+              value: {{ $st.installationId | default "" | quote }}
+            - name: MCP_SERVICE_ENDPOINT
+              value: "http://video-lipsync-control.verdantflare-app.svc.cluster.local:8080/mcp"
+            - name: ETCD_ENDPOINTS
+              value: {{ (dig "etcdEndpoints" "http://etcd.verdantflare-station.svc.cluster.local:2379" (.Values.control | default dict)) | quote }}
+            - name: ETCD_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: etcd-client-video-lipsync
+                  key: active-username
+                  optional: true
+            - name: ETCD_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: etcd-client-video-lipsync
+                  key: active-password
+                  optional: true
+            - name: STUDIO_APP_VIDEO_LIPSYNC_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ (dig "studioAccessSecret" "video-lipsync-studio-access" (.Values.control | default dict)) }}
+                  key: token
+                  optional: true
             - name: VIDEO_LIPSYNC_RUNTIME_URL
               value: {{ printf "http://video-lipsync.%s.svc.cluster.local:8000" .Release.Namespace | quote }}
           envFrom:

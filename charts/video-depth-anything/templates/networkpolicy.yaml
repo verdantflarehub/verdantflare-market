@@ -2,12 +2,12 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: {{ .Values.workloadName }}
+  name: video-depth-anything
   namespace: {{ .Release.Namespace }}
 spec:
   podSelector:
     matchLabels:
-      app.kubernetes.io/name: {{ .Values.workloadName }}
+      app.kubernetes.io/name: video-depth-anything
   policyTypes: [Ingress]
   ingress:
     - from:

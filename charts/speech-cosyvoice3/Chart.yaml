@@ -1,11 +1,11 @@
 apiVersion: v2
 name: speech-cosyvoice3
-description: Fun-CosyVoice3-0.5B multilingual zero-shot speech synthesis operator app
+description: Fun-CosyVoice3-0.5B multilingual zero-shot speech synthesis operator app with lightweight control plane and Studio AppDashboard
 type: application
-version: 0.2.0
-appVersion: "0.1.0"
+version: 0.2.1
+appVersion: "0.1.1"
 annotations:
   verdantflare.com/app-id: speech-cosyvoice3
   verdantflare.com/models: '["Fun-CosyVoice3-0.5B-2512"]'
   verdantflare.com/capabilities: '["cosyvoice3.synthesize", "speech.create"]'
-  verdantflare.com/images: '[{"component":"speech-cosyvoice3","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:speech-indextts2-v0.1.11"}]'
+  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:speech-cosyvoice3-control-v0.2.1"},{"component":"speech-cosyvoice3","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:speech-indextts2-v0.1.11"}]'

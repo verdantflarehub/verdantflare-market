@@ -1,19 +1,33 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.workloadName | default "music-rvc" }}
+  name: music-rvc
   namespace: {{ .Release.Namespace }}
   labels:
     app.kubernetes.io/part-of: verdantflare-music
-    app.kubernetes.io/name: {{ .Values.workloadName | default "music-rvc" }}
+    app.kubernetes.io/name: music-rvc
     app.kubernetes.io/component: worker
     apps.verdantflare.com/managed: "true"
     apps.verdantflare.com/group: music
+    verdantflare.ai/appcenter-service: "false"
   annotations:
     verdantflare.ai/appcenter-service: "false"
     apps.verdantflare.com/display-name: Music RVC v2
     apps.verdantflare.com/models: RVC v2
     station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
 spec:
   replicas: {{ if kindIs "invalid" .Values.replicas }}1{{ else }}{{ .Values.replicas }}{{ end }}
   progressDeadlineSeconds: 3600
@@ -21,12 +35,12 @@ spec:
     type: Recreate
   selector:
     matchLabels:
-      app.kubernetes.io/name: {{ .Values.workloadName | default "music-rvc" }}
+      app.kubernetes.io/name: music-rvc
   template:
     metadata:
       labels:
         app.kubernetes.io/part-of: verdantflare-music
-        app.kubernetes.io/name: {{ .Values.workloadName | default "music-rvc" }}
+        app.kubernetes.io/name: music-rvc
     spec:
       automountServiceAccountToken: false
       {{- with .Values.nodeSelector }}

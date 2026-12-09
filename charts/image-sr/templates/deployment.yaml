@@ -1,15 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.workloadName | default "image-sr" }}
+  name: image-sr
   namespace: {{ .Release.Namespace }}
   labels:
     app.kubernetes.io/part-of: verdantflare-image
-    app.kubernetes.io/name: {{ .Values.workloadName | default "image-sr" }}
+    app.kubernetes.io/name: image-sr
     app.kubernetes.io/version: {{ .Values.appVersion | default .Chart.AppVersion | quote }}
     app.kubernetes.io/component: worker
     apps.verdantflare.com/managed: 'true'
     apps.verdantflare.com/group: image
+    verdantflare.ai/appcenter-service: "false"
   annotations:
     verdantflare.ai/appcenter-service: "false"
     apps.verdantflare.com/display-name: Kandinsky ImageSR 2.0
@@ -36,7 +37,7 @@ spec:
   progressDeadlineSeconds: 1800
   selector:
     matchLabels: &selectorLabels
-      app.kubernetes.io/name: {{ .Values.workloadName | default "image-sr" }}
+      app.kubernetes.io/name: image-sr
   template:
     metadata:
       labels:

@@ -1,0 +1,11 @@
+apiVersion: v2
+name: speech-indextts2
+description: IndexTTS2 expressive Mandarin zero-shot speech synthesis operator app with lightweight control plane and Studio AppDashboard
+type: application
+version: 0.2.0
+appVersion: "0.1.1"
+annotations:
+  verdantflare.com/app-id: speech-indextts2
+  verdantflare.com/models: '["IndexTTS2"]'
+  verdantflare.com/capabilities: '["indextts2.synthesize", "speech.create"]'
+  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:speech-indextts2-control-v0.2.1"},{"component":"speech","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:speech-indextts2-v0.1.11"},{"component":"verify-models","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:speech-indextts2-v0.1.11"}]'

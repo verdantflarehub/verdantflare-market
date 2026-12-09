@@ -32,6 +32,7 @@ metadata:
     verdantflare.io/channel: fasth3
     verdantflare.io/gpu-device: rtx-5090
     verdantflare.io/route: h3-fasth3
+    verdantflare.ai/appcenter-service: "false"
 spec:
   progressDeadlineSeconds: 600
   replicas: {{ if kindIs "invalid" .Values.replicas }}1{{ else }}{{ .Values.replicas }}{{ end }}
@@ -165,7 +166,7 @@ spec:
         persistentVolumeClaim:
           claimName: {{ .Values.storage.projectsClaim | default "video-projects" }}
       - configMap:
-          name: {{ .Values.workloadName | default "video-minimax-h3-fasth3" }}-metadata
+          name: video-minimax-h3-fasth3-metadata
         name: channel-metadata
       - emptyDir:
           medium: Memory

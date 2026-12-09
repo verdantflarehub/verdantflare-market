@@ -21,18 +21,31 @@ DEFAULT_STATION_CHARTS=(
   midjourney
   image-moss
   image-sr
+  music-ace-step
   music-mcp
+  music-minimax-music3
+  music-rvc
+  music-uvr5
+  music-yue2
   network
+  photocraft
   project
   resources
+  speech-cosyvoice3
+  speech-indextts2
   speech-mcp
+  video-depth-anything
+  video-engine-cluster
   video-frame-interpolation
+  video-lipsync
   video-mcp
   video-minimax-h3-fasth3
   video-minimax-h3-regenerate-2k
   video-minimax-h3-character-swap
   video-minimax-h3-singularity
   world
+  world-3dgs
+  world-dlss5
   world-mcp
   world-mirror
 )

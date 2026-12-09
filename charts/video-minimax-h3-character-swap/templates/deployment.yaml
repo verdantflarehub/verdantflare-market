@@ -32,6 +32,7 @@ metadata:
     verdantflare.io/channel: character-swap
     verdantflare.io/gpu-device: rtx-5090
     verdantflare.io/route: h3-character-swap
+    verdantflare.ai/appcenter-service: "false"
 spec:
   progressDeadlineSeconds: 600
   replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}
@@ -44,7 +45,10 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/channel-metadata: {{ .Files.Get "channel.yaml" | sha256sum }}
+        {{- /* Control's restricted Service-ownership renderer has no .Files; Helm always does. */}}
+        {{- with .Files }}
+        checksum/channel-metadata: {{ .Get "channel.yaml" | sha256sum }}
+        {{- end }}
       labels:
         app.kubernetes.io/name: video-minimax-h3-character-swap
         app.kubernetes.io/part-of: verdantflare-video
@@ -161,7 +165,7 @@ spec:
         persistentVolumeClaim:
           claimName: {{ .Values.storage.projectsClaim | default "video-projects" }}
       - configMap:
-          name: {{ .Values.workloadName | default "video-minimax-h3-character-swap" }}-metadata
+          name: video-minimax-h3-character-swap-metadata
         name: channel-metadata
       - emptyDir:
           medium: Memory

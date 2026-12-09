@@ -1,15 +1,29 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.workloadName | default "image-face-fusion" }}
+  name: image-face-fusion
   namespace: {{ .Release.Namespace }}
   labels:
-    app.kubernetes.io/name: {{ .Values.workloadName | default "image-face-fusion" }}
+    app.kubernetes.io/name: image-face-fusion
     app.kubernetes.io/version: {{ .Values.appVersion | default .Chart.AppVersion | quote }}
     apps.verdantflare.com/managed: 'true'
+    verdantflare.ai/appcenter-service: "false"
   annotations:
     verdantflare.ai/appcenter-service: "false"
     station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
 spec:
   replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}
   strategy:
@@ -17,7 +31,7 @@ spec:
   progressDeadlineSeconds: 3600
   selector:
     matchLabels: &id001
-      app.kubernetes.io/name: {{ .Values.workloadName | default "image-face-fusion" }}
+      app.kubernetes.io/name: image-face-fusion
   template:
     metadata:
       labels:

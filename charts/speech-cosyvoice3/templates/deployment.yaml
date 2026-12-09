@@ -1,19 +1,33 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.workloadName | default "speech-cosyvoice3" }}
+  name: speech-cosyvoice3
   namespace: {{ .Release.Namespace }}
   labels:
     app.kubernetes.io/part-of: verdantflare-speech
-    app.kubernetes.io/name: {{ .Values.workloadName | default "speech-cosyvoice3" }}
+    app.kubernetes.io/name: speech-cosyvoice3
     app.kubernetes.io/component: worker
     apps.verdantflare.com/managed: "true"
     apps.verdantflare.com/group: speech
+    verdantflare.ai/appcenter-service: "false"
   annotations:
     verdantflare.ai/appcenter-service: "false"
     apps.verdantflare.com/display-name: Fun-CosyVoice3-0.5B
     apps.verdantflare.com/models: Fun-CosyVoice3-0.5B-2512
     station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
 spec:
   replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}
   strategy:
@@ -21,11 +35,11 @@ spec:
   progressDeadlineSeconds: 1800
   selector:
     matchLabels:
-      app.kubernetes.io/name: {{ .Values.workloadName | default "speech-cosyvoice3" }}
+      app.kubernetes.io/name: speech-cosyvoice3
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: {{ .Values.workloadName | default "speech-cosyvoice3" }}
+        app.kubernetes.io/name: speech-cosyvoice3
         app.kubernetes.io/part-of: verdantflare-speech
         speech.verdantflarehub.com/role: runtime
         verdantflare.io/gpu-residency-target: "true"

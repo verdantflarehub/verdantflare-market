@@ -1,0 +1,28 @@
+appId: speech-indextts2
+appVersion: "0.1.1"
+namespace: verdantflare-app
+workloadName: speech-indextts2
+replicas: 0
+station: {}
+control:
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: speech-indextts2-control-v0.2.1
+    pullPolicy: IfNotPresent
+image:
+  repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+  tag: speech-indextts2-v0.1.11
+  pullPolicy: Always
+nodeSelector:
+  verdantflare.io/speech-storage: local-v1
+storage:
+  create: false
+  storageClassName: local-nvme
+  modelsClaim: speech-models
+  modelsSize: 40Gi
+  asrModelsClaim: lyrics-aligner-models
+  runtimeClaim: speech-runtime
+  runtimeSize: 20Gi
+networkPolicy:
+  enabled: true
+  clientName: speech-mcp-server

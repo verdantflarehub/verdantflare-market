@@ -1,5 +1,6 @@
 appId: music-rvc
-appVersion: "0.2.5"
+appVersion: "0.2.6"
+namespace: verdantflare-app
 workloadName: music-rvc
 replicas: 1
 residencyMode: resident-cpu
@@ -8,7 +9,7 @@ station: {}
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: music-rvc-control-v0.2.0
+    tag: music-rvc-control-v0.2.1
     pullPolicy: IfNotPresent
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
@@ -17,3 +18,6 @@ image:
 nodeSelector: {}
 storage:
   modelsClaim: rvc-models
+networkPolicy:
+  enabled: true
+  clientName: music-mcp-server

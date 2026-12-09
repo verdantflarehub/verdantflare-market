@@ -1,4 +1,6 @@
 appId: video-lipsync
+# Runtime engine release (image video-lipsync-v<appVersion>); the Market
+# appVersion lives in Chart.yaml and is passed to the control plane.
 appVersion: "0.1.5"
 namespace: verdantflare-app
 workloadName: video-lipsync
@@ -37,7 +39,12 @@ pvcs: []
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: video-lipsync-control-v0.1.0
+    tag: video-lipsync-control-v0.1.1
     pullPolicy: IfNotPresent
   runtimeUrl: http://station-runtime.verdantflare-station.svc:5056
   gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc:5056
+  # MCP runtime self-registration (/verdantflare/mcp/services/video-lipsync);
+  # credentials come from the Runtime-issued etcd-client-video-lipsync Secret.
+  etcdEndpoints: http://etcd.verdantflare-station.svc.cluster.local:2379
+  # Secret (key "token") holding STUDIO_APP_VIDEO_LIPSYNC_TOKEN; the same value must be configured on Studio.
+  studioAccessSecret: video-lipsync-studio-access
