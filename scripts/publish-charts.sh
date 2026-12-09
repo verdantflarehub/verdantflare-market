@@ -95,6 +95,7 @@ for chart in "${TARGET_CHARTS[@]}"; do
   fi
 
   echo "=== Validating ${chart} ==="
+  helm dependency build "${chart_dir}" >/dev/null
   helm lint "${chart_dir}"
   if ! grep -Eq '^type:\s*library\b' "${chart_dir}/Chart.yaml"; then
     helm template "${chart}" "${chart_dir}" --namespace verdantflare-app >/dev/null
@@ -122,7 +123,6 @@ print(json.dumps({
     exit 1
   fi
 
-  helm dependency build "${chart_dir}" >/dev/null
   helm package "${chart_dir}" --destination "${DIST_DIR}" >/dev/null
 
   pkg_file="${DIST_DIR}/${chart_name}-${chart_version}.tgz"
