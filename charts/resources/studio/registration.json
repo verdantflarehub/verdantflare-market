@@ -1,0 +1,77 @@
+{
+  "appApiPolicyRef": "resources-dashboard-v1",
+  "backend": {
+    "origin": "http://app-resources.verdantflare-app.svc.cluster.local:8000",
+    "tokenEnv": "STUDIO_APP_RESOURCES_TOKEN",
+    "declarationPath": "/internal/dashboard/declaration",
+    "indexPath": "/internal/dashboard/index",
+    "assetPath": "/dashboard/",
+    "assetPrefix": "dashboard/"
+  },
+  "grants": [
+    "app.request",
+    "navigation.request"
+  ],
+  "rules": [
+    {
+      "method": "GET",
+      "path": "/api/v1/dashboard",
+      "upstreamPath": "/api/v1/dashboard",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workspaces",
+      "upstreamPath": "/api/v1/workspaces",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/models",
+      "upstreamPath": "/api/v1/models",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/gpu-scheduler",
+      "upstreamPath": "/api/v1/gpu-scheduler",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/workspaces/release",
+      "upstreamPath": "/api/v1/workspaces/release",
+      "maxBody": 16384,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/models/evict",
+      "upstreamPath": "/api/v1/models/evict",
+      "maxBody": 16384,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/gpu-residency/evict",
+      "upstreamPath": "/api/v1/gpu-residency/evict",
+      "maxBody": 16384,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/gpu-residency/force-drain",
+      "upstreamPath": "/api/v1/gpu-residency/force-drain",
+      "maxBody": 16384,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    }
+  ]
+}
