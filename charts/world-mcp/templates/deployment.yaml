@@ -100,6 +100,12 @@ spec:
                   name: {{ (dig "replayAccessSecret" "world-stage-replay-access" (.Values.stage | default dict)) }}
                   key: token
                   optional: true
+            - name: WORLD_STAGE_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ (dig "databaseSecret" "app-world-secret" (.Values.stage | default dict)) }}
+                  key: {{ (dig "databaseKey" "WORLD_DATABASE_URL" (.Values.stage | default dict)) }}
+                  optional: true
             {{- with .Values.operators }}
             - name: WORLDMIRROR_OPERATOR_MCP_URL
               value: {{ .worldMirrorMcpUrl | default "" | quote }}

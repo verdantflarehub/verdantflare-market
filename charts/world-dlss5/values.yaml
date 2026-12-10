@@ -30,8 +30,8 @@ sidecar:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
     tag: dlss5-nr-0.1.2
     pullPolicy: Always
-  modelClaim: ''
-  wineLibsClaim: ''
+  modelClaim: models-dlss5-nr
+  wineLibsClaim: nvidia-wine-libs-ro
 nodeSelector:
   kubernetes.io/hostname: verdentflare-5090
 networkPolicy:

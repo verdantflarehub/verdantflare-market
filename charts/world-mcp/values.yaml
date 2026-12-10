@@ -1,5 +1,5 @@
 appId: world-mcp
-appVersion: 0.1.15
+appVersion: 0.1.16
 namespace: verdantflare-app
 workloadName: world-mcp-server
 # Runtime replaces station.* with the authenticated installation identity.
@@ -12,7 +12,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: world-mcp-v0.1.15
+  tag: world-mcp-v0.1.16
   pullPolicy: Always
 replicas: 1
 operators:
@@ -37,5 +37,7 @@ stage:
   controlAccessSecret: world-stage-ue5-studio-access
   supervisorUrl: http://world-stage-ue5.verdantflare-app.svc.cluster.local:8000
   remoteControlUrl: http://world-stage-ue5.verdantflare-app.svc.cluster.local:8000
-  replayUrl: ''
+  replayUrl: http://world-stage-replay.verdantflare-app.svc.cluster.local:8000
   replayAccessSecret: world-stage-replay-access
+  databaseSecret: app-world-secret
+  databaseKey: WORLD_DATABASE_URL

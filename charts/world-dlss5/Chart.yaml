@@ -2,7 +2,7 @@ apiVersion: v2
 name: world-dlss5
 description: RTX 5090 DLSS 5 (honest_tench) Sim2Real 停帧、6-Cam BEV 与 1080p Take Log 逐帧增强模型算子应用（路线 C）：含轻控制面、Studio AppDashboard 与按需 GPU 调度。
 type: application
-version: 0.2.2
+version: 0.2.3
 appVersion: "0.1.4"
 annotations:
   verdantflare.com/app-id: world-dlss5
