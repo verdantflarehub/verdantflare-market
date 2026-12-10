@@ -33,7 +33,7 @@
           }
         }
       },
-      "execution_state": "adapter_connected_unverified"
+      "execution_state": "enabled"
     },
     {
       "capability_id": "mj.v8_2.generate",
@@ -56,7 +56,7 @@
           }
         }
       },
-      "execution_state": "adapter_connected_unverified"
+      "execution_state": "enabled"
     },
     {
       "capability_id": "mj.v8_2.edit",
@@ -125,7 +125,7 @@
           }
         }
       },
-      "execution_state": "adapter_connected_unverified"
+      "execution_state": "enabled"
     },
     {
       "capability_id": "mj.niji_8.edit",
