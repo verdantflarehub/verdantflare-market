@@ -1,0 +1,111 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: world-stage-replay
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+  labels:
+    app.kubernetes.io/component: replay-coordinator
+    app.kubernetes.io/name: world-stage-replay
+    app.kubernetes.io/part-of: verdantflare-world
+    apps.verdantflare.com/brand: vf
+    apps.verdantflare.com/group: world
+    apps.verdantflare.com/managed: 'true'
+    apps.verdantflare.com/world-model: 'true'
+    verdantflare.ai/appcenter-service: "false"
+spec:
+  replicas: 1
+  progressDeadlineSeconds: 180
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: world-stage-replay
+      app.kubernetes.io/component: replay-coordinator
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: world-stage-replay
+        app.kubernetes.io/component: replay-coordinator
+        app.kubernetes.io/part-of: verdantflare-world
+        apps.verdantflare.com/world-model: 'true'
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: replay
+          image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" | quote }}
+          env:
+            - name: WORLD_STAGE_MODE
+              value: replay-coordinator
+            - name: WORLD_STAGE_WORKSPACE
+              value: /workspace
+            - name: WORLD_DLSS5_URL
+              value: "http://world-dlss5.verdantflare-app.svc.cluster.local:8000"
+            - name: WORLD_DLSS5_CONTROL_URL
+              value: "http://world-dlss5-control.verdantflare-app.svc.cluster.local:8080"
+            - name: WORLD_3DGS_CONTROL_URL
+              value: "http://world-3dgs-control.verdantflare-app.svc.cluster.local:8080"
+            - name: WORLD_STAGE_REPLAY_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: world-stage-replay-access
+                  key: token
+                  optional: true
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+          ports:
+            - containerPort: 8000
+              name: http
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi
+          volumeMounts:
+            - mountPath: /workspace
+              name: workspace
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: {{ (dig "workspaceClaim" "world-reconstruct-tasks" (.Values.storage | default dict)) }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: world-stage-replay
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: world-stage-replay
+    app.kubernetes.io/component: replay-coordinator
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: world-stage-replay
+    app.kubernetes.io/component: replay-coordinator
+  ports:
+    - name: http
+      port: 8000
+      protocol: TCP
+      targetPort: http

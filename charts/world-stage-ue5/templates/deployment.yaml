@@ -1,0 +1,187 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: world-stage-ue5
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- with .Values.station }}
+    {{- with .stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with .organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with .installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with .templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
+    {{- end }}
+  labels:
+    app.kubernetes.io/component: engine
+    app.kubernetes.io/name: world-stage-ue5
+    app.kubernetes.io/part-of: verdantflare-world
+    app.kubernetes.io/version: {{ .Values.appVersion | default "0.1.0" | quote }}
+    apps.verdantflare.com/brand: vf
+    apps.verdantflare.com/group: world
+    apps.verdantflare.com/managed: 'true'
+    apps.verdantflare.com/world-model: 'true'
+    verdantflare.io/gpu-device: rtx-5090
+    verdantflare.io/route: l1-live-stage-ue5
+    verdantflare.ai/appcenter-service: "false"
+spec:
+  progressDeadlineSeconds: 600
+  replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: world-stage-ue5
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        checksum/runtime-config: {{ (.Values.runtime | default dict) | toJson | sha256sum }}
+      labels:
+        app.kubernetes.io/name: world-stage-ue5
+        app.kubernetes.io/part-of: verdantflare-world
+        apps.verdantflare.com/world-model: 'true'
+        verdantflare.io/gpu-device: rtx-5090
+        verdantflare.io/gpu-residency-target: 'true'
+        verdantflare.io/route: l1-live-stage-ue5
+    spec:
+      automountServiceAccountToken: false
+      {{- if (dig "enabled" true (.Values.enhancer | default dict)) }}
+      # 0-GPU initContainer stages Wine / Proton runtime files so the Pod requests ONLY ONE
+      # nvidia.com/gpu slot on the main runtime container (preventing K8s time-slicing cross-GPU split).
+      initContainers:
+        - name: stage-wine-runtime
+          image: {{ printf "%s:%s" (dig "wineInitImage" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.enhancer | default dict)) (dig "wineInitImage" "tag" "dlss5-nr-0.1.2" (.Values.enhancer | default dict)) | quote }}
+          imagePullPolicy: {{ (dig "wineInitImage" "pullPolicy" "IfNotPresent" (.Values.enhancer | default dict)) | quote }}
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -eu
+              mkdir -p /opt/vf-wine-stage
+              if [ -d /opt/proton_files ]; then
+                cp -a /opt/proton_files /opt/vf-wine-stage/
+              fi
+              if [ -f /work/setup_prefix.sh ]; then
+                cp -f /work/setup_prefix.sh /opt/vf-wine-stage/setup_prefix.sh
+              fi
+          volumeMounts:
+            - name: staged-wine-runtime
+              mountPath: /opt/vf-wine-stage
+      {{- end }}
+      containers:
+        - name: runtime
+          image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" | quote }}
+          env:
+            - name: WORLD_STAGE_WORKSPACE
+              value: /workspace
+            - name: WORLD_STAGE_DDC_DIR
+              value: /ddc
+            - name: WORLD_STAGE_SHM_DIR
+              value: /dev/shm
+            - name: WORLD_STAGE_PEAK_BUDGET_MIB
+              value: {{ (dig "peakBudgetMiB" "16384" (.Values.runtime | default dict)) | quote }}
+            - name: REQUIRE_STATION_LEASE
+              value: {{ (dig "requireStationLease" "1" (.Values.runtime | default dict)) | quote }}
+            - name: NVIDIA_DRIVER_CAPABILITIES
+              value: "all"
+            # NOTE (T1.2 / CL05): NVIDIA_VISIBLE_DEVICES=all is strictly FORBIDDEN here so nvidia-device-plugin
+            # enforces single-GPU isolation paired with stage-supervisor's GPU_UUID == LEASED_GPU_UUID exit-77 guard.
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+          ports:
+            - containerPort: 8000
+              name: http
+              protocol: TCP
+          readinessProbe:
+            failureThreshold: 6
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 3
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /livez
+              port: http
+              scheme: HTTP
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              nvidia.com/gpu: '1'
+            requests:
+              nvidia.com/gpu: '1'
+          volumeMounts:
+            - mountPath: /workspace
+              name: workspace
+            - mountPath: /ddc
+              name: ue5-ddc
+            - mountPath: /dev/shm
+              name: shared-memory
+            {{- if (dig "enabled" true (.Values.enhancer | default dict)) }}
+            - mountPath: /opt/vf-wine-stage
+              name: staged-wine-runtime
+              readOnly: true
+            - mountPath: /host_data/models/dlss5-nr
+              name: dlss5-nr-runtime
+              readOnly: true
+            - mountPath: /usr/lib/x86_64-linux-gnu/nvidia/wine
+              name: nvidia-wine-libs
+              readOnly: true
+            {{- end }}
+      dnsPolicy: ClusterFirst
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: {{ (dig "workspaceClaim" "world-reconstruct-tasks" (.Values.storage | default dict)) }}
+        - name: ue5-ddc
+          persistentVolumeClaim:
+            claimName: {{ (dig "ddcClaim" "world-ue5-ddc-pvc" (.Values.storage | default dict)) }}
+        - name: shared-memory
+          emptyDir:
+            medium: Memory
+            sizeLimit: {{ (dig "shmSizeLimit" "8Gi" (.Values.storage | default dict)) }}
+        {{- if (dig "enabled" true (.Values.enhancer | default dict)) }}
+        - name: staged-wine-runtime
+          emptyDir: {}
+        - name: dlss5-nr-runtime
+          {{- $modelClaim := (dig "modelClaim" "" (.Values.enhancer | default dict)) }}
+          {{- if $modelClaim }}
+          persistentVolumeClaim:
+            claimName: {{ $modelClaim | quote }}
+            readOnly: true
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+        - name: nvidia-wine-libs
+          {{- $wineClaim := (dig "wineLibsClaim" "" (.Values.enhancer | default dict)) }}
+          {{- if $wineClaim }}
+          persistentVolumeClaim:
+            claimName: {{ $wineClaim | quote }}
+            readOnly: true
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+        {{- end }}

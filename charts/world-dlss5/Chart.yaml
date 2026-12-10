@@ -1,12 +1,12 @@
 apiVersion: v2
 name: world-dlss5
-description: RTX 5090 DLSS 5 (honest_tench) Sim2Real 停帧与 6-Cam BEV 增强模型算子应用（路线 C）：含轻控制面、Studio AppDashboard 与按需 GPU 调度。
+description: RTX 5090 DLSS 5 (honest_tench) Sim2Real 停帧、6-Cam BEV 与 1080p Take Log 逐帧增强模型算子应用（路线 C）：含轻控制面、Studio AppDashboard 与按需 GPU 调度。
 type: application
-version: 0.2.1
-appVersion: "0.1.3"
+version: 0.2.2
+appVersion: "0.1.4"
 annotations:
   verdantflare.com/app-id: world-dlss5
   verdantflare.com/dependencies: '[{"appId":"world-mcp","versionRange":">=0.1.10"}]'
   verdantflare.com/capabilities: '["worlddlss5.enhance", "world.reconstruct"]'
   verdantflare.com/models: '["DLSS5-honest_tench"]'
-  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-dlss5-control-v0.2.1"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-dlss5-v0.1.2"},{"component":"dlss5-nr","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:dlss5-nr-0.1.2"}]'
+  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-dlss5-control-v0.2.1"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-dlss5-v0.1.4"},{"component":"dlss5-nr","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:dlss5-nr-0.1.2"}]'

@@ -54,6 +54,16 @@ spec:
               value: /etc/app/ca/ca.crt
             - name: WORLD_PRODUCER_URL
               value: http://studio-blender-content.verdantflare-station.svc.cluster.local:8001
+            - name: WORLD_MCP_INTERNAL_URL
+              value: {{ (dig "worldMcpInternalUrl" "" (.Values.services | default dict)) | quote }}
+            - name: WORLD_MCP_INTERNAL_CA_FILE
+              value: /etc/app/ca/ca.crt
+            - name: WORLD_MCP_INTERNAL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: world-mcp-secret
+                  key: WORLD_MCP_SERVICE_TOKEN
+                  optional: true
             - name: WORLD_APP_ID
               value: {{ .Values.appId | default .Chart.Name | quote }}
             - name: WORLD_INSTALLATION_ID

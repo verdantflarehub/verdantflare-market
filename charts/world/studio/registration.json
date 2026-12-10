@@ -85,6 +85,90 @@
       "upstreamPath": "/api/v1/world/review/status",
       "maxBody": 1048576,
       "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/stage/open",
+      "upstreamPath": "/api/v1/world/stage/open",
+      "maxBody": 262144,
+      "timeoutSeconds": 120
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/stage/status",
+      "upstreamPath": "/api/v1/world/stage/status",
+      "maxBody": 262144,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/stage/control_light",
+      "upstreamPath": "/api/v1/world/stage/control_light",
+      "maxBody": 262144,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/stage/sequence_lights",
+      "upstreamPath": "/api/v1/world/stage/sequence_lights",
+      "maxBody": 262144,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/stage/set_camera",
+      "upstreamPath": "/api/v1/world/stage/set_camera",
+      "maxBody": 262144,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/stage/enhancer/set",
+      "upstreamPath": "/api/v1/world/stage/enhancer/set",
+      "maxBody": 262144,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/stage/webrtc/session",
+      "upstreamPath": "/api/v1/world/stage/webrtc/session",
+      "maxBody": 65536,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/stage/webrtc/ice",
+      "upstreamPath": "/api/v1/world/stage/webrtc/ice",
+      "maxBody": 65536,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/stage/webrtc/close",
+      "upstreamPath": "/api/v1/world/stage/webrtc/close",
+      "maxBody": 65536,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/stage/record_take",
+      "upstreamPath": "/api/v1/world/stage/record_take",
+      "maxBody": 262144,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/stage/close",
+      "upstreamPath": "/api/v1/world/stage/close",
+      "maxBody": 262144,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/stage/replay_render",
+      "upstreamPath": "/api/v1/world/stage/replay_render",
+      "maxBody": 262144,
+      "timeoutSeconds": 60
     }
   ],
   "mcp": {

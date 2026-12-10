@@ -1,0 +1,39 @@
+appId: world-stage-ue5
+appVersion: "0.1.0"
+namespace: verdantflare-app
+workloadName: world-stage-ue5
+station:
+  stationId: ''
+  organizationId: ''
+  installationId: ''
+  templateHash: ''
+image:
+  repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+  tag: world-stage-ue5-v0.1.0
+  pullPolicy: Always
+replicas: 0
+control:
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: world-stage-ue5-control-v0.1.0
+    pullPolicy: IfNotPresent
+storage:
+  workspaceClaim: world-reconstruct-tasks
+  ddcClaim: world-ue5-ddc-pvc
+  shmSizeLimit: 8Gi
+runtime:
+  peakBudgetMiB: 16384
+  requireStationLease: "1"
+enhancer:
+  enabled: true
+  wineInitImage:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: dlss5-nr-0.1.2
+    pullPolicy: IfNotPresent
+  modelClaim: ''
+  wineLibsClaim: ''
+nodeSelector:
+  kubernetes.io/hostname: verdentflare-5090
+networkPolicy:
+  enabled: true
+  clientName: world-mcp-server

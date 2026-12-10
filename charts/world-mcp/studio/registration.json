@@ -87,7 +87,16 @@
       "world.job_status",
       "world.job_cancel",
       "world.job_result",
-      "world.publish"
+      "world.publish",
+      "world.stage.open",
+      "world.stage.status",
+      "world.stage.control_light",
+      "world.stage.sequence_lights",
+      "world.stage.set_camera",
+      "world.stage.enhancer.set",
+      "world.stage.record_take",
+      "world.stage.close",
+      "world.stage.replay_render"
     ]
   }
 }

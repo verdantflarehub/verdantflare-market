@@ -80,6 +80,26 @@ spec:
               value: {{ (dig "world3dgsUrl" "" (.Values.services | default dict)) | quote }}
             - name: WORLD_DLSS5_URL
               value: {{ (dig "worldDlss5Url" "" (.Values.services | default dict)) | quote }}
+            - name: WORLD_STAGE_UE5_CONTROL_URL
+              value: {{ (dig "controlUrl" "" (.Values.stage | default dict)) | quote }}
+            - name: WORLD_STAGE_UE5_SUPERVISOR_URL
+              value: {{ (dig "supervisorUrl" "" (.Values.stage | default dict)) | quote }}
+            - name: WORLD_STAGE_UE5_RC_URL
+              value: {{ (dig "remoteControlUrl" "" (.Values.stage | default dict)) | quote }}
+            - name: WORLD_STAGE_UE5_CONTROL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ (dig "controlAccessSecret" "world-stage-ue5-studio-access" (.Values.stage | default dict)) }}
+                  key: token
+                  optional: true
+            - name: WORLD_STAGE_REPLAY_URL
+              value: {{ (dig "replayUrl" "" (.Values.stage | default dict)) | quote }}
+            - name: WORLD_STAGE_REPLAY_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ (dig "replayAccessSecret" "world-stage-replay-access" (.Values.stage | default dict)) }}
+                  key: token
+                  optional: true
             {{- with .Values.operators }}
             - name: WORLDMIRROR_OPERATOR_MCP_URL
               value: {{ .worldMirrorMcpUrl | default "" | quote }}
