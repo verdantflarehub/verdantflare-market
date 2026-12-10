@@ -91,7 +91,7 @@
       "path": "/api/v1/world/stage/open",
       "upstreamPath": "/api/v1/world/stage/open",
       "maxBody": 262144,
-      "timeoutSeconds": 120
+      "timeoutSeconds": 60
     },
     {
       "method": "POST",
