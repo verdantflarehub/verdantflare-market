@@ -1,7 +1,7 @@
 appId: world-stage-ue5
-appVersion: "0.1.0"
+appVersion: "0.1.1"
 namespace: verdantflare-app
-workloadName: world-stage-ue5
+workloadName: world-stage-ue5-control
 station:
   stationId: ''
   organizationId: ''
@@ -9,7 +9,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: world-stage-ue5-v0.1.0
+  tag: world-stage-ue5-v0.1.1
   pullPolicy: Always
 replicas: 0
 control:
@@ -30,8 +30,8 @@ enhancer:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
     tag: dlss5-nr-0.1.2
     pullPolicy: IfNotPresent
-  modelClaim: ''
-  wineLibsClaim: ''
+  modelClaim: models-dlss5-nr
+  wineLibsClaim: nvidia-wine-libs-ro
 nodeSelector:
   kubernetes.io/hostname: verdentflare-5090
 networkPolicy:

@@ -51,6 +51,7 @@ spec:
         app.kubernetes.io/component: control-plane
         verdantflare.ai/operator-db: "true"
         verdantflare.com/app-id: world-stage-ue5
+        verdantflare.io/gpu-scheduler-client: "true"
     spec:
       serviceAccountName: world-stage-ue5
       automountServiceAccountToken: false
@@ -75,6 +76,14 @@ spec:
               value: "http://world-stage-ue5-control.verdantflare-app.svc.cluster.local:8080/mcp"
             - name: STATION_RUNTIME_URL
               value: {{ (dig "runtimeUrl" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.control | default dict)) | quote }}
+            - name: GPU_SCHEDULER_URL
+              value: {{ (dig "gpuSchedulerUrl" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.control | default dict)) | quote }}
+            - name: GPU_SCHEDULER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: world-stage-ue5-gpu-scheduler-client
+                  key: token
+                  optional: true
             - name: OPERATOR_ENGINE_TOKEN_PATH
               value: "/var/run/secrets/verdantflare/operator-engine/token"
             - name: ETCD_ENDPOINTS

@@ -2,11 +2,11 @@ apiVersion: v2
 name: world-stage-ue5
 description: RTX 5090 数字世界 L1 云端实时活片场运行时算子应用（UE5.5.4 Nanite + Hardware Lumen + 原生 Frame Bus E0/E1 可插拔实时 DLSS 5 + 单流 split_x 同轴对比卷轴 + -DLCName 增量分块 Cook）。
 type: application
-version: 0.1.0
-appVersion: "0.1.0"
+version: 0.1.1
+appVersion: "0.1.1"
 annotations:
   verdantflare.com/app-id: world-stage-ue5
   verdantflare.com/dependencies: '[{"appId":"world-mcp","versionRange":">=0.1.11"}]'
   verdantflare.com/capabilities: '["worldstageue5.session", "world.stage.open"]'
   verdantflare.com/models: '["UE5.5.4-Lumen", "DLSS5-honest_tench"]'
-  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-stage-ue5-control-v0.1.0"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-stage-ue5-v0.1.0"},{"component":"wine-init","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:dlss5-nr-0.1.2"}]'
+  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-stage-ue5-control-v0.1.0"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-stage-ue5-v0.1.1"},{"component":"wine-init","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:dlss5-nr-0.1.2"}]'
