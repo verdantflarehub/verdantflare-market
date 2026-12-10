@@ -155,7 +155,7 @@ spec:
         - name: FASTH3_AUDIO_VAE_NAME
           value: minimax_h3_audio_vae_fp32.safetensors
         - name: FASTH3_TASK_ROOT
-          value: /data/projects/fasth3/tasks
+          value: /var/lib/verdantflare-guard/tasks
         - name: FASTH3_MIN_FREE_VRAM_MIB
           value: {{ (dig "minFreeVramMib" "28672" $rt) | quote }}
         - name: FASTH3_RUNTIME_VERSION

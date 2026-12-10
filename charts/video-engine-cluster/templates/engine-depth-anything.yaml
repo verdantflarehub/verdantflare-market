@@ -152,7 +152,7 @@ spec:
         - name: CONTAINER_ID
           value: pod-$(POD_UID)-runtime
         - name: DEPTH_PROJECT_ROOT
-          value: /data/depth
+          value: /var/lib/verdantflare-guard/tasks
         - name: VIDEO_ARTIFACT_ROOT
           value: /source/video-mcp
         ports:

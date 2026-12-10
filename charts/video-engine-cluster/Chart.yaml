@@ -2,10 +2,10 @@ apiVersion: v2
 name: video-engine-cluster
 description: 视频引擎簇算子应用：FastH3、Regenerate 2K、Singularity 冷备、RIFE 常驻补帧与 Depth 五个紧耦合 GPU 工作负载合体安装，轻控制面统一承载任务台账、租约串联与引擎监控。
 type: application
-version: 0.1.11
-appVersion: "0.1.10"
+version: 0.1.12
+appVersion: "0.1.11"
 annotations:
   verdantflare.com/app-id: video-engine-cluster
   verdantflare.com/capabilities: '["videoh3.generate", "videoh3.regenerate2k", "videoh3.interpolate", "videoh3.depth", "video.regenerate_2k", "video.interpolate", "video.depth"]'
   verdantflare.com/models: '["MiniMax H3 Ref2VA · FastH3", "Open-H3-Regenerate-2K-IC", "MiniMax H3 Ref2VA · Singularity", "RIFE IFNet", "Video Depth Anything Small"]'
-  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-engine-cluster-control-v0.1.10"},{"component":"fasth3","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-minimax-h3-fasth3-v0.1.4"},{"component":"regenerate-2k","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-minimax-h3-regenerate-2k-v0.1.4"},{"component":"singularity","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-minimax-h3-singularity-v0.1.41"},{"component":"rife","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-frame-interpolation-v0.2.7"},{"component":"depth","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-depth-anything-v0.2.5"}]'
+  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-engine-cluster-control-v0.1.11"},{"component":"fasth3","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-minimax-h3-fasth3-v0.1.4"},{"component":"regenerate-2k","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-minimax-h3-regenerate-2k-v0.1.4"},{"component":"singularity","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-minimax-h3-singularity-v0.1.41"},{"component":"rife","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-frame-interpolation-v0.2.7"},{"component":"depth","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-depth-anything-v0.2.5"}]'
