@@ -179,7 +179,7 @@ spec:
         - name: VIDEO_GPU_GRANT_POLICY
           value: {{ (dig "gpuGrantPolicy" "permissive" $rt) | quote }}
         - name: VF_GPU_GUARD_STATE_PATH
-          value: /data/projects/singularity/.gpu_guard_state.json
+          value: /var/lib/verdantflare-guard/gpu_guard_state.json
         - name: STATION_GPU_SCHEDULER_TOKEN
           valueFrom:
             secretKeyRef:
@@ -234,6 +234,8 @@ spec:
         terminationMessagePath: /dev/termination-log
         terminationMessagePolicy: File
         volumeMounts:
+        - name: guard-state
+          mountPath: /var/lib/verdantflare-guard
         - mountPath: /models/MiniMax-H3
           name: models
           readOnly: true
@@ -253,6 +255,8 @@ spec:
       securityContext: {}
       terminationGracePeriodSeconds: 30
       volumes:
+      - name: guard-state
+        emptyDir: {}
       - name: models
         persistentVolumeClaim:
           claimName: {{ (dig "existingClaim" "models-minimax-h3" $storage) }}
