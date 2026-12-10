@@ -36,58 +36,6 @@
       "execution_state": "adapter_connected_unverified"
     },
     {
-      "capability_id": "mj.v9.edit",
-      "type": "image",
-      "model_id": "midjourney-v9",
-      "operation": "image.edit",
-      "parameter_schema": {
-        "type": "object",
-        "properties": {
-          "prompt": {
-            "type": "string"
-          },
-          "speed": {
-            "type": "string",
-            "enum": [
-              "relax",
-              "fast",
-              "turbo"
-            ]
-          },
-          "thinking": {
-            "type": "boolean"
-          }
-        }
-      },
-      "execution_state": "catalog_only"
-    },
-    {
-      "capability_id": "mj.v9.inpaint",
-      "type": "image",
-      "model_id": "midjourney-v9",
-      "operation": "image.inpaint",
-      "parameter_schema": {
-        "type": "object",
-        "properties": {
-          "prompt": {
-            "type": "string"
-          },
-          "speed": {
-            "type": "string",
-            "enum": [
-              "relax",
-              "fast",
-              "turbo"
-            ]
-          },
-          "thinking": {
-            "type": "boolean"
-          }
-        }
-      },
-      "execution_state": "catalog_only"
-    },
-    {
       "capability_id": "mj.v8_2.generate",
       "type": "image",
       "model_id": "midjourney-v8.2",

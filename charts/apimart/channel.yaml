@@ -29,33 +29,6 @@ capabilities:
           default: false
       required: ["prompt"]
     execution_state: enabled
-  - capability_id: image.edit.midjourney_v9
-    type: image
-    model_id: midjourney-v9
-    display_name: Midjourney v9
-    card_title: Midjourney v9
-    card_group: midjourney-v9
-    operation: image.edit
-    parameter_schema:
-      type: object
-      properties:
-        prompt:
-          type: string
-          minLength: 1
-          maxLength: 16000
-        aspect_ratio:
-          type: string
-          enum: ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3"]
-          default: "1:1"
-        speed:
-          type: string
-          enum: ["fast", "relax", "turbo"]
-          default: "fast"
-        thinking:
-          type: boolean
-          default: false
-      required: ["prompt"]
-    execution_state: enabled
   - capability_id: image.generate.midjourney_v8_2
     type: image
     model_id: midjourney-v8.2
