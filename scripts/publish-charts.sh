@@ -48,6 +48,7 @@ DEFAULT_STATION_CHARTS=(
   world-dlss5
   world-mcp
   world-mirror
+  world-stage-ue5
 )
 
 if [[ $# -gt 0 ]]; then

@@ -1,0 +1,181 @@
+{{- if (dig "enabled" true (.Values.networkPolicy | default dict)) }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: world-stage-ue5-control-policy
+  namespace: {{ .Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: world-stage-ue5-control
+      app.kubernetes.io/component: control-plane
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: verdantflare-station
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ (dig "clientName" "world-mcp-server" (.Values.networkPolicy | default dict)) }}
+      ports:
+        - protocol: TCP
+          port: 8080
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: verdantflare-station
+      ports:
+        - protocol: TCP
+          port: 2379
+        - protocol: TCP
+          port: 5056
+        - protocol: TCP
+          port: 5432
+        - protocol: TCP
+          port: 8094
+        - protocol: TCP
+          port: 8095
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: world-stage-ue5
+      ports:
+        - protocol: TCP
+          port: 8000
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: app-project
+      ports:
+        - protocol: TCP
+          port: 8443
+        - protocol: TCP
+          port: 8444
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: world-stage-ue5
+  namespace: {{ .Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: world-stage-ue5
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ (dig "clientName" "world-mcp-server" (.Values.networkPolicy | default dict)) }}
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: world-stage-ue5-control
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: verdantflare-station
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: station-runtime
+      ports:
+        # Internal UE5 Remote Control :30010 and /dev/shm Frame Bus are strictly loopback-only!
+        - protocol: TCP
+          port: 8000
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: verdantflare-station
+      ports:
+        - protocol: TCP
+          port: 8094
+        - protocol: TCP
+          port: 8095
+        - protocol: UDP
+          port: 3478
+        - protocol: TCP
+          port: 3478
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: world-stage-replay-policy
+  namespace: {{ .Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: world-stage-replay
+      app.kubernetes.io/component: replay-coordinator
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ (dig "clientName" "world-mcp-server" (.Values.networkPolicy | default dict)) }}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: verdantflare-station
+      ports:
+        - protocol: TCP
+          port: 8000
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - podSelector:
+            matchLabels:
+              apps.verdantflare.com/world-model: 'true'
+      ports:
+        - protocol: TCP
+          port: 8000
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/component: control-plane
+      ports:
+        - protocol: TCP
+          port: 8080
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: verdantflare-station
+      ports:
+        - protocol: TCP
+          port: 5056
+        - protocol: TCP
+          port: 8094
+        - protocol: TCP
+          port: 8095
+{{- end }}

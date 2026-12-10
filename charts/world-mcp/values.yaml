@@ -1,5 +1,5 @@
 appId: world-mcp
-appVersion: 0.1.14
+appVersion: 0.1.15
 namespace: verdantflare-app
 workloadName: world-mcp-server
 # Runtime replaces station.* with the authenticated installation identity.
@@ -12,7 +12,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: world-mcp-v0.1.14
+  tag: world-mcp-v0.1.15
   pullPolicy: Always
 replicas: 1
 operators:
@@ -29,3 +29,13 @@ services:
   world3dgsUrl: http://world-3dgs.verdantflare-app.svc.cluster.local:8000
   worldDlss5Url: http://world-dlss5.verdantflare-app.svc.cluster.local:8000
   freezeSubmissions: "false"
+# L1 live stage (world.stage.*). The control proxy owns the GPU lease holder;
+# its access token comes from the optional controlAccessSecret. When the URL or
+# secret is absent every stage tool and route fails closed with 503.
+stage:
+  controlUrl: http://world-stage-ue5-control.verdantflare-app.svc.cluster.local:8080
+  controlAccessSecret: world-stage-ue5-studio-access
+  supervisorUrl: http://world-stage-ue5.verdantflare-app.svc.cluster.local:8000
+  remoteControlUrl: http://world-stage-ue5.verdantflare-app.svc.cluster.local:8000
+  replayUrl: ''
+  replayAccessSecret: world-stage-replay-access

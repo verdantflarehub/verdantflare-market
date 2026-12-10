@@ -20,6 +20,14 @@ spec:
           port: 8443
         - protocol: TCP
           port: 8444
+    # app-world delegates the twelve same-origin /api/v1/world/stage/* routes.
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: app-world
+      ports:
+        - protocol: TCP
+          port: 8443
   egress:
     - to:
         - namespaceSelector:
@@ -44,6 +52,13 @@ spec:
       ports:
         - protocol: TCP
           port: 8000
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/component: control-plane
+      ports:
+        - protocol: TCP
+          port: 8080
     - to:
         - namespaceSelector:
             matchLabels:
