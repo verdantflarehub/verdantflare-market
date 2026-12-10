@@ -1,5 +1,5 @@
 appId: apimart
-appVersion: 0.1.7
+appVersion: 0.1.8
 namespace: verdantflare-app
 workloadName: apimart-channel
 station:
@@ -9,7 +9,7 @@ station:
   templateHash: ""
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: apimart-channel-v0.1.7
+  tag: apimart-channel-v0.1.8
   pullPolicy: Always
 replicas: 1
 network:
