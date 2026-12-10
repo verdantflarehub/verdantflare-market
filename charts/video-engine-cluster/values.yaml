@@ -1,5 +1,5 @@
 appId: video-engine-cluster
-appVersion: "0.1.6"
+appVersion: "0.1.7"
 namespace: verdantflare-app
 station:
   stationId: ""
@@ -12,7 +12,7 @@ global:
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: video-engine-cluster-control-v0.1.6
+    tag: video-engine-cluster-control-v0.1.7
     pullPolicy: IfNotPresent
   runtimeUrl: http://station-runtime.verdantflare-station.svc.cluster.local:5056
   gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc.cluster.local:5056
