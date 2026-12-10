@@ -68,7 +68,7 @@ spec:
             - name: CONTAINER_ID
               value: pod-$(POD_UID)-runtime
             - name: VF_GPU_GUARD_STATE_PATH
-              value: /data/projects/.image_sr_gpu_guard_state.json
+              value: /var/lib/verdantflare-guard/gpu_guard_state.json
             - name: IMAGE_GPU_GRANT_POLICY
               value: require
             - name: IMAGE_SR_MODEL_ROOT
@@ -115,12 +115,16 @@ spec:
             periodSeconds: 15
             failureThreshold: 3
           volumeMounts:
+            - name: guard-state
+              mountPath: /var/lib/verdantflare-guard
             - name: models
               mountPath: /models/image-sr
               readOnly: true
             - name: projects
               mountPath: /data/projects
       volumes:
+        - name: guard-state
+          emptyDir: {}
         - name: models
           persistentVolumeClaim:
             claimName: {{ .Values.storage.modelsClaim | quote }}
