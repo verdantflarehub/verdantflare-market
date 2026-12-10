@@ -127,7 +127,7 @@ spec:
         - name: VIDEO_MODEL_ROOT
           value: /models/bundle
         - name: VIDEO_PROCESSING_ROOT
-          value: /data/interpolate
+          value: /var/lib/verdantflare-guard/tasks
         - name: VIDEO_ARTIFACT_ROOT
           value: {{ (dig "artifactRoot" "/source/video" $rt) | quote }}
         - name: VIDEO_INTERPOLATION_MAX_EDGE
