@@ -137,7 +137,7 @@ spec:
         - name: VIDEO_GPU_GRANT_POLICY
           value: {{ (dig "gpuGrantPolicy" "permissive" $rt) | quote }}
         - name: VF_GPU_GUARD_STATE_PATH
-          value: /data/interpolate/.gpu_guard_state.json
+          value: /var/lib/verdantflare-guard/gpu_guard_state.json
         - name: STATION_GPU_SCHEDULER_TOKEN
           valueFrom:
             secretKeyRef:
@@ -160,6 +160,8 @@ spec:
           limits:
             nvidia.com/gpu: '1'
         volumeMounts:
+        - name: guard-state
+          mountPath: /var/lib/verdantflare-guard
         - name: models
           mountPath: /models
           readOnly: true
@@ -188,6 +190,8 @@ spec:
           timeoutSeconds: 5
           failureThreshold: 5
       volumes:
+      - name: guard-state
+        emptyDir: {}
       - name: models
         persistentVolumeClaim:
           claimName: {{ (dig "modelsClaim" "video-rife-models" $storage) | quote }}

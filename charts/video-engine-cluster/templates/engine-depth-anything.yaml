@@ -138,7 +138,7 @@ spec:
         - name: DEPTH_GPU_GRANT_POLICY
           value: {{ (dig "gpuGrantPolicy" "permissive" $cfg) | quote }}
         - name: VF_GPU_GUARD_STATE_PATH
-          value: /data/depth/.gpu_guard_state.json
+          value: /var/lib/verdantflare-guard/gpu_guard_state.json
         - name: STATION_GPU_SCHEDULER_TOKEN
           valueFrom:
             secretKeyRef:
@@ -187,6 +187,8 @@ spec:
           timeoutSeconds: 5
           failureThreshold: 6
         volumeMounts:
+        - name: guard-state
+          mountPath: /var/lib/verdantflare-guard
         - name: models
           mountPath: /models/depth
           readOnly: true
@@ -197,6 +199,8 @@ spec:
         - name: output
           mountPath: /data/depth
       volumes:
+      - name: guard-state
+        emptyDir: {}
       - name: models
         persistentVolumeClaim:
           claimName: {{ (dig "modelsClaim" "models-depth-anything" $storage) | quote }}
