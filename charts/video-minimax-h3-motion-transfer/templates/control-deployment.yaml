@@ -104,7 +104,15 @@ spec:
             - name: VIDEO_MOTION_TRANSFER_RUNTIME_URL
               value: {{ printf "http://video-minimax-h3-motion-transfer.%s.svc.cluster.local:8000" .Release.Namespace | quote }}
             - name: H3_MOTION_VALIDATION_PROJECT
+              {{- if .Values.control.validationProject }}
               value: {{ .Values.control.validationProject | default "" | quote }}
+              {{- else }}
+              valueFrom:
+                configMapKeyRef:
+                  name: video-minimax-h3-motion-transfer-site
+                  key: validationProject
+                  optional: true
+              {{- end }}
             - name: STATION_GPU_SCHEDULER_TOKEN
               valueFrom:
                 secretKeyRef:

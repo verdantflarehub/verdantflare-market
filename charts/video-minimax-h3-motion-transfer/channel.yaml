@@ -3,7 +3,7 @@ appId: video-minimax-h3-motion-transfer
 providerId: motion-transfer
 displayName: H3-Motion-Transfer
 category: model
-version: 0.1.1
+version: 0.1.2
 logo: logo.svg
 capabilities:
 - video.motion_transfer
