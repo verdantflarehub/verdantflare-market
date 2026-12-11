@@ -92,6 +92,14 @@ spec:
               value: {{ (dig "peakBudgetMiB" "16384" (.Values.runtime | default dict)) | quote }}
             - name: REQUIRE_STATION_LEASE
               value: {{ (dig "requireStationLease" "1" (.Values.runtime | default dict)) | quote }}
+            - name: VF_ENABLE_LIVE_GPU
+              value: "1"
+            - name: STAGE_TURN_HOST
+              value: "192.168.1.200"
+            - name: STAGE_TURN_PORT
+              value: "3478"
+            - name: STAGE_TURN_SECRET_FILE
+              value: "/etc/verdantflare/coturn/auth.conf"
             - name: NVIDIA_DRIVER_CAPABILITIES
               value: "all"
             # NOTE (T1.2 / CL05): NVIDIA_VISIBLE_DEVICES=all is strictly FORBIDDEN here so nvidia-device-plugin
@@ -134,6 +142,9 @@ spec:
               name: ue5-ddc
             - mountPath: /dev/shm
               name: shared-memory
+            - mountPath: /etc/verdantflare/coturn
+              name: coturn-auth
+              readOnly: true
             {{- if (dig "enabled" true (.Values.enhancer | default dict)) }}
             - mountPath: /opt/vf-wine-stage
               name: staged-wine-runtime
@@ -163,6 +174,10 @@ spec:
           emptyDir:
             medium: Memory
             sizeLimit: {{ (dig "shmSizeLimit" "8Gi" (.Values.storage | default dict)) }}
+        - name: coturn-auth
+          secret:
+            secretName: coturn-auth
+            optional: true
         {{- if (dig "enabled" true (.Values.enhancer | default dict)) }}
         - name: staged-wine-runtime
           emptyDir: {}

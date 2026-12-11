@@ -40,6 +40,8 @@ spec:
               value: replay-coordinator
             - name: WORLD_STAGE_WORKSPACE
               value: /workspace
+            - name: WORLD_STAGE_DDC_DIR
+              value: /ddc
             - name: WORLD_DLSS5_URL
               value: "http://world-dlss5.verdantflare-app.svc.cluster.local:8000"
             - name: WORLD_DLSS5_CONTROL_URL
@@ -82,6 +84,8 @@ spec:
           volumeMounts:
             - mountPath: /workspace
               name: workspace
+            - mountPath: /ddc
+              name: ue5-ddc
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
@@ -90,6 +94,9 @@ spec:
         - name: workspace
           persistentVolumeClaim:
             claimName: {{ (dig "workspaceClaim" "world-reconstruct-tasks" (.Values.storage | default dict)) }}
+        - name: ue5-ddc
+          persistentVolumeClaim:
+            claimName: {{ (dig "ddcClaim" "world-ue5-ddc-pvc" (.Values.storage | default dict)) }}
 ---
 apiVersion: v1
 kind: Service
