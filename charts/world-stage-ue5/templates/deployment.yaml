@@ -99,7 +99,7 @@ spec:
             - name: STAGE_TURN_PORT
               value: "3478"
             - name: STAGE_TURN_SECRET_FILE
-              value: "/etc/verdantflare/coturn/auth.conf"
+              value: "/etc/verdantflare/coturn/shared-secret"
             - name: NVIDIA_DRIVER_CAPABILITIES
               value: "all"
             # NOTE (T1.2 / CL05): NVIDIA_VISIBLE_DEVICES=all is strictly FORBIDDEN here so nvidia-device-plugin
