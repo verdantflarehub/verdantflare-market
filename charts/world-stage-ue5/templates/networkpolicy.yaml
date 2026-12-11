@@ -210,4 +210,25 @@ spec:
       ports:
         - protocol: TCP
           port: 8000
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: world-stage-ue5-host-turn
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: world-stage-ue5
+  egress:
+    - toEntities:
+        - host
+      toPorts:
+        - ports:
+            - port: "3478"
+              protocol: UDP
+            - port: "3478"
+              protocol: TCP
 {{- end }}
