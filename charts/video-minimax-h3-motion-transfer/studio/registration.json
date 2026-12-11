@@ -1,0 +1,106 @@
+{
+  "appApiPolicyRef": "video-minimax-h3-motion-transfer-operator-v1",
+  "backend": {
+    "origin": "http://video-minimax-h3-motion-transfer-control.verdantflare-app.svc.cluster.local:8080",
+    "tokenEnv": "STUDIO_APP_VIDEO_MINIMAX_H3_MOTION_TRANSFER_TOKEN",
+    "declarationPath": "/studio/dashboard-declaration.json",
+    "indexPath": "/studio/asset-index.json",
+    "assetPath": "/studio/assets/",
+    "assetPrefix": "dashboard/"
+  },
+  "grants": [
+    "app.request"
+  ],
+  "rules": [
+    {
+      "method": "GET",
+      "path": "/api/v1/profile",
+      "upstreamPath": "/api/v1/profile",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks",
+      "upstreamPath": "/api/v1/tasks",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tasks",
+      "upstreamPath": "/api/v1/tasks",
+      "maxBody": 65536,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks/:taskId",
+      "upstreamPath": "/api/v1/tasks/:taskId",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tasks/:taskId/cancel",
+      "upstreamPath": "/api/v1/tasks/:taskId/cancel",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/engine/workloads",
+      "upstreamPath": "/api/v1/engine/workloads",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/engine/workloads/:workload/status",
+      "upstreamPath": "/api/v1/engine/workloads/:workload/status",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/engine/workloads/:workload/events",
+      "upstreamPath": "/api/v1/engine/workloads/:workload/events",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/engine/workloads/:workload/logs",
+      "upstreamPath": "/api/v1/engine/workloads/:workload/logs",
+      "maxBody": 0,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/engine/workloads/:workload/start",
+      "upstreamPath": "/api/v1/engine/workloads/:workload/start",
+      "maxBody": 0,
+      "timeoutSeconds": 60,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/engine/workloads/:workload/stop",
+      "upstreamPath": "/api/v1/engine/workloads/:workload/stop",
+      "maxBody": 0,
+      "timeoutSeconds": 60,
+      "requireManage": true
+    }
+  ],
+  "mcp": {
+    "service": "video-minimax-h3-motion-transfer-control",
+    "tools": [
+      "h3motion.transfer",
+      "h3motion.preflight",
+      "h3motion.cancel",
+      "h3motion.result",
+      "h3motion.preview",
+      "h3motion.status"
+    ]
+  }
+}

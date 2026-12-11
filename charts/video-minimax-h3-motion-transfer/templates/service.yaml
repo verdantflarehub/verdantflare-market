@@ -1,0 +1,34 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: video-minimax-h3-motion-transfer
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- $st := ((.Values.global).station | default .Values.station) }}
+    {{- if $st }}
+    {{- if $st.stationId }}
+    station.verdantflare.com/station-id: {{ $st.stationId | quote }}
+    {{- end }}
+    {{- if $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ $st.organizationId | quote }}
+    {{- end }}
+    {{- if $st.installationId }}
+    station.verdantflare.com/installation-id: {{ $st.installationId | quote }}
+    {{- end }}
+    {{- if $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ $st.templateHash | quote }}
+    {{- end }}
+    {{- end }}
+  labels:
+    app.kubernetes.io/name: video-minimax-h3-motion-transfer
+    app.kubernetes.io/part-of: verdantflare-video
+spec:
+  ports:
+  - name: http
+    port: 8000
+    protocol: TCP
+    targetPort: http
+  selector:
+    app.kubernetes.io/name: video-minimax-h3-motion-transfer
+  type: ClusterIP

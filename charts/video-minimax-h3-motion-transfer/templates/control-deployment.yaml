@@ -1,0 +1,207 @@
+{{- /* Station binding: Runtime injects station.* (engine-cluster subcharts read global.station first). */}}
+{{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: video-minimax-h3-motion-transfer
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: video-minimax-h3-motion-transfer-control
+    apps.verdantflare.com/managed: "true"
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: video-minimax-h3-motion-transfer-control
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: video-minimax-h3-motion-transfer-control
+    app.kubernetes.io/component: control-plane
+    app.kubernetes.io/part-of: verdantflare-video
+    apps.verdantflare.com/managed: "true"
+    apps.verdantflare.com/group: video
+    verdantflare.ai/appcenter-service: "true"
+  annotations:
+    verdantflare.ai/appcenter-service: "true"
+    apps.verdantflare.com/display-name: H3 动作迁移
+    station.verdantflare.com/app-id: video-minimax-h3-motion-transfer
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  progressDeadlineSeconds: 180
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: video-minimax-h3-motion-transfer-control
+      app.kubernetes.io/component: control-plane
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: video-minimax-h3-motion-transfer-control
+        app.kubernetes.io/component: control-plane
+        verdantflare.ai/operator-db: "true"
+    spec:
+      serviceAccountName: video-minimax-h3-motion-transfer
+      automountServiceAccountToken: false
+      securityContext: {}
+      containers:
+        - name: control
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "h3-motion-control-v0.1.0" (.Values.control | default dict)) }}"
+          imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: VF_APP_ID
+              value: "video-minimax-h3-motion-transfer"
+            - name: STATION_RUNTIME_URL
+              value: {{ (dig "runtimeUrl" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.control | default dict)) | quote }}
+            - name: STATION_GPU_SCHEDULER_URL
+              value: {{ (dig "gpuSchedulerUrl" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.control | default dict)) | quote }}
+            - name: OPERATOR_ENGINE_TOKEN_PATH
+              value: "/var/run/secrets/verdantflare/operator-engine/token"
+            - name: ARTIFACT_CONTENT_BASE
+              value: "/video/artifacts/"
+            - name: VF_APP_VERSION
+              value: {{ .Chart.AppVersion | quote }}
+            - name: INSTALLATION_ID
+              value: {{ $st.installationId | default "" | quote }}
+            - name: MCP_SERVICE_ENDPOINT
+              value: "http://video-minimax-h3-motion-transfer-control.verdantflare-app.svc.cluster.local:8080/mcp"
+            - name: ETCD_ENDPOINTS
+              value: {{ (dig "etcdEndpoints" "http://etcd.verdantflare-station.svc.cluster.local:2379" (.Values.control | default dict)) | quote }}
+            - name: ETCD_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: etcd-client-video-minimax-h3-motion-transfer
+                  key: active-username
+                  optional: true
+            - name: ETCD_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: etcd-client-video-minimax-h3-motion-transfer
+                  key: active-password
+                  optional: true
+            - name: STUDIO_APP_VIDEO_MINIMAX_H3_MOTION_TRANSFER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ (dig "studioAccessSecret" "video-minimax-h3-motion-transfer-studio-access" (.Values.control | default dict)) }}
+                  key: token
+                  optional: true
+            - name: VIDEO_MOTION_TRANSFER_RUNTIME_URL
+              value: {{ printf "http://video-minimax-h3-motion-transfer.%s.svc.cluster.local:8000" .Release.Namespace | quote }}
+            - name: H3_MOTION_VALIDATION_PROJECT
+              value: {{ .Values.control.validationProject | default "" | quote }}
+            - name: STATION_GPU_SCHEDULER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: gpu-worker-residency-auth
+                  key: token
+                  optional: true
+            - name: VIDEO_ARTIFACT_ROOT
+              value: "/data/projects/video"
+            - name: VIDEO_REFERENCE_BASE_URL
+              value: {{ printf "http://video-mcp-server.%s.svc.cluster.local:8000" .Release.Namespace | quote }}
+            - name: VIDEO_PROJECT_SERVICE_URL
+              value: {{ printf "https://app-project.%s.svc.cluster.local:8443" .Release.Namespace | quote }}
+            - name: VIDEO_PROJECT_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: video-app-project-service
+                  key: VIDEO_PROJECT_SERVICE_TOKEN
+                  optional: true
+            - name: VIDEO_PROJECT_CA_PEM
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ .Values.control.projectCaConfigMap | quote }}
+                  key: ca.crt
+          envFrom:
+            - secretRef:
+                name: video-minimax-h3-motion-transfer-db-secret
+                optional: false
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "16Mi"
+            limits:
+              cpu: "200m"
+              memory: "64Mi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: operator-engine-token
+              mountPath: /var/run/secrets/verdantflare/operator-engine
+              readOnly: true
+            - name: projects
+              mountPath: /data/projects
+      volumes:
+        - name: operator-engine-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  audience: verdantflare-operator-engine
+                  expirationSeconds: 3600
+                  path: token
+        - name: projects
+          persistentVolumeClaim:
+            claimName: "video-projects"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: video-minimax-h3-motion-transfer-control
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    station.verdantflare.com/app-id: video-minimax-h3-motion-transfer
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
+  labels:
+    app.kubernetes.io/name: video-minimax-h3-motion-transfer-control
+    app.kubernetes.io/component: control-plane
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: video-minimax-h3-motion-transfer-control
+    app.kubernetes.io/component: control-plane
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

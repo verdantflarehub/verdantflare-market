@@ -1,0 +1,28 @@
+{{- if (dig "enabled" true (.Values.networkPolicy | default dict)) }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: video-minimax-h3-motion-transfer
+  namespace: {{ .Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: video-minimax-h3-motion-transfer
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ (dig "operatorClientName" "video-minimax-h3-motion-transfer-control" (.Values.networkPolicy | default dict)) }}
+              app.kubernetes.io/component: control-plane
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: verdantflare-station
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: station-runtime
+      ports:
+        - protocol: TCP
+          port: 8000
+{{- end }}

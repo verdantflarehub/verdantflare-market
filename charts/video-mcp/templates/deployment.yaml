@@ -68,6 +68,8 @@ spec:
           value: {{ .lipsyncMcpUrl | default "" | quote }}
         - name: H3_CHARSWAP_OPERATOR_MCP_URL
           value: {{ .characterSwapMcpUrl | default "" | quote }}
+        - name: H3_MOTION_TRANSFER_OPERATOR_MCP_URL
+          value: {{ .motionTransferMcpUrl | default "" | quote }}
         {{- end }}
         - name: STATION_GPU_SCHEDULER_URL
           value: {{ (dig "url" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.gpuScheduler | default dict)) | quote }}
