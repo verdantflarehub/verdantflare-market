@@ -2,8 +2,8 @@ apiVersion: v2
 name: world-stage-ue5
 description: RTX 5090 数字世界 L1 云端实时活片场运行时算子应用（UE5.5.4 Nanite + Hardware Lumen + 原生 Frame Bus E0/E1 可插拔实时 DLSS 5 + 单流 split_x 同轴对比卷轴 + -DLCName 增量分块 Cook）。
 type: application
-version: 0.1.5
-appVersion: "0.1.5"
+version: 0.1.6
+appVersion: "0.1.6"
 annotations:
   verdantflare.com/app-id: world-stage-ue5
   verdantflare.com/dependencies: '[{"appId":"world-mcp","versionRange":">=0.1.11"}]'
