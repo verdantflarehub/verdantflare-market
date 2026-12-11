@@ -189,4 +189,25 @@ spec:
           port: 8094
         - protocol: TCP
           port: 8095
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: world-stage-replay-to-dlss5
+  namespace: {{ .Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: world-dlss5
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: world-stage-replay
+              app.kubernetes.io/component: replay-coordinator
+      ports:
+        - protocol: TCP
+          port: 8000
 {{- end }}
