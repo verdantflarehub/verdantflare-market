@@ -59,7 +59,7 @@ spec:
       securityContext: {}
       containers:
         - name: control
-          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "h3-motion-control-v0.1.0" (.Values.control | default dict)) }}"
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "h3-motion-control-v0.1.1" (.Values.control | default dict)) }}"
           imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
           ports:
             - name: http
