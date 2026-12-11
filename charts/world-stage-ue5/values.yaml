@@ -1,5 +1,5 @@
 appId: world-stage-ue5
-appVersion: "0.1.5"
+appVersion: "0.1.6"
 namespace: verdantflare-app
 workloadName: world-stage-ue5-control
 station:
@@ -37,3 +37,5 @@ nodeSelector:
 networkPolicy:
   enabled: true
   clientName: world-mcp-server
+  ciliumHostTurn: false
+  turnPort: 3478
