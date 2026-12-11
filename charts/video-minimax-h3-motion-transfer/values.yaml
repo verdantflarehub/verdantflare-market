@@ -1,0 +1,48 @@
+appId: video-minimax-h3-motion-transfer
+# Runtime engine release (image video-minimax-h3-motion-transfer-v<appVersion>);
+# the Market appVersion lives in Chart.yaml and is passed to the control plane.
+appVersion: 0.1.0
+namespace: verdantflare-app
+workloadName: video-minimax-h3-motion-transfer
+station:
+  stationId: ""
+  organizationId: ""
+  installationId: ""
+  templateHash: ""
+image:
+  repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+  tag: video-minimax-h3-motion-transfer-v0.1.0
+  pullPolicy: Always
+replicas: 0
+networkPolicy:
+  enabled: true
+  operatorClientName: video-minimax-h3-motion-transfer-control
+runtime:
+  artifactRoot: /data/projects/video
+storage:
+  create: false
+  existingClaim: models-minimax-h3
+  projectsClaim: video-projects
+  storageClassName: local-nvme
+  volumeName: ""
+  size: 200Gi
+persistence:
+  create: false
+  storageClassName: local-nvme
+  volumeName: ""
+  size: 200Gi
+pvcs: []
+control:
+  projectCaConfigMap: video-project-ca-v1
+  validationProject: ""
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: h3-motion-control-v0.1.0
+    pullPolicy: IfNotPresent
+  runtimeUrl: http://station-runtime.verdantflare-station.svc:5056
+  gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc:5056
+  # MCP runtime self-registration (/verdantflare/mcp/services/video-minimax-h3-motion-transfer);
+  # credentials come from the Runtime-issued etcd-client-video-minimax-h3-motion-transfer Secret.
+  etcdEndpoints: http://etcd.verdantflare-station.svc.cluster.local:2379
+  # Secret (key "token") holding STUDIO_APP_VIDEO_MINIMAX_H3_MOTION_TRANSFER_TOKEN; the same value must be configured on Studio.
+  studioAccessSecret: video-minimax-h3-motion-transfer-studio-access

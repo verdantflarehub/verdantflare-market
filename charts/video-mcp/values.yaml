@@ -10,7 +10,7 @@ channelDiscovery:
     - fal
     - grok
     - google
-appVersion: "0.17.126"
+appVersion: "0.17.127"
 namespace: verdantflare-app
 workloadName: video-mcp-server
 station:
@@ -20,7 +20,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: video-mcp-server-v0.17.126
+  tag: video-mcp-server-v0.17.127
   pullPolicy: Always
 replicas: 1
 gpuTask:
@@ -34,6 +34,7 @@ operators:
   engineClusterMcpUrl: http://video-engine-cluster-control.verdantflare-app.svc.cluster.local:8080/mcp
   lipsyncMcpUrl: http://video-lipsync-control.verdantflare-app.svc.cluster.local:8080/mcp
   characterSwapMcpUrl: http://video-minimax-h3-character-swap-control.verdantflare-app.svc.cluster.local:8080/mcp
+  motionTransferMcpUrl: http://video-minimax-h3-motion-transfer-control.verdantflare-app.svc.cluster.local:8080/mcp
 gpuScheduler:
   url: http://station-runtime.verdantflare-station.svc.cluster.local:5056
   secretName: video-mcp-gpu-scheduler-auth

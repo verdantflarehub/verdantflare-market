@@ -1,0 +1,160 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: video-minimax-h3-motion-transfer
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- $st := ((.Values.global).station | default .Values.station) }}
+    {{- if $st }}
+    {{- if $st.stationId }}
+    station.verdantflare.com/station-id: {{ $st.stationId | quote }}
+    {{- end }}
+    {{- if $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ $st.organizationId | quote }}
+    {{- end }}
+    {{- if $st.installationId }}
+    station.verdantflare.com/installation-id: {{ $st.installationId | quote }}
+    {{- end }}
+    {{- if $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ $st.templateHash | quote }}
+    {{- end }}
+    {{- end }}
+  labels:
+    app.kubernetes.io/component: engine
+    app.kubernetes.io/name: video-minimax-h3-motion-transfer
+    app.kubernetes.io/part-of: verdantflare-video
+    app.kubernetes.io/version: {{ .Values.appVersion | default "0.1.0" | quote }}
+    apps.verdantflare.com/brand: minimax
+    apps.verdantflare.com/group: video
+    apps.verdantflare.com/managed: 'true'
+    verdantflare.io/channel: motion-transfer
+    verdantflare.io/gpu-device: rtx-5090
+    verdantflare.io/route: h3-motion-transfer
+    verdantflare.ai/appcenter-service: "false"
+spec:
+  progressDeadlineSeconds: 600
+  replicas: {{ if kindIs "invalid" .Values.replicas }}0{{ else }}{{ .Values.replicas }}{{ end }}
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: video-minimax-h3-motion-transfer
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        {{- /* Control's restricted Service-ownership renderer has no .Files; Helm always does. */}}
+        {{- with .Files }}
+        checksum/channel-metadata: {{ .Get "channel.yaml" | sha256sum }}
+        {{- end }}
+      labels:
+        app.kubernetes.io/name: video-minimax-h3-motion-transfer
+        app.kubernetes.io/part-of: verdantflare-video
+        verdantflare.io/channel: motion-transfer
+        verdantflare.io/gpu-device: rtx-5090
+        verdantflare.io/gpu-residency-target: 'true'
+        verdantflare.io/route: h3-motion-transfer
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: CHANNEL_METADATA_FILE
+          value: /etc/verdantflare/channel.yaml
+        - name: MOTION_MODEL_ROOT
+          value: /models/MiniMax-H3/motion-transfer/hmt-14s-v1
+        - name: MOTION_TASK_ROOT
+          value: /data/projects/motion-transfer/tasks
+        - name: VIDEO_ARTIFACT_ROOT
+          value: {{ .Values.runtime.artifactRoot | quote }}
+        - name: VIDEO_GPU_GRANT_POLICY
+          value: {{ (dig "gpuGrantPolicy" "require" (.Values.runtime | default dict)) | quote }}
+        - name: VF_GPU_GUARD_STATE_PATH
+          value: /data/projects/motion-transfer/.gpu_guard_state.json
+        - name: STATION_GPU_SCHEDULER_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: gpu-worker-residency-auth
+              key: token
+              optional: true
+        - name: POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        - name: CONTAINER_ID
+          value: pod-$(POD_UID)-runtime
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" }}
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: http
+            scheme: HTTP
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: runtime
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: http
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            nvidia.com/gpu: '1'
+          requests:
+            nvidia.com/gpu: '1'
+        startupProbe:
+          failureThreshold: 2880
+          httpGet:
+            path: /health
+            port: http
+            scheme: HTTP
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 5
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /models/MiniMax-H3
+          name: models
+          readOnly: true
+        - mountPath: /data/projects
+          name: projects
+        - mountPath: /etc/verdantflare/channel.yaml
+          name: channel-metadata
+          readOnly: true
+          subPath: channel.yaml
+        - mountPath: /dev/shm
+          name: shared-memory
+      dnsPolicy: ClusterFirst
+      nodeSelector:
+        kubernetes.io/hostname: verdentflare-5090
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: models
+        persistentVolumeClaim:
+          claimName: {{ .Values.storage.existingClaim | default "models-minimax-h3" }}
+      - name: projects
+        persistentVolumeClaim:
+          claimName: {{ .Values.storage.projectsClaim | default "video-projects" }}
+      - configMap:
+          name: video-minimax-h3-motion-transfer-metadata
+        name: channel-metadata
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 32Gi
+        name: shared-memory
