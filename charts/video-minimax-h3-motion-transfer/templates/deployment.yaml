@@ -25,7 +25,7 @@ metadata:
     app.kubernetes.io/component: engine
     app.kubernetes.io/name: video-minimax-h3-motion-transfer
     app.kubernetes.io/part-of: verdantflare-video
-    app.kubernetes.io/version: {{ .Values.appVersion | default "0.1.1" | quote }}
+    app.kubernetes.io/version: {{ .Values.appVersion | default "0.1.2" | quote }}
     apps.verdantflare.com/brand: minimax
     apps.verdantflare.com/group: video
     apps.verdantflare.com/managed: 'true'
