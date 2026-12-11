@@ -2,7 +2,7 @@ apiVersion: v2
 name: world-mcp
 description: World MCP：3D 场景重建作业与 L1 实时活片场会话唯一所有者、MCP 工具、看板与 GPU 调度入口。
 type: application
-version: 0.1.20
+version: 0.1.21
 appVersion: 0.1.19
 annotations:
   verdantflare.com/app-id: world-mcp
