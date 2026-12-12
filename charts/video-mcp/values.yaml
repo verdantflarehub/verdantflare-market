@@ -10,7 +10,7 @@ channelDiscovery:
     - fal
     - grok
     - google
-appVersion: "0.17.130"
+appVersion: "0.17.131"
 namespace: verdantflare-app
 workloadName: video-mcp-server
 station:
@@ -20,7 +20,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: video-mcp-server-v0.17.130
+  tag: video-mcp-server-v0.17.131
   pullPolicy: Always
 replicas: 1
 gpuTask:
