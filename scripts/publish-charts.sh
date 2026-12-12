@@ -42,6 +42,7 @@ DEFAULT_STATION_CHARTS=(
   video-minimax-h3-fasth3
   video-minimax-h3-regenerate-2k
   video-minimax-h3-character-swap
+  video-minimax-h3-motion-transfer
   video-minimax-h3-singularity
   world
   world-3dgs
