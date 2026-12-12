@@ -2,12 +2,12 @@ apiVersion: v2
 name: video-minimax-h3-motion-transfer
 description: Transfer reference motion to a target character with H3 and Tela.
 type: application
-version: 0.1.2
-appVersion: "0.1.2"
+version: 0.1.3
+appVersion: "0.1.3"
 annotations:
   verdantflare.com/app-id: video-minimax-h3-motion-transfer
   verdantflare.com/logo-file: logo.svg
   verdantflare.com/channel-file: channel.yaml
   verdantflare.com/capabilities: '["h3motion.transfer", "video.motion_transfer"]'
   verdantflare.com/models: '["H3-Motion-Transfer"]'
-  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:h3-motion-control-v0.1.1"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-minimax-h3-motion-transfer-v0.1.1"}]'
+  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:h3-motion-control-v0.1.2"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-minimax-h3-motion-transfer-v0.1.2"}]'
