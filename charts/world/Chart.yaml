@@ -2,10 +2,10 @@ apiVersion: v2
 name: world
 description: World 概念、设定规则、实体关系与不可变资产图谱管理，并提供 L1 实时活片场同源受权门面。
 type: application
-version: 0.1.58
-appVersion: 0.1.94
+version: 0.1.59
+appVersion: 0.1.95
 annotations:
   verdantflare.com/app-id: world
   verdantflare.com/capabilities: '["world.content"]'
   verdantflare.com/models: '[]'
-  verdantflare.com/images: '[{"component":"app","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-v0.1.94"}]'
+  verdantflare.com/images: '[{"component":"app","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-v0.1.95"}]'
