@@ -2,7 +2,7 @@ apiVersion: v2
 name: image-moss
 description: Internal MOSS Image (INT8-ConvRot) runtime backed by headless ComfyUI and lightweight control plane
 type: application
-version: 0.2.2
+version: 0.2.3
 appVersion: "0.2.7"
 annotations:
   verdantflare.com/app-id: image-moss
