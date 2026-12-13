@@ -75,12 +75,7 @@ spec:
             initialDelaySeconds: 5
             periodSeconds: 30
           resources:
-            requests:
-              cpu: 20m
-              memory: 64Mi
-            limits:
-              cpu: "2"
-              memory: 1Gi
+            {{- toYaml .Values.replay.resources | nindent 12 }}
           volumeMounts:
             - mountPath: /workspace
               name: workspace
