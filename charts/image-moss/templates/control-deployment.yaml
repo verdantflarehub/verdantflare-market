@@ -59,7 +59,7 @@ spec:
         runAsUser: 65532
       containers:
         - name: control
-          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "image-moss-control-v0.2.1" (.Values.control | default dict)) }}"
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "image-moss-control-v0.2.3" (.Values.control | default dict)) }}"
           imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
           ports:
             - name: http
@@ -97,6 +97,38 @@ spec:
                   name: {{ (dig "studioAccessSecret" "image-moss-studio-access" (.Values.control | default dict)) }}
                   key: token
                   optional: true
+            - name: IMAGE_ARTIFACT_ROOT
+              value: "/data/projects/image"
+            - name: IMAGE_MOSS_BASE_URL
+              value: {{ printf "http://image-moss.%s.svc.cluster.local:8000" .Release.Namespace | quote }}
+            - name: IMAGE_RUNTIME_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: image-mcp-gpu-scheduler-auth
+                  key: token
+                  optional: true
+            - name: IMAGE_PROJECT_SERVICE_URL
+              value: {{ printf "https://app-project.%s.svc.cluster.local:8443" .Release.Namespace | quote }}
+            - name: IMAGE_PROJECT_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: image-channel-authority
+                  key: IMAGE_PROJECT_SERVICE_TOKEN
+                  optional: true
+            - name: IMAGE_PROJECT_CA_PEM
+              valueFrom:
+                configMapKeyRef:
+                  name: image-project-ca-v1
+                  key: ca.crt
+                  optional: true
+            - name: IMAGE_ARTIFACT_SERVICE_URL
+              value: "https://artifact.verdantflare-station.svc.cluster.local:8094"
+            - name: IMAGE_ARTIFACT_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: image-artifact-client
+                  key: IMAGE_ARTIFACT_SERVICE_TOKEN
+                  optional: true
           envFrom:
             - secretRef:
                 name: image-moss-db-secret
@@ -122,7 +154,7 @@ spec:
               memory: 16Mi
             limits:
               cpu: 200m
-              memory: 64Mi
+              memory: 512Mi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -132,7 +164,12 @@ spec:
             - name: operator-engine-token
               mountPath: /var/run/secrets/verdantflare/operator-engine
               readOnly: true
+            - name: projects
+              mountPath: /data/projects
       volumes:
+        - name: projects
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.projectsClaim | default "image-projects" | quote }}
         - name: operator-engine-token
           projected:
             sources:
