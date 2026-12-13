@@ -72,6 +72,75 @@
       "maxBody": 16384,
       "timeoutSeconds": 15,
       "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/gpu-leases",
+      "upstreamPath": "/api/v1/gpu-leases",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/gpu-leases/detail",
+      "upstreamPath": "/api/v1/gpu-leases/detail",
+      "maxBody": 16384,
+      "timeoutSeconds": 25
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/gpu-leases/suggest",
+      "upstreamPath": "/api/v1/gpu-leases/suggest",
+      "maxBody": 16384,
+      "timeoutSeconds": 25
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/gpu-leases/create",
+      "upstreamPath": "/api/v1/gpu-leases/create",
+      "maxBody": 16384,
+      "timeoutSeconds": 25,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/gpu-leases/patch",
+      "upstreamPath": "/api/v1/gpu-leases/patch",
+      "maxBody": 16384,
+      "timeoutSeconds": 25,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/gpu-leases/release",
+      "upstreamPath": "/api/v1/gpu-leases/release",
+      "maxBody": 16384,
+      "timeoutSeconds": 25,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/gpu-leases/force-clear",
+      "upstreamPath": "/api/v1/gpu-leases/force-clear",
+      "maxBody": 16384,
+      "timeoutSeconds": 25,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/gpu-leases/lease-patch",
+      "upstreamPath": "/api/v1/gpu-leases/lease-patch",
+      "maxBody": 16384,
+      "timeoutSeconds": 25,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/gpu-leases/lease-terminate",
+      "upstreamPath": "/api/v1/gpu-leases/lease-terminate",
+      "maxBody": 16384,
+      "timeoutSeconds": 25,
+      "requireManage": true
     }
   ]
 }
