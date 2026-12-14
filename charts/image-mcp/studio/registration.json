@@ -1,0 +1,150 @@
+{
+  "appApiPolicyRef": "image-mcp-dashboard-v1",
+  "backend": {
+    "origin": "http://image-mcp-server.verdantflare-app.svc.cluster.local:8000",
+    "tokenEnv": "STUDIO_APP_IMAGE_MCP_TOKEN",
+    "declarationPath": "/internal/dashboard/declaration",
+    "indexPath": "/internal/dashboard/index",
+    "assetPath": "/internal/dashboard/assets/",
+    "assetPrefix": "dashboard/"
+  },
+  "grants": [
+    "app.request",
+    "navigation.request",
+    "artifact.read",
+    "navigation.openApp"
+  ],
+  "rules": [
+    {
+      "method": "GET",
+      "path": "/api/capabilities",
+      "upstreamPath": "/api/capabilities",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks",
+      "upstreamPath": "/api/tasks",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks",
+      "upstreamPath": "/api/tasks",
+      "maxBody": 262144,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/query",
+      "upstreamPath": "/api/tasks/query",
+      "maxBody": 16384,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/cleanup",
+      "upstreamPath": "/api/tasks/cleanup",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/:taskId",
+      "upstreamPath": "/api/tasks/:taskId",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/tasks/:taskId",
+      "upstreamPath": "/api/tasks/:taskId",
+      "maxBody": 0,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/:taskId/title",
+      "upstreamPath": "/api/tasks/:taskId/title",
+      "maxBody": 8192,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/:taskId/delete",
+      "upstreamPath": "/api/tasks/:taskId/delete",
+      "maxBody": 4096,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/:taskId/content-rating",
+      "upstreamPath": "/api/tasks/:taskId/content-rating",
+      "maxBody": 8192,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/artifacts/:artifactId/thumbnail/:edge",
+      "upstreamPath": "/api/artifacts/:artifactId/thumbnail/:edge",
+      "maxBody": 0,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "GET",
+      "path": "/api/artifacts/:artifactId/chunk/:chunkIndex",
+      "upstreamPath": "/api/artifacts/:artifactId/chunk/:chunkIndex",
+      "maxBody": 0,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "GET",
+      "path": "/api/sr/status",
+      "upstreamPath": "/api/sr/status",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/sr/tasks",
+      "upstreamPath": "/api/sr/tasks",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/sr/tasks",
+      "upstreamPath": "/api/sr/tasks",
+      "maxBody": 65536,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "GET",
+      "path": "/api/sr/tasks/:taskId",
+      "upstreamPath": "/api/sr/tasks/:taskId",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    }
+  ],
+  "mcp": {
+    "service": "image-mcp-server",
+    "tools": [
+      "image.generate",
+      "image.edit",
+      "image.inpaint",
+      "image.faceswap",
+      "image.rate_content",
+      "image.capabilities",
+      "image.create",
+      "image.create_set",
+      "image.upscale",
+      "image.status",
+      "image.wait",
+      "image.cancel",
+      "image.result",
+      "image.list"
+    ]
+  }
+}

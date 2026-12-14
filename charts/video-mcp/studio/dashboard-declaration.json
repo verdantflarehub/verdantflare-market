@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "appId": "video-mcp",
+  "appVersion": "0.17.132",
+  "dashboard": {
+    "entryRef": "dashboard/index.html",
+    "artifactDigest": "sha256:2480a110c9b41651591c02bdd08e55af98f9d46ffdabb6eb077a96b21d1766fe",
+    "adapter": "wujie",
+    "sdkMajor": 1,
+    "minimumSdkVersion": "1.1.0",
+    "requiredCapabilities": [
+      "app.request",
+      "navigation.request"
+    ],
+    "optionalCapabilities": [
+      "navigation.openApp"
+    ],
+    "appApiPolicyRef": "video-mcp-dashboard-v1",
+    "keepAlive": true
+  }
+}

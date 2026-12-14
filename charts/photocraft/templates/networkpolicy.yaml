@@ -51,74 +51,6 @@ spec:
     - to:
         - podSelector:
             matchLabels:
-              app.kubernetes.io/name: photocraft-mcp-server
-      ports:
-        - protocol: TCP
-          port: 8444
-    - to:
-        - podSelector:
-            matchLabels:
-              app.kubernetes.io/name: app-project
-      ports:
-        - protocol: TCP
-          port: 8443
-        - protocol: TCP
-          port: 8444
----
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: photocraft-egress-isolation
-  namespace: {{ .Release.Namespace }}
-  labels:
-    app.kubernetes.io/name: photocraft-mcp-server
-    verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name }}
-spec:
-  podSelector:
-    matchLabels:
-      app.kubernetes.io/name: photocraft-mcp-server
-  policyTypes:
-    - Ingress
-    - Egress
-  ingress:
-    - from:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: verdantflare-station
-        - podSelector:
-            matchLabels:
-              app.kubernetes.io/name: photocraft-control
-      ports:
-        - protocol: TCP
-          port: 8444
-  egress:
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-      ports:
-        - protocol: UDP
-          port: 53
-        - protocol: TCP
-          port: 53
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: verdantflare-station
-      ports:
-        - protocol: TCP
-          port: 8095
-        - protocol: TCP
-          port: 8094
-        - protocol: TCP
-          port: 2379
-        - protocol: TCP
-          port: 5432
-        - protocol: TCP
-          port: 5056
-    - to:
-        - podSelector:
-            matchLabels:
               app.kubernetes.io/name: app-project
       ports:
         - protocol: TCP
@@ -171,13 +103,6 @@ spec:
       ports:
         - protocol: TCP
           port: 8443
-        - protocol: TCP
-          port: 8444
-    - to:
-        - podSelector:
-            matchLabels:
-              app.kubernetes.io/name: photocraft-mcp-server
-      ports:
         - protocol: TCP
           port: 8444
 {{- end }}

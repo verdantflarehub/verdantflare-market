@@ -40,6 +40,8 @@ metadata:
     {{- end }}
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   progressDeadlineSeconds: 180
   selector:
     matchLabels:
@@ -50,17 +52,20 @@ spec:
       labels:
         app.kubernetes.io/name: photocraft-control
         app.kubernetes.io/component: control-plane
+        app.kubernetes.io/part-of: verdantflare-app
         verdantflare.ai/operator-db: "true"
-        verdantflare.com/app-id: photocraft
+        verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name }}
     spec:
       serviceAccountName: photocraft
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
         runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
       containers:
         - name: control
-          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "photocraft-control-v0.2.2" (.Values.control | default dict)) }}"
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "photocraft-control-v0.2.3" (.Values.control | default dict)) }}"
           imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
           ports:
             - name: http
@@ -75,7 +80,7 @@ spec:
             - name: MCP_SERVICE_ENDPOINT
               value: "http://photocraft-control.verdantflare-app.svc.cluster.local:8080/mcp"
             - name: PHOTOCRAFT_ENGINE_MCP_URL
-              value: {{ (dig "mcpAdvertiseUrl" "http://photocraft-mcp-server.verdantflare-app.svc.cluster.local:8444/mcp" (.Values.services | default dict)) | quote }}
+              value: "http://127.0.0.1:8444/mcp"
             - name: STATION_RUNTIME_URL
               value: {{ (dig "runtimeUrl" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.control | default dict)) | quote }}
             - name: OPERATOR_ENGINE_TOKEN_PATH
@@ -137,11 +142,11 @@ spec:
             periodSeconds: 10
           resources:
             requests:
-              cpu: 10m
-              memory: 16Mi
+              cpu: {{ (dig "resources" "requests" "cpu" "10m" (.Values.control | default dict)) | quote }}
+              memory: {{ (dig "resources" "requests" "memory" "16Mi" (.Values.control | default dict)) | quote }}
             limits:
-              cpu: 200m
-              memory: 64Mi
+              cpu: {{ (dig "resources" "limits" "cpu" "200m" (.Values.control | default dict)) | quote }}
+              memory: {{ (dig "resources" "limits" "memory" "64Mi" (.Values.control | default dict)) | quote }}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -151,6 +156,98 @@ spec:
             - name: operator-engine-token
               mountPath: /var/run/secrets/verdantflare/operator-engine
               readOnly: true
+        - name: engine
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy | default "IfNotPresent" }}
+          env:
+            - name: PHOTOCRAFT_SERVICE_NAME
+              value: "photocraft-engine"
+            - name: PHOTOCRAFT_APP_ID
+              value: "photocraft"
+            - name: PHOTOCRAFT_APP_VERSION
+              value: {{ .Chart.AppVersion | quote }}
+            - name: PHOTOCRAFT_LISTEN_HOST
+              value: "127.0.0.1"
+            - name: PHOTOCRAFT_HOST
+              value: "127.0.0.1"
+            - name: PHOTOCRAFT_PORT
+              value: "8444"
+            - name: PHOTOCRAFT_ETCD_ENABLE
+              value: "false"
+            - name: PHOTOCRAFT_STORAGE_MODE
+              value: {{ (dig "storageMode" "studio" (.Values.services | default dict)) | quote }}
+            - name: PHOTOCRAFT_INSTALLATION_ID
+              value: {{ $st.installationId | default "" | quote }}
+            - name: PHOTOCRAFT_ARTIFACT_URL
+              value: {{ (dig "artifactUrl" "https://artifact.verdantflare-station.svc.cluster.local:8094" (.Values.services | default dict)) | quote }}
+            - name: PHOTOCRAFT_PROJECT_URL
+              value: {{ (dig "projectServiceUrl" "https://app-project.verdantflare-app.svc.cluster.local:8443" (.Values.services | default dict)) | quote }}
+            - name: PHOTOCRAFT_INTERNAL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: studio-photocraft-access
+                  key: service-token
+                  optional: true
+            - name: PHOTOCRAFT_PROJECT_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: app-project-secret
+                  key: PROJECT_SERVICE_TOKEN
+                  optional: true
+            - name: PHOTOCRAFT_ARTIFACT_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: studio-project-artifact-gateway
+                  key: STUDIO_ARTIFACT_SERVICE_TOKEN
+                  optional: true
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+          livenessProbe:
+            exec:
+              command:
+                - curl
+                - -fsS
+                - --max-time
+                - "3"
+                - http://127.0.0.1:8444/healthz
+            initialDelaySeconds: 10
+            periodSeconds: 15
+            timeoutSeconds: 5
+          readinessProbe:
+            exec:
+              command:
+                - curl
+                - -fsS
+                - --max-time
+                - "3"
+                - http://127.0.0.1:8444/healthz
+            initialDelaySeconds: 3
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: {{ (dig "resources" "requests" "cpu" "100m" (.Values.engine | default dict)) | quote }}
+              memory: {{ (dig "resources" "requests" "memory" "256Mi" (.Values.engine | default dict)) | quote }}
+            limits:
+              cpu: {{ (dig "resources" "limits" "cpu" "4" (.Values.engine | default dict)) | quote }}
+              memory: {{ (dig "resources" "limits" "memory" "8Gi" (.Values.engine | default dict)) | quote }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 65532
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: models
+              mountPath: /models
+              readOnly: true
+            - name: assets
+              mountPath: /assets
+              readOnly: true
+            - name: data
+              mountPath: /data/photocraft
+            - name: tmp
+              mountPath: /tmp
       volumes:
         - name: operator-engine-token
           projected:
@@ -159,6 +256,28 @@ spec:
                   audience: verdantflare-operator-engine
                   expirationSeconds: 3600
                   path: token
+        - name: tmp
+          emptyDir: {}
+        {{- if (dig "usePvc" true (.Values.storage | default dict)) }}
+        - name: models
+          persistentVolumeClaim:
+            claimName: {{ (dig "modelsReadOnlyPvc" "photocraft-models-ro" (.Values.storage | default dict)) }}
+            readOnly: true
+        - name: assets
+          persistentVolumeClaim:
+            claimName: {{ (dig "assetsReadOnlyPvc" "photocraft-assets-ro" (.Values.storage | default dict)) }}
+            readOnly: true
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ (dig "dataPvc" "photocraft-data" (.Values.storage | default dict)) }}
+        {{- else }}
+        - name: models
+          emptyDir: {}
+        - name: assets
+          emptyDir: {}
+        - name: data
+          emptyDir: {}
+        {{- end }}
 ---
 apiVersion: v1
 kind: Service

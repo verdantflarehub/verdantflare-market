@@ -1,7 +1,7 @@
 appId: photocraft
-appVersion: "0.1.17"
+appVersion: "0.1.18"
 namespace: verdantflare-app
-workloadName: photocraft-mcp-server
+workloadName: photocraft-control
 station:
   stationId: ''
   organizationId: ''
@@ -10,17 +10,32 @@ station:
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: photocraft-control-v0.2.2
+    tag: photocraft-control-v0.2.3
     pullPolicy: IfNotPresent
+  resources:
+    requests:
+      cpu: 10m
+      memory: 16Mi
+    limits:
+      cpu: 200m
+      memory: 64Mi
+engine:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: '4'
+      memory: 8Gi
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: photocraft-v0.1.17
-  pullPolicy: Always
+  tag: photocraft-v0.1.18
+  pullPolicy: IfNotPresent
 replicas: 1
 resources:
   requests:
-    cpu: '2'
-    memory: 4Gi
+    cpu: 100m
+    memory: 256Mi
   limits:
     cpu: '4'
     memory: 8Gi
@@ -35,7 +50,8 @@ services:
   artifactUrl: https://artifact.verdantflare-station.svc.cluster.local:8094
   etcdEndpoints: http://etcd.verdantflare-station.svc.cluster.local:2379
   projectServiceUrl: https://app-project.verdantflare-app.svc.cluster.local:8443
-  mcpAdvertiseUrl: http://photocraft-mcp-server.verdantflare-app.svc.cluster.local:8444/mcp
-  healthAdvertiseUrl: http://photocraft-mcp-server.verdantflare-app.svc.cluster.local:8444/healthz
+  engineMcpUrl: http://127.0.0.1:8444/mcp
+  mcpAdvertiseUrl: http://photocraft-control.verdantflare-app.svc.cluster.local:8080/mcp
+  healthAdvertiseUrl: http://photocraft-control.verdantflare-app.svc.cluster.local:8080/healthz
 networkPolicy:
   enabled: true
