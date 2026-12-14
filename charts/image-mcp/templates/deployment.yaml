@@ -121,6 +121,12 @@ spec:
             secretKeyRef:
               key: IMAGE_MCP_BEARER_TOKEN
               name: image-mcp-auth
+        - name: STUDIO_APP_IMAGE_MCP_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: {{ (dig "studioTokenSecretKey" "IMAGE_MCP_BEARER_TOKEN" (.Values.studio | default dict)) | quote }}
+              name: {{ (dig "studioTokenSecretName" "image-mcp-auth" (.Values.studio | default dict)) | quote }}
+              optional: true
         - name: IMAGE_UPGRADE_ADMISSION_PROTOCOL
           value: "2"
         - name: IMAGE_UPGRADE_DRAIN_TOKEN

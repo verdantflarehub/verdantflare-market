@@ -145,6 +145,12 @@ spec:
             secretKeyRef:
               key: VIDEO_MCP_BEARER_TOKEN
               name: video-mcp-auth
+        - name: STUDIO_APP_VIDEO_MCP_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: {{ (dig "studioTokenSecretKey" "VIDEO_MCP_BEARER_TOKEN" (.Values.studio | default dict)) | quote }}
+              name: {{ (dig "studioTokenSecretName" "video-mcp-auth" (.Values.studio | default dict)) | quote }}
+              optional: true
         - name: VIDEO_MCP_ALLOWED_HOSTS
           value: {{ (dig "allowedHosts" (printf "192.168.1.200:*,127.0.0.1:*,localhost:*,[::1]:*,video-mcp-server:*,video-mcp-server.%s:*,video-mcp-server.%s.svc.cluster.local:*,*.cluster.local:*" .Release.Namespace .Release.Namespace) (.Values.services | default dict)) | quote }}
         - name: VIDEO_MCP_ALLOWED_ORIGINS

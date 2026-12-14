@@ -1,0 +1,132 @@
+{
+  "appApiPolicyRef": "music-mcp-dashboard-v1",
+  "backend": {
+    "origin": "http://music-mcp-server.verdantflare-app.svc.cluster.local:8000",
+    "tokenEnv": "STUDIO_APP_MUSIC_TOKEN",
+    "declarationPath": "/internal/dashboard-declaration",
+    "indexPath": "/internal/dashboard-index",
+    "assetPath": "/internal/dashboard/",
+    "assetPrefix": "dashboard/"
+  },
+  "grants": [
+    "app.request",
+    "navigation.request",
+    "artifact.read",
+    "navigation.openApp"
+  ],
+  "rules": [
+    {
+      "method": "GET",
+      "path": "/api/dashboard",
+      "upstreamPath": "/api/dashboard",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks",
+      "upstreamPath": "/api/tasks",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/:taskId",
+      "upstreamPath": "/api/tasks/:taskId",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/:taskId/title",
+      "upstreamPath": "/api/tasks/:taskId/title",
+      "maxBody": 8192,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/model-catalog",
+      "upstreamPath": "/api/model-catalog",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/mcp/status",
+      "upstreamPath": "/api/mcp/status",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/artifacts/:artifactId/preview",
+      "upstreamPath": "/api/artifacts/:artifactId/preview",
+      "maxBody": 0,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "GET",
+      "path": "/api/artifacts/:artifactId/chunk/:chunkIndex",
+      "upstreamPath": "/api/artifacts/:artifactId/chunk/:chunkIndex",
+      "maxBody": 0,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/:taskId/content-rating",
+      "upstreamPath": "/api/tasks/:taskId/content-rating",
+      "maxBody": 4096,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/:taskId/delete",
+      "upstreamPath": "/api/tasks/:taskId/delete",
+      "maxBody": 4096,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/tasks/:taskId",
+      "upstreamPath": "/api/tasks/:taskId",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    }
+  ],
+  "mcp": {
+    "service": "music-mcp-server",
+    "tools": [
+      "workflow.preflight",
+      "asset.import",
+      "music.generate",
+      "duet.plan",
+      "duet.instrumental",
+      "duet.vocal",
+      "duet.preview",
+      "music.redraw",
+      "music.transcribe_score",
+      "music.register_score",
+      "music.cover_from_score",
+      "stems.separate",
+      "voice.train",
+      "voice.prepare",
+      "voice.convert",
+      "lyrics.align",
+      "mix.master",
+      "music.rate_content",
+      "music.status",
+      "music.result",
+      "music.list",
+      "music.production_capabilities",
+      "music.production_status",
+      "music.production_cancel",
+      "music.extend_resume",
+      "music.conditioning_check",
+      "voice.tune",
+      "voice.process",
+      "music.instrument_render",
+      "mix.render"
+    ]
+  }
+}

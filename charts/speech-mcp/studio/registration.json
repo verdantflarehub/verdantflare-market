@@ -1,0 +1,122 @@
+{
+  "appApiPolicyRef": "speech-mcp-dashboard-v1",
+  "backend": {
+    "origin": "http://speech-mcp-server.verdantflare-app.svc.cluster.local:8000",
+    "tokenEnv": "STUDIO_APP_SPEECH_TOKEN",
+    "declarationPath": "/internal/dashboard-declaration",
+    "indexPath": "/internal/dashboard-index",
+    "assetPath": "/internal/dashboard/assets/",
+    "assetPrefix": "dashboard/"
+  },
+  "grants": [
+    "app.request",
+    "context.read",
+    "navigation.openApp"
+  ],
+  "rules": [
+    {
+      "method": "GET",
+      "path": "/api/overview",
+      "upstreamPath": "/api/overview",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard",
+      "upstreamPath": "/api/dashboard",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks",
+      "upstreamPath": "/api/tasks",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/query",
+      "upstreamPath": "/api/tasks/query",
+      "maxBody": 16384,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/:taskId",
+      "upstreamPath": "/api/tasks/:taskId",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/:taskId/audio/:kind",
+      "upstreamPath": "/api/tasks/:taskId/audio/:kind",
+      "maxBody": 0,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/:taskId/review",
+      "upstreamPath": "/api/tasks/:taskId/review",
+      "maxBody": 16384,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/models",
+      "upstreamPath": "/api/models",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/mcp/status",
+      "upstreamPath": "/api/mcp/status",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/:taskId/title",
+      "upstreamPath": "/api/tasks/:taskId/title",
+      "maxBody": 4096,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/:taskId/content-rating",
+      "upstreamPath": "/api/tasks/:taskId/content-rating",
+      "maxBody": 4096,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/:taskId/delete",
+      "upstreamPath": "/api/tasks/:taskId/delete",
+      "maxBody": 4096,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/tasks/:taskId",
+      "upstreamPath": "/api/tasks/:taskId",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    }
+  ],
+  "mcp": {
+    "service": "speech-mcp-server",
+    "tools": [
+      "speech.capabilities",
+      "speech.voices",
+      "speech.create",
+      "speech.status",
+      "speech.result",
+      "speech.list",
+      "speech.rate_content"
+    ]
+  }
+}
