@@ -80,6 +80,42 @@ spec:
               value: {{ (dig "world3dgsUrl" "" (.Values.services | default dict)) | quote }}
             - name: WORLD_DLSS5_URL
               value: {{ (dig "worldDlss5Url" "" (.Values.services | default dict)) | quote }}
+            - name: WORLD_STAGE_UE5_CONTROL_URL
+              value: {{ (dig "controlUrl" "" (.Values.stage | default dict)) | quote }}
+            - name: WORLD_STAGE_UE5_SUPERVISOR_URL
+              value: {{ (dig "supervisorUrl" "" (.Values.stage | default dict)) | quote }}
+            - name: WORLD_STAGE_UE5_RC_URL
+              value: {{ (dig "remoteControlUrl" "" (.Values.stage | default dict)) | quote }}
+            - name: WORLD_STAGE_UE5_CONTROL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ (dig "controlAccessSecret" "world-stage-ue5-studio-access" (.Values.stage | default dict)) }}
+                  key: token
+                  optional: true
+            - name: WORLD_STAGE_REPLAY_URL
+              value: {{ (dig "replayUrl" "" (.Values.stage | default dict)) | quote }}
+            {{- if .Values.stage.cookInputsClaim }}
+            - name: WORLD_STAGE_COOK_INPUT_DIR
+              value: /var/lib/world-stage/inputs
+            {{- with .Values.stage.cookBase }}
+            - name: WORLD_STAGE_COOK_BASE_DIR
+              value: /var/lib/world-stage/base
+            - name: WORLD_STAGE_COOK_BASE
+              value: {{ toJson . | quote }}
+            {{- end }}
+            {{- end }}
+            - name: WORLD_STAGE_REPLAY_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ (dig "replayAccessSecret" "world-stage-replay-access" (.Values.stage | default dict)) }}
+                  key: token
+                  optional: true
+            - name: WORLD_STAGE_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ (dig "databaseSecret" "app-world-secret" (.Values.stage | default dict)) }}
+                  key: {{ (dig "databaseKey" "WORLD_DATABASE_URL" (.Values.stage | default dict)) }}
+                  optional: true
             {{- with .Values.operators }}
             - name: WORLDMIRROR_OPERATOR_MCP_URL
               value: {{ .worldMirrorMcpUrl | default "" | quote }}
@@ -163,6 +199,16 @@ spec:
                 - ALL
             readOnlyRootFilesystem: true
           volumeMounts:
+            {{- if .Values.stage.cookInputsClaim }}
+            - name: stage-cook-inputs
+              mountPath: /var/lib/world-stage/inputs
+              subPath: stage-cook-inputs
+            {{- if .Values.stage.cookBase }}
+            - name: stage-cook-inputs
+              mountPath: /var/lib/world-stage/base
+              subPath: stage-cook-base
+            {{- end }}
+            {{- end }}
             - mountPath: /etc/app/tls
               name: tls
               readOnly: true
@@ -181,6 +227,11 @@ spec:
           type: RuntimeDefault
       terminationGracePeriodSeconds: 30
       volumes:
+        {{- if .Values.stage.cookInputsClaim }}
+        - name: stage-cook-inputs
+          persistentVolumeClaim:
+            claimName: {{ .Values.stage.cookInputsClaim | quote }}
+        {{- end }}
         - name: tls
           secret:
             defaultMode: 420
