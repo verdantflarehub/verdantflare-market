@@ -94,6 +94,16 @@ spec:
                   optional: true
             - name: WORLD_STAGE_REPLAY_URL
               value: {{ (dig "replayUrl" "" (.Values.stage | default dict)) | quote }}
+            {{- if .Values.stage.cookInputsClaim }}
+            - name: WORLD_STAGE_COOK_INPUT_DIR
+              value: /var/lib/world-stage/inputs
+            {{- with .Values.stage.cookBase }}
+            - name: WORLD_STAGE_COOK_BASE_DIR
+              value: /var/lib/world-stage/base
+            - name: WORLD_STAGE_COOK_BASE
+              value: {{ toJson . | quote }}
+            {{- end }}
+            {{- end }}
             - name: WORLD_STAGE_REPLAY_TOKEN
               valueFrom:
                 secretKeyRef:
@@ -189,6 +199,16 @@ spec:
                 - ALL
             readOnlyRootFilesystem: true
           volumeMounts:
+            {{- if .Values.stage.cookInputsClaim }}
+            - name: stage-cook-inputs
+              mountPath: /var/lib/world-stage/inputs
+              subPath: stage-cook-inputs
+            {{- if .Values.stage.cookBase }}
+            - name: stage-cook-inputs
+              mountPath: /var/lib/world-stage/base
+              subPath: stage-cook-base
+            {{- end }}
+            {{- end }}
             - mountPath: /etc/app/tls
               name: tls
               readOnly: true
@@ -207,6 +227,11 @@ spec:
           type: RuntimeDefault
       terminationGracePeriodSeconds: 30
       volumes:
+        {{- if .Values.stage.cookInputsClaim }}
+        - name: stage-cook-inputs
+          persistentVolumeClaim:
+            claimName: {{ .Values.stage.cookInputsClaim | quote }}
+        {{- end }}
         - name: tls
           secret:
             defaultMode: 420
