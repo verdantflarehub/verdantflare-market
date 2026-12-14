@@ -1,6 +1,3 @@
-{{- if ne (int .Values.replicas) 1 }}
-{{- fail "Image MCP requires exactly one replica" }}
-{{- end }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
