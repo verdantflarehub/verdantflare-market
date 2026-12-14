@@ -1,5 +1,5 @@
 {
-  "appApiPolicyRef": "project-character-cards-v1",
+  "appApiPolicyRef": "project-production-v1",
   "backend": {
     "origin": "https://app-project.verdantflare-app.svc.cluster.local:8443",
     "tokenEnv": "STUDIO_APP_PROJECT_TOKEN",
@@ -13,7 +13,8 @@
     "navigation.request",
     "artifact.read",
     "navigation.openApp",
-    "workspace.local"
+    "workspace.local",
+    "artifact.write"
   ],
   "rules": [
     {
@@ -161,6 +162,55 @@
       "path": "/api/v1/project/character_cards",
       "upstreamPath": "/api/v1/project/character_cards",
       "maxBody": 16384,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/collaboration",
+      "upstreamPath": "/api/v1/project/collaboration",
+      "maxBody": 32768,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/drama_rewrite",
+      "upstreamPath": "/api/v1/project/drama_rewrite",
+      "maxBody": 32768,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/run_status",
+      "upstreamPath": "/api/v1/project/run_status",
+      "maxBody": 32768,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/drama_rewrite_available",
+      "upstreamPath": "/api/v1/project/drama_rewrite_available",
+      "maxBody": 32768,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/crew_task",
+      "upstreamPath": "/api/v1/project/crew_task",
+      "maxBody": 32768,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/delivery_import",
+      "upstreamPath": "/api/v1/project/delivery_import",
+      "maxBody": 16384,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/project/shot_input",
+      "upstreamPath": "/api/v1/project/shot_input",
+      "maxBody": 32768,
       "timeoutSeconds": 15
     }
   ]
