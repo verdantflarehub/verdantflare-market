@@ -1,5 +1,5 @@
 appId: world-mcp
-appVersion: 0.1.20
+appVersion: 0.1.21
 namespace: verdantflare-app
 workloadName: world-mcp-server
 # Runtime replaces station.* with the authenticated installation identity.
@@ -12,7 +12,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: world-mcp-v0.1.20
+  tag: world-mcp-v0.1.21
   pullPolicy: Always
 replicas: 1
 operators:
@@ -33,6 +33,29 @@ services:
 # its access token comes from the optional controlAccessSecret. When the URL or
 # secret is absent every stage tool and route fails closed with 503.
 stage:
+  # Shared replay workspace volume: world-mcp publishes verified Cook inputs
+  # into stage-cook-inputs/ (per revision) and stage-cook-base/ (fixed base).
+  cookInputsClaim: world-reconstruct-tasks
+  # Fixed Cook base inputs pinned by Studio Artifact version (T4.1 4.27, 4.49).
+  # The directory name <project.version>_<recordings.version> must match
+  # replay.cookBaseDir in the world-stage-ue5 chart.
+  cookBase:
+    project_id: 01a26367-b5b8-7d6e-8804-93bb8521199c
+    project:
+      ref:
+        store_id: 01a11150-d7de-781a-adcd-78ea342c70e6
+        artifact_id: 01a2660e-b270-736b-a448-54ba614311fc
+        version_id: 01a2660e-b270-75d5-9f4f-8dcb6cfe42b1
+      sha256: ac0ecc761e0c544556054f87ac12a6104ed97b23e198d6b61dc8b44d73589d6a
+      tar_sha256: 109193ef7f329d854a62da605bb8e3a2579488f34445390186c19fd01de088fe
+      max_bytes: 800000000
+    recordings:
+      ref:
+        store_id: 01a11150-d7de-781a-adcd-78ea342c70e6
+        artifact_id: 01a26687-e251-7d1d-85da-7636ea8291e9
+        version_id: 01a26687-e252-7050-a402-71c462a4c509
+      sha256: 7075030b5ec201c0d88b86172a0368ceec2d69405940650e1db8ec73f9a68eae
+      max_bytes: 1048576
   controlUrl: http://world-stage-ue5-control.verdantflare-app.svc.cluster.local:8080
   controlAccessSecret: world-stage-ue5-studio-access
   supervisorUrl: http://world-stage-ue5.verdantflare-app.svc.cluster.local:8000
