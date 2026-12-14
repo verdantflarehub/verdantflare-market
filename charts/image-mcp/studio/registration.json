@@ -131,20 +131,27 @@
   "mcp": {
     "service": "image-mcp-server",
     "tools": [
-      "image.generate",
-      "image.edit",
-      "image.inpaint",
-      "image.faceswap",
-      "image.rate_content",
+      "image.cancel",
       "image.capabilities",
       "image.create",
       "image.create_set",
-      "image.upscale",
-      "image.status",
-      "image.wait",
-      "image.cancel",
+      "image.edit",
+      "image.faceswap",
+      "image.faceswap_status",
+      "image.generate",
+      "image.import",
+      "image.import_chunk",
+      "image.import_commit",
+      "image.import_delete",
+      "image.import_prepare",
+      "image.import_status",
+      "image.inpaint",
+      "image.list",
+      "image.rate_content",
       "image.result",
-      "image.list"
+      "image.status",
+      "image.upscale",
+      "image.wait"
     ]
   }
 }

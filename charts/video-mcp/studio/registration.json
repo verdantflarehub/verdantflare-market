@@ -152,17 +152,31 @@
   "mcp": {
     "service": "video-mcp-server",
     "tools": [
-      "video.generate",
-      "video.regenerate_2k",
+      "video.cancel",
+      "video.capabilities",
       "video.character_swap",
+      "video.create",
+      "video.depth",
+      "video.depth.generate",
+      "video.generate",
+      "video.import",
+      "video.import_chunk",
+      "video.import_commit",
+      "video.import_prepare",
+      "video.import_status",
+      "video.interpolate",
+      "video.interpolate.generate",
+      "video.lipsync",
+      "video.list",
       "video.motion_transfer",
       "video.motion_transfer.preview",
-      "video.lipsync",
-      "video.depth.generate",
-      "video.interpolate.generate",
-      "video.status",
+      "video.preflight",
+      "video.rate_content",
+      "video.regenerate_2k",
       "video.result",
-      "video.cancel"
+      "video.sr",
+      "video.status",
+      "video.title_update"
     ]
   }
 }
