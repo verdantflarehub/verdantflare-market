@@ -17,7 +17,8 @@ metadata:
     verdantflare.ai/appcenter-service: "false"
 spec:
   replicas: 1
-  progressDeadlineSeconds: 180
+  # First pull of the ~15 GB editor image can take several minutes.
+  progressDeadlineSeconds: 1800
   selector:
     matchLabels:
       app.kubernetes.io/name: world-stage-replay
@@ -31,11 +32,22 @@ spec:
         apps.verdantflare.com/world-model: 'true'
     spec:
       automountServiceAccountToken: false
+      {{- with .Values.replay.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
       containers:
         - name: replay
-          image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
-          imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" | quote }}
+          image: {{ printf "%s:%s" .Values.replay.image.repository .Values.replay.image.tag | quote }}
+          imagePullPolicy: {{ .Values.replay.image.pullPolicy | default "IfNotPresent" | quote }}
           env:
+            - name: VF_STAGE_BASE_UPROJECT
+              value: {{ printf "%s/project/BistroStagePoC.uproject" .Values.replay.cookBaseDir | quote }}
+            - name: VF_STAGE_PSO_RECORDINGS
+              value: {{ printf "%s/recordings" .Values.replay.cookBaseDir | quote }}
             - name: WORLD_STAGE_MODE
               value: replay-coordinator
             - name: WORLD_STAGE_WORKSPACE

@@ -1,5 +1,5 @@
 appId: world-stage-ue5
-appVersion: "0.1.9"
+appVersion: "0.1.10"
 namespace: verdantflare-app
 workloadName: world-stage-ue5-control
 station:
@@ -13,13 +13,23 @@ image:
   pullPolicy: Always
 replicas: 0
 replay:
+  # Replay coordinator with the UE 5.5.4 editor toolchain (real -DLCName Cook).
+  # Built FROM Epic's editor image, so it lives in a PRIVATE repository.
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app-world
+    tag: world-stage-replay-v0.1.4
+    pullPolicy: IfNotPresent
+  imagePullSecrets:
+    - name: aliyun-private-pull
+  # Published by world-mcp: stage-cook-base/<project.version>_<recordings.version>
+  cookBaseDir: /workspace/stage-cook-base/01a2660e-b270-75d5-9f4f-8dcb6cfe42b1_01a26687-e252-7050-a402-71c462a4c509
   resources:
     requests:
-      cpu: 20m
-      memory: 64Mi
+      cpu: "1"
+      memory: 4Gi
     limits:
-      cpu: "2"
-      memory: 1Gi
+      cpu: "4"
+      memory: 16Gi
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
