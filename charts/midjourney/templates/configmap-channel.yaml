@@ -6,7 +6,7 @@ metadata:
 data:
   channel.yaml: |
 {{- if .Files }}
-{{ .Files.Get "channel.yaml" | indent 4 }}
+{{- .Files.Get "channel.yaml" | nindent 4 }}
 {{- else }}
     {}
 {{- end }}
