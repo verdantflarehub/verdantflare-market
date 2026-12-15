@@ -192,6 +192,14 @@
     },
     {
       "method": "POST",
+      "path": "/v1/calls/cleanup",
+      "upstreamPath": "/v1/calls/cleanup",
+      "maxBody": 65536,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
       "path": "/v1/audit/search",
       "upstreamPath": "/v1/audit/search",
       "maxBody": 65536,
