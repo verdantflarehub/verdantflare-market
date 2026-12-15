@@ -99,6 +99,7 @@
       "videoh3.regenerate2k",
       "videoh3.interpolate",
       "videoh3.depth",
+      "videoh3.cancel",
       "videoh3.status"
     ]
   }
