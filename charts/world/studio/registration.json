@@ -102,6 +102,13 @@
     },
     {
       "method": "POST",
+      "path": "/api/v1/world/stage/backdrop",
+      "upstreamPath": "/api/v1/world/stage/backdrop",
+      "maxBody": 262144,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
       "path": "/api/v1/world/stage/control_light",
       "upstreamPath": "/api/v1/world/stage/control_light",
       "maxBody": 262144,
