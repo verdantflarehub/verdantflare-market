@@ -1,4 +1,6 @@
-{{- if (dig "enabled" true (.Values.networkPolicy | default dict)) }}
+{{- $np := .Values.networkPolicy | default dict }}
+{{- $bridge := .Values.chengduBridge | default dict }}
+{{- if (ne ($np.enabled | default true) false) }}
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -19,7 +21,7 @@ spec:
               kubernetes.io/metadata.name: verdantflare-station
         - podSelector:
             matchLabels:
-              app.kubernetes.io/name: {{ (dig "clientName" "music-mcp-server" (.Values.networkPolicy | default dict)) }}
+              app.kubernetes.io/name: {{ $np.clientName | default "music-mcp-server" }}
       ports:
         - protocol: TCP
           port: 8080
@@ -64,7 +66,7 @@ spec:
           port: 8443
         - protocol: TCP
           port: 8444
-    {{- if (dig "enabled" false (.Values.chengduBridge | default dict)) }}
+    {{- if ($bridge.enabled | default false) }}
     - ports:
         - protocol: TCP
           port: 80
@@ -87,7 +89,7 @@ spec:
     - from:
         - podSelector:
             matchLabels:
-              app.kubernetes.io/name: {{ (dig "clientName" "music-mcp-server" (.Values.networkPolicy | default dict)) }}
+              app.kubernetes.io/name: {{ $np.clientName | default "music-mcp-server" }}
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: music-minimax-music3-control

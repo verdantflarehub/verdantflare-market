@@ -1,3 +1,6 @@
+{{- $gpuTask := .Values.gpuTask | default dict }}
+{{- $gpuSched := .Values.gpuScheduler | default dict }}
+{{- $svcs := .Values.services | default dict }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -43,7 +46,7 @@ spec:
         app.kubernetes.io/part-of: verdantflare-music
         verdantflare.io/gpu-scheduler-client: 'true'
     spec:
-      {{- with (dig "serviceAccount" "" (.Values.gpuTask | default dict)) }}
+      {{- with ($gpuTask.serviceAccount | default "") }}
       serviceAccountName: {{ . | quote }}
       automountServiceAccountToken: true
       {{- end }}
@@ -64,15 +67,15 @@ spec:
         - name: SERVICE_VERSION
           value: {{ .Values.appVersion | quote }}
         - name: ETCD_ENDPOINTS
-          value: {{ (dig "etcdEndpoints" "http://etcd.verdantflare-station.svc.cluster.local:2379" (.Values.services | default dict)) | quote }}
+          value: {{ $svcs.etcdEndpoints | default "http://etcd.verdantflare-station.svc.cluster.local:2379" | quote }}
         - name: MCP_SERVICE_ENDPOINT
-          value: {{ (dig "mcpServiceEndpoint" (printf "http://music-mcp-server.%s.svc.cluster.local:8000/mcp" .Release.Namespace) (.Values.services | default dict)) | quote }}
+          value: {{ $svcs.mcpServiceEndpoint | default (printf "http://music-mcp-server.%s.svc.cluster.local:8000/mcp" .Release.Namespace) | quote }}
         - name: MCP_HEALTH_ENDPOINT
-          value: {{ (dig "mcpHealthEndpoint" (printf "http://music-mcp-server.%s.svc.cluster.local:8000/health" .Release.Namespace) (.Values.services | default dict)) | quote }}
+          value: {{ $svcs.mcpHealthEndpoint | default (printf "http://music-mcp-server.%s.svc.cluster.local:8000/health" .Release.Namespace) | quote }}
         - name: MUSIC_MCP_ALLOWED_HOSTS
-          value: {{ (dig "allowedHosts" (printf "192.168.1.200:*,127.0.0.1:*,localhost:*,[::1]:*,music-mcp-server:*,music-mcp-server.%s:*,music-mcp-server.%s.svc.cluster.local:*,*.cluster.local:*" .Release.Namespace .Release.Namespace) (.Values.services | default dict)) | quote }}
+          value: {{ $svcs.allowedHosts | default (printf "192.168.1.200:*,127.0.0.1:*,localhost:*,[::1]:*,music-mcp-server:*,music-mcp-server.%s:*,music-mcp-server.%s.svc.cluster.local:*,*.cluster.local:*" .Release.Namespace .Release.Namespace) | quote }}
         - name: MUSIC3_URL
-          value: {{ (dig "music3Url" (printf "http://music-minimax-music3.%s.svc.cluster.local:8000" .Release.Namespace) (.Values.services | default dict)) | quote }}
+          value: {{ $svcs.music3Url | default (printf "http://music-minimax-music3.%s.svc.cluster.local:8000" .Release.Namespace) | quote }}
         {{- with .Values.gpuTask }}
         - name: GPU_TASK_ROLE
           value: {{ .role | quote }}
@@ -82,7 +85,7 @@ spec:
           value: {{ .idleSeconds | default "600" | quote }}
         {{- end }}
         - name: STATION_GPU_SCHEDULER_URL
-          value: {{ (dig "url" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.gpuScheduler | default dict)) | quote }}
+          value: {{ $gpuSched.url | default "http://station-runtime.verdantflare-station.svc.cluster.local:5056" | quote }}
         - name: STATION_GPU_HOLDER_APP_ID
           value: {{ .Values.appId | default "music-mcp" | quote }}
         - name: STATION_GPU_PENDING_RELEASES_PATH
@@ -91,7 +94,7 @@ spec:
           valueFrom:
             secretKeyRef:
               key: token
-              name: {{ (dig "secretName" "music-mcp-gpu-scheduler-auth" (.Values.gpuScheduler | default dict)) | quote }}
+              name: {{ $gpuSched.secretName | default "music-mcp-gpu-scheduler-auth" | quote }}
               optional: true
         - name: MUSIC_RUNTIME_TOKEN
           valueFrom:
@@ -104,15 +107,15 @@ spec:
             fieldRef:
               fieldPath: metadata.uid
         - name: UVR5_URL
-          value: {{ (dig "uvr5Url" (printf "http://music-uvr5.%s.svc.cluster.local:8000" .Release.Namespace) (.Values.services | default dict)) | quote }}
+          value: {{ $svcs.uvr5Url | default (printf "http://music-uvr5.%s.svc.cluster.local:8000" .Release.Namespace) | quote }}
         - name: RVC_URL
-          value: {{ (dig "rvcUrl" (printf "http://music-rvc.%s.svc.cluster.local:8000" .Release.Namespace) (.Values.services | default dict)) | quote }}
+          value: {{ $svcs.rvcUrl | default (printf "http://music-rvc.%s.svc.cluster.local:8000" .Release.Namespace) | quote }}
         - name: LYRICS_ALIGNER_URL
-          value: {{ (dig "lyricsAlignerUrl" (printf "http://music-lyrics-aligner.%s.svc.cluster.local:8000" .Release.Namespace) (.Values.services | default dict)) | quote }}
+          value: {{ $svcs.lyricsAlignerUrl | default (printf "http://music-lyrics-aligner.%s.svc.cluster.local:8000" .Release.Namespace) | quote }}
         - name: MIXER_URL
-          value: {{ (dig "mixerUrl" (printf "http://music-audio-mixer.%s.svc.cluster.local:8000" .Release.Namespace) (.Values.services | default dict)) | quote }}
+          value: {{ $svcs.mixerUrl | default (printf "http://music-audio-mixer.%s.svc.cluster.local:8000" .Release.Namespace) | quote }}
         - name: MUSIC_EDITOR_URL
-          value: {{ (dig "musicEditorUrl" (printf "http://music-ace-step.%s.svc.cluster.local:8001" .Release.Namespace) (.Values.services | default dict)) | quote }}
+          value: {{ $svcs.musicEditorUrl | default (printf "http://music-ace-step.%s.svc.cluster.local:8001" .Release.Namespace) | quote }}
         {{- with .Values.operators }}
         - name: MUSIC3_OPERATOR_MCP_URL
           value: {{ .music3McpUrl | default "" | quote }}
