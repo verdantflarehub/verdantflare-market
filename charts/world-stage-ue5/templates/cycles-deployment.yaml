@@ -1,0 +1,167 @@
+{{- if (dig "enabled" true (.Values.cycles | default dict)) }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: world-stage-cycles
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- with .Values.station }}
+    {{- with .stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with .organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with .installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with .templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
+    {{- end }}
+  labels:
+    app.kubernetes.io/component: engine
+    app.kubernetes.io/name: world-stage-cycles
+    app.kubernetes.io/part-of: verdantflare-world
+    app.kubernetes.io/version: {{ .Values.appVersion | default "0.1.0" | quote }}
+    apps.verdantflare.com/brand: vf
+    apps.verdantflare.com/group: world
+    apps.verdantflare.com/managed: 'true'
+    apps.verdantflare.com/world-model: 'true'
+    verdantflare.io/gpu-device: rtx-5090
+    verdantflare.io/route: l2-stage-cycles
+    verdantflare.ai/appcenter-service: "false"
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 0
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: world-stage-cycles
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: world-stage-cycles
+        app.kubernetes.io/part-of: verdantflare-world
+        apps.verdantflare.com/world-model: 'true'
+        verdantflare.io/gpu-device: rtx-5090
+        verdantflare.io/gpu-residency-target: 'true'
+        verdantflare.io/route: l2-stage-cycles
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: cycles
+          image: {{ printf "%s:%s" .Values.cycles.image.repository .Values.cycles.image.tag | quote }}
+          imagePullPolicy: {{ .Values.cycles.image.pullPolicy | default "IfNotPresent" | quote }}
+          env:
+            - name: WORLD_STAGE_WORKSPACE
+              value: /workspace
+            - name: CONTAINER_NAME
+              value: cycles
+            - name: NVIDIA_DRIVER_CAPABILITIES
+              value: "compute,utility,graphics"
+            # NVIDIA_VISIBLE_DEVICES=all is forbidden: the device plugin isolates the leased card.
+            - name: WORLD_STAGE_REPLAY_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: world-stage-replay-access
+                  key: token
+                  optional: true
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+          ports:
+            - containerPort: 8000
+              name: http
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: http
+            periodSeconds: 30
+          resources:
+            requests:
+              {{- toYaml (.Values.cycles.resources.requests | default dict) | nindent 14 }}
+              nvidia.com/gpu: '1'
+            limits:
+              {{- toYaml (.Values.cycles.resources.limits | default dict) | nindent 14 }}
+              nvidia.com/gpu: '1'
+          volumeMounts:
+            - mountPath: /workspace
+              name: workspace
+            - mountPath: /dev/shm
+              name: shared-memory
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: {{ (dig "workspaceClaim" "world-reconstruct-tasks" (.Values.storage | default dict)) }}
+        - name: shared-memory
+          emptyDir:
+            medium: Memory
+            sizeLimit: 4Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: world-stage-cycles
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: world-stage-cycles
+    app.kubernetes.io/part-of: verdantflare-world
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: world-stage-cycles
+  ports:
+    - name: http
+      port: 8000
+      protocol: TCP
+      targetPort: http
+{{- if (dig "enabled" true (.Values.networkPolicy | default dict)) }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: world-stage-cycles
+  namespace: {{ .Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: world-stage-cycles
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ (dig "clientName" "world-mcp-server" (.Values.networkPolicy | default dict)) }}
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: world-stage-replay
+      ports:
+        - protocol: TCP
+          port: 8000
+  # The render worker needs no network egress: inputs and outputs live on the shared workspace.
+  egress: []
+{{- end }}
+{{- end }}
