@@ -39,7 +39,7 @@ spec:
       labels:
         app.kubernetes.io/name: midjourney-channel
       annotations:
-        checksum/channel: {{ .Files.Get "channel.yaml" | sha256sum }}
+        checksum/channel: {{ if .Files }}{{ .Files.Get "channel.yaml" | sha256sum }}{{ else }}static{{ end }}
         checksum/validation: {{ .Values.firstValidation | toJson | sha256sum }}
     spec:
       automountServiceAccountToken: false

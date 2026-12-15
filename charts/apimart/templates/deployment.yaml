@@ -31,7 +31,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/channel-metadata: {{ .Files.Get "channel.yaml" | sha256sum }}
+        checksum/channel-metadata: {{ if .Files }}{{ .Files.Get "channel.yaml" | sha256sum }}{{ else }}static{{ end }}
       labels:
         app.kubernetes.io/name: apimart-channel
     spec:
