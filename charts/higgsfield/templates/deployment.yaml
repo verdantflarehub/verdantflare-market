@@ -31,7 +31,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/channel-metadata: {{ .Files.Get "channel.yaml" | sha256sum }}
+        checksum/channel-metadata: {{ if .Files }}{{ .Files.Get "channel.yaml" | sha256sum }}{{ else }}static{{ end }}
       labels:
         app.kubernetes.io/name: {{ .Values.workloadName | default "higgsfield-channel" }}
     spec:
@@ -42,6 +42,14 @@ spec:
           value: /etc/verdantflare/channel.yaml
         - name: CHANNEL_EXECUTION_URL
           value: {{ .Values.channelDiscovery.executionUrl | quote }}
+        - name: HIGGSFIELD_NETWORK_URL
+          value: {{ if and .Values.network .Values.network.url }}{{ .Values.network.url | quote }}{{ else }}"http://app-network.verdantflare-app.svc.cluster.local:8080"{{ end }}
+        - name: HIGGSFIELD_NETWORK_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: {{ if and .Values.network .Values.network.secretName }}{{ .Values.network.secretName | quote }}{{ else }}"network-channel-higgsfield-access"{{ end }}
+              key: token
+              optional: true
         envFrom:
         - configMapRef:
             name: video-higgsfield-gateway
