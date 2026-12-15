@@ -39,6 +39,25 @@ spec:
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
+      # Pre-pull the GPU workload images onto the node whenever the chart rolls (0 GPU, exits at
+      # once), so the first L1/L2 open after an upgrade is not killed by the 60 s :5056 bind window.
+      initContainers:
+        - name: prepull-runtime
+          image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "-c", "true"]
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+        {{- if (dig "enabled" true (.Values.cycles | default dict)) }}
+        - name: prepull-cycles
+          image: {{ printf "%s:%s" .Values.cycles.image.repository .Values.cycles.image.tag | quote }}
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "-c", "true"]
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+        {{- end }}
       containers:
         - name: replay
           image: {{ printf "%s:%s" .Values.replay.image.repository .Values.replay.image.tag | quote }}
