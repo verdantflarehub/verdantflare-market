@@ -1,0 +1,116 @@
+{
+  "appApiPolicyRef": "higgsfield-management-v2",
+  "backend": {
+    "origin": "http://higgsfield-channel.verdantflare-app.svc.cluster.local:8001",
+    "tokenEnv": "STUDIO_APP_HIGGSFIELD_TOKEN",
+    "declarationPath": "/internal/dashboard-declaration",
+    "indexPath": "/internal/dashboard-index",
+    "assetPath": "/internal/dashboard/",
+    "assetPrefix": "dashboard/"
+  },
+  "grants": [
+    "app.request",
+    "navigation.request",
+    "navigation.openApp"
+  ],
+  "rules": [
+    {
+      "method": "GET",
+      "path": "/overview",
+      "upstreamPath": "/overview",
+      "maxBody": 0,
+      "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/proxies",
+      "upstreamPath": "/proxies",
+      "maxBody": 0,
+      "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/authorization",
+      "upstreamPath": "/authorization",
+      "maxBody": 0,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/authorization/check",
+      "upstreamPath": "/authorization/check",
+      "maxBody": 8192,
+      "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/limits",
+      "upstreamPath": "/limits",
+      "maxBody": 0,
+      "requireManage": true
+    },
+    {
+      "method": "PUT",
+      "path": "/limits",
+      "upstreamPath": "/limits",
+      "maxBody": 8192,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/search",
+      "upstreamPath": "/accounts/search",
+      "maxBody": 32768,
+      "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/:account_id",
+      "upstreamPath": "/accounts/:account_id",
+      "maxBody": 0,
+      "requireManage": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/:account_id",
+      "upstreamPath": "/accounts/:account_id",
+      "maxBody": 32768,
+      "requireManage": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/:account_id",
+      "upstreamPath": "/accounts/:account_id",
+      "maxBody": 32768,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/calls/search",
+      "upstreamPath": "/calls/search",
+      "maxBody": 32768,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/calls/:request_id/reconcile",
+      "upstreamPath": "/calls/:request_id/reconcile",
+      "maxBody": 4096,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/usage/query",
+      "upstreamPath": "/usage/query",
+      "maxBody": 8192,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/transactions/query",
+      "upstreamPath": "/transactions/query",
+      "maxBody": 8192,
+      "requireManage": true
+    }
+  ]
+}

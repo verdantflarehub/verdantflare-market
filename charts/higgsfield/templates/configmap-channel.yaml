@@ -9,4 +9,8 @@ metadata:
     app.kubernetes.io/name: {{ .Values.workloadName | default "higgsfield-channel" }}
 data:
   channel.yaml: |
+{{- if .Files }}
 {{- .Files.Get "channel.yaml" | nindent 4 }}
+{{- else }}
+    {}
+{{- end }}

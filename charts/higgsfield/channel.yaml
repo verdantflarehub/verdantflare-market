@@ -99,6 +99,72 @@ capabilities:
         - '3:4'
         - '1:1'
   execution_state: adapter_connected_unverified
+- capability_id: video.generate.happy_wan
+  type: video
+  model_id: happy_wan
+  display_name: Happy Wan
+  operation: video.generate
+  parameter_schema:
+    type: object
+    properties:
+      prompt:
+        type: string
+        minLength: 1
+        maxLength: 10000
+      duration_seconds:
+        type: integer
+        minimum: 2
+        maximum: 45
+      mode:
+        enum:
+        - text_to_video
+        - reference_to_video
+      resolution:
+        enum:
+        - 480p
+        - 720p
+        - 1080p
+      aspect_ratio:
+        enum:
+        - '16:9'
+        - '9:16'
+        - '4:3'
+        - '3:4'
+        - '1:1'
+        - '21:9'
+  execution_state: adapter_connected_unverified
+- capability_id: video.generate.magi_2
+  type: video
+  model_id: magi_2
+  display_name: MAGI-2
+  operation: video.generate
+  parameter_schema:
+    type: object
+    properties:
+      prompt:
+        type: string
+        minLength: 1
+        maxLength: 10000
+      duration_seconds:
+        type: integer
+        minimum: 2
+        maximum: 30
+      mode:
+        enum:
+        - text_to_video
+        - reference_to_video
+      resolution:
+        enum:
+        - 1080p
+      aspect_ratio:
+        enum:
+        - '16:9'
+        - '9:16'
+        - '4:3'
+        - '3:4'
+        - '1:1'
+        - '21:9'
+  execution_state: adapter_connected_unverified
 - capability_id: video.generate.minimax_h3
   type: video
   model_id: minimax_h3

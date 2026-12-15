@@ -1,0 +1,184 @@
+{
+  "appApiPolicyRef": "video-mcp-dashboard-v1",
+  "backend": {
+    "origin": "http://video-mcp-server.verdantflare-app.svc.cluster.local:8000",
+    "tokenEnv": "STUDIO_APP_VIDEO_MCP_TOKEN",
+    "declarationPath": "/internal/dashboard/declaration",
+    "indexPath": "/internal/dashboard/index",
+    "assetPath": "/internal/dashboard/assets/",
+    "assetPrefix": "dashboard/"
+  },
+  "grants": [
+    "app.request",
+    "navigation.request",
+    "artifact.read",
+    "navigation.openApp"
+  ],
+  "rules": [
+    {
+      "method": "GET",
+      "path": "/api/dashboard",
+      "upstreamPath": "/api/dashboard",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/query",
+      "upstreamPath": "/api/dashboard/query",
+      "maxBody": 16384,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/capabilities",
+      "upstreamPath": "/api/capabilities",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/model-catalog",
+      "upstreamPath": "/api/model-catalog",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/mcp/status",
+      "upstreamPath": "/api/mcp/status",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks",
+      "upstreamPath": "/api/tasks",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks",
+      "upstreamPath": "/api/tasks",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/query",
+      "upstreamPath": "/api/tasks/query",
+      "maxBody": 16384,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/cleanup",
+      "upstreamPath": "/api/tasks/cleanup",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/:taskId",
+      "upstreamPath": "/api/tasks/:taskId",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/tasks/:taskId",
+      "upstreamPath": "/api/tasks/:taskId",
+      "maxBody": 0,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/:taskId/title",
+      "upstreamPath": "/api/tasks/:taskId/title",
+      "maxBody": 8192,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/:taskId/delete",
+      "upstreamPath": "/api/tasks/:taskId/delete",
+      "maxBody": 4096,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/:taskId/content-rating",
+      "upstreamPath": "/api/tasks/:taskId/content-rating",
+      "maxBody": 8192,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/:taskId/result",
+      "upstreamPath": "/api/tasks/:taskId/result",
+      "maxBody": 4096,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/:taskId/thumbnail-json",
+      "upstreamPath": "/api/tasks/:taskId/thumbnail-json",
+      "maxBody": 0,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/:taskId/video-chunk/:chunkIndex",
+      "upstreamPath": "/api/tasks/:taskId/video-chunk/:chunkIndex",
+      "maxBody": 0,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "GET",
+      "path": "/api/artifacts/:artifactId/chunk/:chunkIndex",
+      "upstreamPath": "/api/artifacts/:artifactId/chunk/:chunkIndex",
+      "maxBody": 0,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/artifacts/import",
+      "upstreamPath": "/api/artifacts/import",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    }
+  ],
+  "mcp": {
+    "service": "video-mcp-server",
+    "tools": [
+      "video.cancel",
+      "video.capabilities",
+      "video.character_swap",
+      "video.create",
+      "video.depth",
+      "video.depth.generate",
+      "video.generate",
+      "video.import",
+      "video.import_chunk",
+      "video.import_commit",
+      "video.import_prepare",
+      "video.import_status",
+      "video.interpolate",
+      "video.interpolate.generate",
+      "video.lipsync",
+      "video.list",
+      "video.motion_transfer",
+      "video.motion_transfer.preview",
+      "video.preflight",
+      "video.rate_content",
+      "video.regenerate_2k",
+      "video.result",
+      "video.shot_generate",
+      "video.shot_preview",
+      "video.sr",
+      "video.status",
+      "video.title_update"
+    ]
+  }
+}

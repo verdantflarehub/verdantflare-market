@@ -68,6 +68,8 @@ spec:
           value: {{ .lipsyncMcpUrl | default "" | quote }}
         - name: H3_CHARSWAP_OPERATOR_MCP_URL
           value: {{ .characterSwapMcpUrl | default "" | quote }}
+        - name: H3_MOTION_TRANSFER_OPERATOR_MCP_URL
+          value: {{ .motionTransferMcpUrl | default "" | quote }}
         {{- end }}
         - name: STATION_GPU_SCHEDULER_URL
           value: {{ (dig "url" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.gpuScheduler | default dict)) | quote }}
@@ -143,6 +145,12 @@ spec:
             secretKeyRef:
               key: VIDEO_MCP_BEARER_TOKEN
               name: video-mcp-auth
+        - name: STUDIO_APP_VIDEO_MCP_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: {{ (dig "studioTokenSecretKey" "VIDEO_MCP_BEARER_TOKEN" (.Values.studio | default dict)) | quote }}
+              name: {{ (dig "studioTokenSecretName" "video-mcp-auth" (.Values.studio | default dict)) | quote }}
+              optional: true
         - name: VIDEO_MCP_ALLOWED_HOSTS
           value: {{ (dig "allowedHosts" (printf "192.168.1.200:*,127.0.0.1:*,localhost:*,[::1]:*,video-mcp-server:*,video-mcp-server.%s:*,video-mcp-server.%s.svc.cluster.local:*,*.cluster.local:*" .Release.Namespace .Release.Namespace) (.Values.services | default dict)) | quote }}
         - name: VIDEO_MCP_ALLOWED_ORIGINS
@@ -252,7 +260,7 @@ spec:
         - name: MCP_HEALTH_ENDPOINT
           value: {{ (dig "mcpHealthEndpoint" (printf "http://video-mcp-server.%s.svc.cluster.local:8000/health" .Release.Namespace) (.Values.services | default dict)) | quote }}
         - name: H3_RUNTIME_VERSION
-          value: {{ (dig "h3RuntimeVersion" "video-minimax-h3-fasth3-v0.1.4" (.Values.services | default dict)) | quote }}
+          value: {{ (dig "h3RuntimeVersion" "video-minimax-h3-fasth3-v0.1.5" (.Values.services | default dict)) | quote }}
         - name: HIGGSFIELD_GATEWAY_URL
           value: {{ (dig "higgsfieldGatewayUrl" (printf "http://higgsfield-channel.%s.svc.cluster.local:8000" .Release.Namespace) (.Values.services | default dict)) | quote }}
         - name: FAL_GATEWAY_URL
