@@ -1,5 +1,5 @@
 appId: video-engine-cluster
-appVersion: "0.1.11"
+appVersion: "0.1.18"
 namespace: verdantflare-app
 station:
   stationId: ""
@@ -12,7 +12,7 @@ global:
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: video-engine-cluster-control-v0.1.11
+    tag: video-engine-cluster-control-v0.1.18
     pullPolicy: IfNotPresent
   runtimeUrl: http://station-runtime.verdantflare-station.svc.cluster.local:5056
   gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc.cluster.local:5056
@@ -27,12 +27,12 @@ control:
 # belong to the video-engine-cluster app.
 video-minimax-h3-fasth3:
   appId: video-engine-cluster
-  appVersion: "0.1.4"
+  appVersion: "0.1.5"
   # All 5 GPU subordinates start at 0 replicas and warm on demand under an active :5056 lease.
   replicas: 0
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: video-minimax-h3-fasth3-v0.1.4
+    tag: video-minimax-h3-fasth3-v0.1.5
     pullPolicy: Always
   networkPolicy:
     enabled: true
@@ -108,11 +108,11 @@ video-minimax-h3-singularity:
   referenceBaseUrl: ""
 video-frame-interpolation:
   appId: video-engine-cluster
-  appVersion: "0.2.7"
+  appVersion: "0.2.8"
   replicas: 0
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: video-frame-interpolation-v0.2.7
+    tag: video-frame-interpolation-v0.2.8
     pullPolicy: Always
   runtime:
     maxEdge: "3072"
