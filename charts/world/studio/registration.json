@@ -176,6 +176,13 @@
       "upstreamPath": "/api/v1/world/stage/replay_render",
       "maxBody": 262144,
       "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/stage/replay_status",
+      "upstreamPath": "/api/v1/world/stage/replay_status",
+      "maxBody": 262144,
+      "timeoutSeconds": 30
     }
   ],
   "mcp": {
