@@ -42,6 +42,22 @@ spec:
       # Pre-pull the GPU workload images onto the node whenever the chart rolls (0 GPU, exits at
       # once), so the first L1/L2 open after an upgrade is not killed by the 60 s :5056 bind window.
       initContainers:
+        # /workspace is root-owned: create the shared L2 job directory once and hand it to uid 1000
+        # (replay coordinator and world-stage-cycles both run as 1000).
+        - name: prepare-replay-dir
+          image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "-c", "mkdir -p /workspace/stage_replays && chown 1000:1000 /workspace/stage_replays && chmod 0775 /workspace/stage_replays"]
+          securityContext:
+            runAsNonRoot: false
+            runAsUser: 0
+            runAsGroup: 0
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+          volumeMounts:
+            - mountPath: /workspace
+              name: workspace
         - name: prepull-runtime
           image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
           imagePullPolicy: IfNotPresent
