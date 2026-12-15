@@ -62,7 +62,7 @@ spec:
         runAsUser: 65532
       containers:
         - name: control
-          image: "{{ $ctrlImg.repository | default "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" }}:{{ $ctrlImg.tag | default "music-minimax-music3-control-v0.2.2" }}"
+          image: "{{ $ctrlImg.repository | default "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" }}:{{ $ctrlImg.tag | default "music-minimax-music3-control-v0.2.3" }}"
           imagePullPolicy: {{ $ctrlImg.pullPolicy | default "IfNotPresent" }}
           ports:
             - name: http

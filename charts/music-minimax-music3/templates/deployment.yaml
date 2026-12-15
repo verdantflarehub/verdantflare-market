@@ -45,7 +45,6 @@ spec:
         verdantflare.io/gpu-residency-target: "true"
     spec:
       automountServiceAccountToken: false
-      hostIPC: true
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
