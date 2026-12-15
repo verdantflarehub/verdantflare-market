@@ -1,5 +1,5 @@
 appId: world-stage-ue5
-appVersion: "0.1.27"
+appVersion: "0.1.28"
 namespace: verdantflare-app
 workloadName: world-stage-ue5-control
 station:
@@ -9,7 +9,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: world-stage-ue5-v0.1.20
+  tag: world-stage-ue5-v0.1.21
   pullPolicy: Always
 replicas: 0
 cycles:
@@ -18,7 +18,7 @@ cycles:
   enabled: true
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: world-stage-cycles-v0.1.0
+    tag: world-stage-cycles-v0.1.2
     pullPolicy: IfNotPresent
   resources:
     requests:
@@ -31,7 +31,7 @@ replay:
   # Built FROM Epic's editor image, so it lives in a PRIVATE repository.
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app-world
-    tag: world-stage-replay-v0.1.20
+    tag: world-stage-replay-v0.1.21
     pullPolicy: IfNotPresent
   imagePullSecrets:
     - name: aliyun-private-pull
