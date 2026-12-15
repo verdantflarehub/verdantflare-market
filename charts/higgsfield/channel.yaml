@@ -114,7 +114,7 @@ capabilities:
       duration_seconds:
         type: integer
         minimum: 2
-        maximum: 15
+        maximum: 45
       mode:
         enum:
         - text_to_video
@@ -148,7 +148,7 @@ capabilities:
       duration_seconds:
         type: integer
         minimum: 2
-        maximum: 15
+        maximum: 30
       mode:
         enum:
         - text_to_video
