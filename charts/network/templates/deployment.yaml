@@ -43,7 +43,7 @@ spec:
         - name: NETWORK_ALLOWED_INTERNAL
           value: openclash.openclash.svc.cluster.local:7891,openclash.openclash.svc.cluster.local:1080,openclash.openclash.svc.cluster.local:1081,openclash.openclash.svc.cluster.local:1082,openclash.openclash.svc.cluster.local:7890
         - name: NETWORK_CORE_URL
-          value: {{ (dig "stationCoreUrl" "http://station-core.verdantflare-station.svc.cluster.local:5050" (.Values.services | default dict)) | quote }}
+          value: {{ if and .Values.services .Values.services.stationCoreUrl }}{{ .Values.services.stationCoreUrl | quote }}{{ else }}"http://station-core.verdantflare-station.svc.cluster.local:5050"{{ end }}
         - name: NETWORK_DASHBOARD_DIR
           value: /app/dashboard
         - name: NETWORK_LISTEN_ADDR
@@ -101,6 +101,14 @@ spec:
             secretKeyRef:
               key: token
               name: {{ .Values.channelConsumers.googleFlowSecretName | quote }}
+        {{- end }}
+        {{- if .Values.channelConsumers.higgsfieldSecretName }}
+        - name: NETWORK_CHANNEL_HIGGSFIELD_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: token
+              name: {{ .Values.channelConsumers.higgsfieldSecretName | quote }}
+              optional: true
         {{- end }}
         image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
         imagePullPolicy: Always
