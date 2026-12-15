@@ -1,5 +1,5 @@
 appId: music-minimax-music3
-appVersion: "0.1.9"
+appVersion: "0.2.4"
 namespace: verdantflare-app
 workloadName: music-minimax-music3
 replicas: 0
@@ -10,7 +10,7 @@ chengduBridge:
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: music-minimax-music3-control-v0.2.3
+    tag: music-minimax-music3-control-v0.2.4
     pullPolicy: IfNotPresent
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
