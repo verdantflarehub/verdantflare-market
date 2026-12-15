@@ -64,6 +64,14 @@ spec:
             secretKeyRef:
               key: {{ .Values.network.tokenKey | default "token" }}
               name: {{ .Values.network.existingSecretName | default "network-channel-apimart-access" }}
+        - name: IMAGE_MCP_URL
+          value: {{ printf "http://image-mcp-server.%s.svc.cluster.local:8000" .Release.Namespace | quote }}
+        - name: IMAGE_MCP_BEARER_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: image-mcp-auth
+              key: IMAGE_MCP_BEARER_TOKEN
+              optional: true
         envFrom:
         - secretRef:
             name: apimart-channel-auth
