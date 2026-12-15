@@ -63,12 +63,10 @@ spec:
           value: {{ .Values.referenceBaseUrl | default (printf "http://video-mcp-server.%s.svc.cluster.local:8000" .Release.Namespace) | quote }}
         - name: FASTH3_MODEL_ROOT
           value: /models/MiniMax-H3
-        - name: H3_BASE_MODEL_ROOT
-          value: /models/MiniMax-H3
-        - name: FASTH3_COMPONENT_MODEL_ROOT
-          value: /models/MiniMax-H3/singularity
-        - name: FASTH3_AUDIO_VAE_NAME
-          value: minimax_h3_audio_vae_fp32.safetensors
+        - name: HF_HUB_CACHE
+          value: /models/MiniMax-H3/omni/hub
+        - name: FASTH3_MODEL_REVISION
+          value: "f01e6a23ac6066aa9eb622cf94b6259442e70ec2"
         - name: FASTH3_TASK_ROOT
           value: /data/projects/fasth3/tasks
         - name: FASTH3_MIN_FREE_VRAM_MIB
