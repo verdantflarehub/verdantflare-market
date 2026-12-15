@@ -79,7 +79,7 @@
           }
         }
       },
-      "execution_state": "catalog_only"
+      "execution_state": "enabled"
     },
     {
       "capability_id": "mj.v8_2.inpaint",
@@ -148,7 +148,7 @@
           }
         }
       },
-      "execution_state": "catalog_only"
+      "execution_state": "enabled"
     },
     {
       "capability_id": "mj.niji_8.inpaint",

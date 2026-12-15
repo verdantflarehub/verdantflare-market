@@ -85,3 +85,10 @@ spec:
     ports:
     - protocol: TCP
       port: 8080
+  - to:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: image-mcp-server
+    ports:
+    - protocol: TCP
+      port: 8000

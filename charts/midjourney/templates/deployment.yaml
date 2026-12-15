@@ -123,6 +123,14 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.secrets.etcd }}
                   key: password
+            - name: IMAGE_MCP_URL
+              value: "http://image-mcp-server.{{ .Release.Namespace }}.svc.cluster.local:8000"
+            - name: IMAGE_MCP_BEARER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: image-mcp-auth
+                  key: IMAGE_MCP_BEARER_TOKEN
+                  optional: true
           readinessProbe:
             httpGet: {path: /health, port: execution}
             initialDelaySeconds: 10
