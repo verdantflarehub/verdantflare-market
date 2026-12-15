@@ -1,7 +1,7 @@
 {{- $cfg := (index .Values "video-frame-interpolation") | default dict }}
 {{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
 {{- $appId := (dig "appId" "" $cfg) | default .Values.appId | default .Chart.Name }}
-{{- $appVer := (dig "appVersion" "0.2.7" $cfg) }}
+{{- $appVer := (dig "appVersion" "0.2.8" $cfg) }}
 {{- $imgRepo := (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" $cfg) }}
 {{- $imgTag := (dig "image" "tag" (printf "video-frame-interpolation-v%s" $appVer) $cfg) }}
 {{- $imgPull := (dig "image" "pullPolicy" "Always" $cfg) }}
