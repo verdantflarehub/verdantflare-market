@@ -1,4 +1,7 @@
 {{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
+{{- $ctrl := .Values.control | default dict }}
+{{- $ctrlImg := $ctrl.image | default dict }}
+{{- $bridge := .Values.chengduBridge | default dict }}
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -59,8 +62,8 @@ spec:
         runAsUser: 65532
       containers:
         - name: control
-          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "music-minimax-music3-control-v0.2.1" (.Values.control | default dict)) }}"
-          imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
+          image: "{{ $ctrlImg.repository | default "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" }}:{{ $ctrlImg.tag | default "music-minimax-music3-control-v0.2.3" }}"
+          imagePullPolicy: {{ $ctrlImg.pullPolicy | default "IfNotPresent" }}
           ports:
             - name: http
               containerPort: 8080
@@ -74,17 +77,17 @@ spec:
             - name: MCP_SERVICE_ENDPOINT
               value: "http://music-minimax-music3-control.verdantflare-app.svc.cluster.local:8080/mcp"
             - name: STATION_RUNTIME_URL
-              value: {{ (dig "runtimeUrl" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.control | default dict)) | quote }}
+              value: {{ $ctrl.runtimeUrl | default "http://station-runtime.verdantflare-station.svc.cluster.local:5056" | quote }}
             - name: OPERATOR_ENGINE_TOKEN_PATH
               value: "/var/run/secrets/verdantflare/operator-engine/token"
             - name: MUSIC3_ENGINE_URL
               value: "http://music-minimax-music3.verdantflare-app.svc.cluster.local:8000"
             - name: MUSIC3_CHENGDU_BRIDGE_ENABLED
-              value: {{ (dig "enabled" false (.Values.chengduBridge | default dict)) | quote }}
+              value: {{ $bridge.enabled | default false | quote }}
             - name: MUSIC3_CHENGDU_BRIDGE_URL
-              value: {{ (dig "url" "" (.Values.chengduBridge | default dict)) | quote }}
+              value: {{ $bridge.url | default "" | quote }}
             - name: ETCD_ENDPOINTS
-              value: {{ (dig "etcdEndpoints" "http://etcd.verdantflare-station.svc.cluster.local:2379" (.Values.control | default dict)) | quote }}
+              value: {{ $ctrl.etcdEndpoints | default "http://etcd.verdantflare-station.svc.cluster.local:2379" | quote }}
             - name: ETCD_USERNAME
               valueFrom:
                 secretKeyRef:
@@ -97,10 +100,16 @@ spec:
                   name: etcd-client-music-minimax-music3
                   key: active-password
                   optional: true
+            - name: MUSIC_RUNTIME_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: gpu-worker-residency-auth
+                  key: token
+                  optional: true
             - name: STUDIO_APP_MUSIC_MINIMAX_MUSIC3_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: {{ (dig "studioAccessSecret" "music-minimax-music3-studio-access" (.Values.control | default dict)) }}
+                  name: {{ $ctrl.studioAccessSecret | default "music-minimax-music3-studio-access" }}
                   key: token
                   optional: true
           envFrom:
@@ -108,7 +117,7 @@ spec:
                 name: music-minimax-music3-db-secret
                 optional: true
             - secretRef:
-                name: {{ (dig "studioAccessSecret" "music-minimax-music3-studio-access" (.Values.control | default dict)) }}
+                name: {{ $ctrl.studioAccessSecret | default "music-minimax-music3-studio-access" }}
                 optional: true
           livenessProbe:
             httpGet:
@@ -125,10 +134,10 @@ spec:
           resources:
             requests:
               cpu: 10m
-              memory: 16Mi
+              memory: 32Mi
             limits:
-              cpu: 200m
-              memory: 64Mi
+              cpu: 500m
+              memory: 512Mi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
