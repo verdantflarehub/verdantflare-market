@@ -1,0 +1,202 @@
+{
+  "appApiPolicyRef": "midjourney-management-v1",
+  "backend": {
+    "origin": "http://midjourney-channel.verdantflare-app.svc.cluster.local:8001",
+    "tokenEnv": "STUDIO_APP_MIDJOURNEY_TOKEN",
+    "declarationPath": "/internal/dashboard-declaration",
+    "indexPath": "/internal/dashboard-index",
+    "assetPath": "/internal/dashboard/",
+    "assetPrefix": "dashboard/"
+  },
+  "grants": [
+    "app.request",
+    "navigation.request",
+    "navigation.openApp"
+  ],
+  "rules": [
+    {
+      "method": "GET",
+      "path": "/v1/desktop",
+      "upstreamPath": "/v1/desktop",
+      "maxBody": 0,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/desktop/open",
+      "upstreamPath": "/v1/desktop/open",
+      "maxBody": 65536,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/desktop/close",
+      "upstreamPath": "/v1/desktop/close",
+      "maxBody": 65536,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/accounts/:id/desktop/focus",
+      "upstreamPath": "/v1/accounts/:id/desktop/focus",
+      "maxBody": 65536,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/accounts/:id/refresh",
+      "upstreamPath": "/v1/accounts/:id/refresh",
+      "maxBody": 65536,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/v1/proxies",
+      "upstreamPath": "/v1/proxies",
+      "maxBody": 0,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/egress/probe",
+      "upstreamPath": "/v1/egress/probe",
+      "maxBody": 65536,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/calls/:id/reconcile",
+      "upstreamPath": "/v1/calls/:id/reconcile",
+      "maxBody": 65536,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/accounts/search",
+      "upstreamPath": "/v1/accounts/search",
+      "maxBody": 65536,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/v1/accounts/:id",
+      "upstreamPath": "/v1/accounts/:id",
+      "maxBody": 0,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/accounts",
+      "upstreamPath": "/v1/accounts",
+      "maxBody": 65536,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/accounts/:id",
+      "upstreamPath": "/v1/accounts/:id",
+      "maxBody": 65536,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/accounts/:id",
+      "upstreamPath": "/v1/accounts/:id",
+      "maxBody": 65536,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/accounts/:id/action",
+      "upstreamPath": "/v1/accounts/:id/action",
+      "maxBody": 65536,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/accounts/:id/takeover",
+      "upstreamPath": "/v1/accounts/:id/takeover",
+      "maxBody": 65536,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/accounts/:id/credential",
+      "upstreamPath": "/v1/accounts/:id/credential",
+      "maxBody": 65536,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/accounts/:id/policy",
+      "upstreamPath": "/v1/accounts/:id/policy",
+      "maxBody": 65536,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "upstreamPath": "/v1/models",
+      "maxBody": 0,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/calls/search",
+      "upstreamPath": "/v1/calls/search",
+      "maxBody": 65536,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/calls/inputs",
+      "upstreamPath": "/v1/calls/inputs",
+      "maxBody": 1048576,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/calls/submit",
+      "upstreamPath": "/v1/calls/submit",
+      "maxBody": 1048576,
+      "timeoutSeconds": 60,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/calls/media",
+      "upstreamPath": "/v1/calls/media",
+      "maxBody": 65536,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/audit/search",
+      "upstreamPath": "/v1/audit/search",
+      "maxBody": 65536,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    }
+  ]
+}

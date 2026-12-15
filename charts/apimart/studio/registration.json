@@ -1,0 +1,114 @@
+{
+  "appApiPolicyRef": "apimart-management-v1",
+  "backend": {
+    "origin": "http://apimart-channel.verdantflare-app.svc.cluster.local:8000",
+    "tokenEnv": "STUDIO_APP_APIMART_TOKEN",
+    "declarationPath": "/internal/dashboard-declaration",
+    "indexPath": "/internal/dashboard-index",
+    "assetPath": "/internal/dashboard/",
+    "assetPrefix": "dashboard/"
+  },
+  "grants": [
+    "app.request",
+    "navigation.request",
+    "navigation.openApp"
+  ],
+  "rules": [
+    {
+      "method": "POST",
+      "path": "/accounts/search",
+      "upstreamPath": "/v1/accounts/search",
+      "maxBody": 32768,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/calls/search",
+      "upstreamPath": "/v1/calls/search",
+      "maxBody": 32768,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/calls/inputs",
+      "upstreamPath": "/v1/calls/inputs",
+      "maxBody": 1048576,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/calls/submit",
+      "upstreamPath": "/v1/calls/submit",
+      "maxBody": 1048576,
+      "timeoutSeconds": 60,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/calls/media",
+      "upstreamPath": "/v1/calls/media",
+      "maxBody": 32768,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/accounts",
+      "upstreamPath": "/v1/accounts",
+      "maxBody": 32768,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/:account_id",
+      "upstreamPath": "/v1/accounts/:account_id",
+      "maxBody": 0,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/:account_id",
+      "upstreamPath": "/v1/accounts/:account_id",
+      "maxBody": 32768,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/:account_id",
+      "upstreamPath": "/v1/accounts/:account_id",
+      "maxBody": 32768,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    },
+    {
+      "method": "PUT",
+      "path": "/accounts/:account_id/credential",
+      "upstreamPath": "/v1/accounts/:account_id/credential",
+      "maxBody": 32768,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/:account_id/refresh",
+      "upstreamPath": "/v1/accounts/:account_id/refresh",
+      "maxBody": 32768,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/proxies",
+      "upstreamPath": "/v1/proxies",
+      "maxBody": 0,
+      "timeoutSeconds": 15,
+      "requireManage": true
+    }
+  ]
+}
