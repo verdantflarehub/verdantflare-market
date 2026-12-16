@@ -8,7 +8,7 @@ station:
   templateHash: ""
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: tela-worker-v0.1.0
+  tag: tela-worker-v0.1.1
   pullPolicy: IfNotPresent
 replicas: 0
 networkPolicy:
@@ -26,7 +26,7 @@ control:
   projectCaConfigMap: video-project-ca-v1
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: tela-control-v0.1.0
+    tag: tela-control-v0.1.1
     pullPolicy: IfNotPresent
   runtimeUrl: http://station-runtime.verdantflare-station.svc:5056
   gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc:5056
