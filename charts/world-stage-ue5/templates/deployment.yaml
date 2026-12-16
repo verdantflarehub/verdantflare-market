@@ -102,6 +102,11 @@ spec:
               value: "/etc/verdantflare/coturn/shared-secret"
             - name: NVIDIA_DRIVER_CAPABILITIES
               value: "all"
+            {{- with (dig "lightEffectLatencyFrames" "" (.Values.runtime | default dict)) }}
+            # A21: frames from a light's effect call to the first frame showing it (calibrated on 5090 dev).
+            - name: VF_LIGHT_EFFECT_LATENCY_FRAMES
+              value: {{ . | quote }}
+            {{- end }}
             # NOTE (T1.2 / CL05): NVIDIA_VISIBLE_DEVICES=all is strictly FORBIDDEN here so nvidia-device-plugin
             # enforces single-GPU isolation paired with stage-supervisor's GPU_UUID == LEASED_GPU_UUID exit-77 guard.
             - name: POD_UID
