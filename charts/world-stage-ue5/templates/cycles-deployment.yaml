@@ -146,6 +146,11 @@ spec:
               name: staged-wine-runtime
             - mountPath: /work
               name: stage-work
+            # setup_prefix.sh reads GE-Proton from /opt/proton_files (where the runtime image has it).
+            - mountPath: /opt/proton_files
+              name: staged-wine-runtime
+              subPath: proton_files
+              readOnly: true
             - mountPath: /host_data/models/dlss5-nr
               name: dlss5-nr-runtime
               readOnly: true
