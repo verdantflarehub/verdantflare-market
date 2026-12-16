@@ -97,7 +97,8 @@
       "world.stage.record_take",
       "world.stage.close",
       "world.stage.replay_render",
-      "world.stage.replay_status"
+      "world.stage.replay_status",
+      "world.stage.transfer_director"
     ]
   }
 }
