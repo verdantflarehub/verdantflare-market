@@ -1,0 +1,34 @@
+appId: tela
+appVersion: 0.1.0
+workloadName: tela-worker
+station:
+  stationId: ""
+  organizationId: ""
+  installationId: ""
+  templateHash: ""
+image:
+  repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+  tag: tela-worker-v0.1.0
+  pullPolicy: IfNotPresent
+replicas: 0
+networkPolicy:
+  enabled: true
+  operatorClientName: tela-control
+inventoryConfigMap: tela-inventory
+workerSecret: tela-worker-auth
+storage:
+  existingClaim: models-minimax-h3
+  projectsClaim: video-projects
+runtime:
+  modelRoot: /models/MiniMax-H3/tela
+  artifactRoot: /data/projects/video
+control:
+  projectCaConfigMap: video-project-ca-v1
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: tela-control-v0.1.0
+    pullPolicy: IfNotPresent
+  runtimeUrl: http://station-runtime.verdantflare-station.svc:5056
+  gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc:5056
+  etcdEndpoints: http://etcd.verdantflare-station.svc.cluster.local:2379
+  studioAccessSecret: tela-studio-access

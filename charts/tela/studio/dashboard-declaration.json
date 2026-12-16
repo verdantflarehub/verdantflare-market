@@ -1,0 +1,1 @@
+{"schemaVersion":1,"appId":"tela","appVersion":"0.1.0","dashboard":{"entryRef":"dashboard/index.html","artifactDigest":"sha256:fd80ec7ddf9ccc269daf58249cda20d9683f722e485c321d76828b7f1bd87637","adapter":"wujie","sdkMajor":1,"minimumSdkVersion":"1.1.0","requiredCapabilities":["app.request"],"optionalCapabilities":[],"appApiPolicyRef":"tela-operator-v1","keepAlive":true}}
