@@ -56,6 +56,33 @@ spec:
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
+      {{- if (dig "enabled" true (.Values.enhancer | default dict)) }}
+      # Plus branch (A19): the Cycles worker runs the L1 NGX daemon, so it gets the same 0-GPU
+      # Proton staging and read-only NGX / NVIDIA Wine mounts as the runtime Pod.
+      initContainers:
+        - name: stage-wine-runtime
+          image: {{ printf "%s:%s" (dig "wineInitImage" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.enhancer | default dict)) (dig "wineInitImage" "tag" "dlss5-nr-0.1.2" (.Values.enhancer | default dict)) | quote }}
+          imagePullPolicy: {{ (dig "wineInitImage" "pullPolicy" "IfNotPresent" (.Values.enhancer | default dict)) | quote }}
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -eu
+              mkdir -p /opt/vf-wine-stage
+              if [ -d /opt/proton_files ]; then
+                cp -a /opt/proton_files /opt/vf-wine-stage/
+              fi
+              if [ -f /work/setup_prefix.sh ]; then
+                cp -f /work/setup_prefix.sh /opt/vf-wine-stage/setup_prefix.sh
+              fi
+              chmod -R a+rX /opt/vf-wine-stage
+          volumeMounts:
+            - name: staged-wine-runtime
+              mountPath: /opt/vf-wine-stage
+      {{- end }}
       containers:
         - name: cycles
           image: {{ printf "%s:%s" .Values.cycles.image.repository .Values.cycles.image.tag | quote }}
@@ -104,6 +131,16 @@ spec:
               name: workspace
             - mountPath: /dev/shm
               name: shared-memory
+            {{- if (dig "enabled" true (.Values.enhancer | default dict)) }}
+            - mountPath: /opt/vf-wine-stage
+              name: staged-wine-runtime
+            - mountPath: /host_data/models/dlss5-nr
+              name: dlss5-nr-runtime
+              readOnly: true
+            - mountPath: /usr/lib/x86_64-linux-gnu/nvidia/wine
+              name: nvidia-wine-libs
+              readOnly: true
+            {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
@@ -118,6 +155,28 @@ spec:
           emptyDir:
             medium: Memory
             sizeLimit: 4Gi
+        {{- if (dig "enabled" true (.Values.enhancer | default dict)) }}
+        - name: staged-wine-runtime
+          emptyDir: {}
+        - name: dlss5-nr-runtime
+          {{- $modelClaim := (dig "modelClaim" "" (.Values.enhancer | default dict)) }}
+          {{- if $modelClaim }}
+          persistentVolumeClaim:
+            claimName: {{ $modelClaim | quote }}
+            readOnly: true
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+        - name: nvidia-wine-libs
+          {{- $wineClaim := (dig "wineLibsClaim" "" (.Values.enhancer | default dict)) }}
+          {{- if $wineClaim }}
+          persistentVolumeClaim:
+            claimName: {{ $wineClaim | quote }}
+            readOnly: true
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+        {{- end }}
 ---
 apiVersion: v1
 kind: Service
