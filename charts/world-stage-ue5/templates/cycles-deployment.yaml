@@ -79,9 +79,17 @@ spec:
                 cp -f /work/setup_prefix.sh /opt/vf-wine-stage/setup_prefix.sh
               fi
               chmod -R a+rX /opt/vf-wine-stage
+              # The runtime image is built FROM this image, so its /work (prefix setup inputs and
+              # the NGX staging dirs) is what setup_prefix.sh expects; mirror it, writable for uid 1000.
+              if [ -d /work ]; then
+                cp -a /work/. /stage-work/
+              fi
+              chown -R 1000:1000 /stage-work
           volumeMounts:
             - name: staged-wine-runtime
               mountPath: /opt/vf-wine-stage
+            - name: stage-work
+              mountPath: /stage-work
       {{- end }}
       containers:
         - name: cycles
@@ -136,6 +144,8 @@ spec:
             {{- if (dig "enabled" true (.Values.enhancer | default dict)) }}
             - mountPath: /opt/vf-wine-stage
               name: staged-wine-runtime
+            - mountPath: /work
+              name: stage-work
             - mountPath: /host_data/models/dlss5-nr
               name: dlss5-nr-runtime
               readOnly: true
@@ -159,6 +169,8 @@ spec:
             sizeLimit: 4Gi
         {{- if (dig "enabled" true (.Values.enhancer | default dict)) }}
         - name: staged-wine-runtime
+          emptyDir: {}
+        - name: stage-work
           emptyDir: {}
         - name: dlss5-nr-runtime
           {{- $modelClaim := (dig "modelClaim" "" (.Values.enhancer | default dict)) }}
