@@ -1,5 +1,5 @@
 appId: tela
-appVersion: 0.1.0
+appVersion: 0.1.1
 workloadName: tela-worker
 station:
   stationId: ""
