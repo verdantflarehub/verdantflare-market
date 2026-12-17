@@ -150,6 +150,10 @@
       "image.rate_content",
       "image.result",
       "image.status",
+      "image.style_create",
+      "image.style_get",
+      "image.style_list",
+      "image.style_update",
       "image.upscale",
       "image.wait"
     ]
