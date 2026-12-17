@@ -15,7 +15,7 @@ replicas: 0
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: world-dlss5-control-v0.2.1
+    tag: world-dlss5-control-v0.2.2
     pullPolicy: IfNotPresent
 storage:
   workspaceClaim: world-reconstruct-tasks
