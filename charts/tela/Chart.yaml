@@ -2,8 +2,8 @@ apiVersion: v2
 name: tela
 description: Tela single-video rendering and editing workspace for MiniMax H3
 type: application
-version: 0.1.1
-appVersion: "0.1.0"
+version: 0.1.2
+appVersion: "0.1.1"
 annotations:
   verdantflare.com/app-id: tela
   verdantflare.com/logo-file: logo.svg
