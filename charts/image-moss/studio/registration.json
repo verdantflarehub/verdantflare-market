@@ -101,13 +101,6 @@
       "maxBody": 0,
       "timeoutSeconds": 30,
       "requireManage": true
-    },
-    {
-      "method": "POST",
-      "path": "/api/v1/tasks/cleanup",
-      "upstreamPath": "/api/v1/tasks/cleanup",
-      "maxBody": 65536,
-      "timeoutSeconds": 30
     }
   ],
   "mcp": {
