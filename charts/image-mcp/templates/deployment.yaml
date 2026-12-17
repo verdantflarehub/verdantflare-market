@@ -47,6 +47,19 @@ spec:
       {{- end }}
       containers:
       - env:
+        - name: IMAGE_STYLES_UI
+          value: {{ .Values.styleLibrary.ui | quote }}
+        - name: IMAGE_STYLES_WRITE
+          value: {{ .Values.styleLibrary.write | quote }}
+        - name: IMAGE_STYLES_MCP
+          value: {{ .Values.styleLibrary.mcp | quote }}
+        {{- if or .Values.styleLibrary.ui .Values.styleLibrary.mcp }}
+        - name: IMAGE_STYLES_CURSOR_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: {{ required "styleLibrary.cursorSecretName required for private library" .Values.styleLibrary.cursorSecretName | quote }}
+              key: {{ required "styleLibrary.cursorSecretKey required" .Values.styleLibrary.cursorSecretKey | quote }}
+        {{- end }}
         - name: SERVICE_VERSION
           value: {{ printf "v%s" (.Values.appVersion | default .Chart.AppVersion) | quote }}
         - name: MOSS_SCENE_EDIT_ENABLED

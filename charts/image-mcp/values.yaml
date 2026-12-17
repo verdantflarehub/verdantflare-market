@@ -1,5 +1,5 @@
 appId: image-mcp
-appVersion: "0.2.125"
+appVersion: "0.2.126"
 namespace: verdantflare-app
 workloadName: image-mcp-server
 serviceAccount:
@@ -16,7 +16,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: image-mcp-server-v0.2.125
+  tag: image-mcp-server-v0.2.126
   pullPolicy: Always
 replicas: 1
 operators:
@@ -51,3 +51,10 @@ persistence:
 pvcs: []
 
 mossSceneEditEnabled: true
+
+styleLibrary:
+  ui: false
+  write: false
+  mcp: false
+  cursorSecretName: ""
+  cursorSecretKey: IMAGE_STYLES_CURSOR_SECRET
