@@ -17,7 +17,7 @@ networkPolicy:
 inventoryConfigMap: tela-inventory
 workerSecret: tela-worker-auth
 storage:
-  existingClaim: models-minimax-h3
+  existingClaim: models-tela-dev
   projectsClaim: video-projects
 runtime:
   modelRoot: /models/MiniMax-H3/tela
