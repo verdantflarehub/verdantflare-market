@@ -47,6 +47,19 @@ spec:
           port: 5432
         - protocol: TCP
           port: 5056
+        - protocol: TCP
+          port: 8094
+        - protocol: TCP
+          port: 8095
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: app-project
+      ports:
+        - protocol: TCP
+          port: 8443
+        - protocol: TCP
+          port: 8444
     - to:
         - podSelector:
             matchExpressions:
