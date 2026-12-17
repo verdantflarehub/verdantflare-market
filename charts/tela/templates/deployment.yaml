@@ -58,6 +58,10 @@ spec:
       - env:
         - name: TELA_INVENTORY
           value: /etc/tela/inventory.json
+        - name: TELA_OFFLINE
+          value: "1"
+        - name: COMFYUI_MODELS
+          value: "off"
         - name: TELA_MODELS
           value: {{ .Values.runtime.modelRoot | quote }}
         - name: TELA_WORKER_TOKEN
