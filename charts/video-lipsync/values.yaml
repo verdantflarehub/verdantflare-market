@@ -1,7 +1,7 @@
 appId: video-lipsync
 # Runtime engine release (image video-lipsync-v<appVersion>); the Market
 # appVersion lives in Chart.yaml and is passed to the control plane.
-appVersion: "0.1.5"
+appVersion: "0.1.7"
 namespace: verdantflare-app
 workloadName: video-lipsync
 station:
@@ -11,7 +11,7 @@ station:
   templateHash: ""
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: video-lipsync-v0.1.5
+  tag: video-lipsync-v0.1.7
   pullPolicy: Always
 replicas: 0
 networkPolicy:
@@ -39,7 +39,7 @@ pvcs: []
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: video-lipsync-control-v0.1.1
+    tag: video-lipsync-control-v0.1.19
     pullPolicy: IfNotPresent
   runtimeUrl: http://station-runtime.verdantflare-station.svc:5056
   gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc:5056

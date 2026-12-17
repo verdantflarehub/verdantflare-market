@@ -96,6 +96,7 @@
     "service": "video-lipsync-control",
     "tools": [
       "videolipsync.sync",
+      "videolipsync.cancel",
       "videolipsync.status"
     ]
   }
