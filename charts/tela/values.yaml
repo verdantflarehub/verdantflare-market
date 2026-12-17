@@ -1,6 +1,6 @@
 appId: tela
 namespace: verdantflare-app
-appVersion: 0.1.4
+appVersion: 0.1.5
 workloadName: tela-worker
 station:
   stationId: ""
