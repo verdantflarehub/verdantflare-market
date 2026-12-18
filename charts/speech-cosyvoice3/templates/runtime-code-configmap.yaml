@@ -9,4 +9,8 @@ metadata:
     speech.verdantflarehub.com/role: runtime
 data:
   cosyvoice3_server.py: |
-{{ .Files.Get "files/cosyvoice3_server.py" | indent 4 }}
+{{- if .Files }}
+{{- .Files.Get "files/cosyvoice3_server.py" | nindent 4 }}
+{{- else }}
+    pass
+{{- end }}

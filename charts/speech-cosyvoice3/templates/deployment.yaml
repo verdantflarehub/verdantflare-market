@@ -39,7 +39,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/runtime-code: {{ .Files.Get "files/cosyvoice3_server.py" | sha256sum }}
+        checksum/runtime-code: {{ if .Files }}{{ .Files.Get "files/cosyvoice3_server.py" | sha256sum }}{{ else }}static{{ end }}
       labels:
         app.kubernetes.io/name: speech-cosyvoice3
         app.kubernetes.io/part-of: verdantflare-speech
