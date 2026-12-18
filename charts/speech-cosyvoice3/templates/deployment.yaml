@@ -38,6 +38,8 @@ spec:
       app.kubernetes.io/name: speech-cosyvoice3
   template:
     metadata:
+      annotations:
+        checksum/runtime-code: {{ .Files.Get "files/cosyvoice3_server.py" | sha256sum }}
       labels:
         app.kubernetes.io/name: speech-cosyvoice3
         app.kubernetes.io/part-of: verdantflare-speech
@@ -45,44 +47,110 @@ spec:
         verdantflare.io/gpu-residency-target: "true"
     spec:
       automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 180
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: speech-cosyvoice3
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" }}
+          command:
+            - python
+            - /opt/cosyvoice3/cosyvoice3_server.py
           ports:
             - name: http
               containerPort: 8080
+              protocol: TCP
           env:
+            - name: SPEECH_MODEL_ROOT
+              value: /models/cosyvoice3-d13/Fun-CosyVoice3-0.5B-2512
+            - name: COSYVOICE3_ENV_ROOT
+              value: /models/cosyvoice3-d13/env
+            - name: SPEECH_ASR_MODEL_ROOT
+              value: /models-asr
+            - name: SPEECH_TASK_ROOT
+              value: /data/cosyvoice3-runtime
             - name: SPEECH_GPU_GRANT_POLICY
               value: "require"
             - name: VF_GPU_GUARD_STATE_PATH
               value: "/data/cosyvoice3_gpu_guard_state.json"
+            - name: STATION_GPU_SCHEDULER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: gpu-worker-residency-auth
+                  key: token
+                  optional: true
             - name: POD_UID
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.uid
             - name: CONTAINER_ID
               value: "pod-$(POD_UID)-speech-cosyvoice3"
+            - name: HOME
+              value: /tmp
+            - name: PYTORCH_KERNEL_CACHE_PATH
+              value: /tmp/torch-kernels
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: TRANSFORMERS_OFFLINE
+              value: "1"
+            - name: NUMBA_CACHE_DIR
+              value: /tmp/numba
+            - name: TORCHINDUCTOR_CACHE_DIR
+              value: /tmp/torchinductor
+            - name: CUDA_CACHE_PATH
+              value: /tmp/cuda-cache
+            - name: SPEECH_RUNTIME_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: speech-runtime
+                  key: token
+                  optional: true
           resources:
             requests:
               nvidia.com/gpu: "1"
             limits:
               nvidia.com/gpu: "1"
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            failureThreshold: 180
           readinessProbe:
             httpGet:
               path: /health
               port: http
+              scheme: HTTP
             periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /live
               port: http
+              scheme: HTTP
             periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
           volumeMounts:
+            - name: runtime-code
+              mountPath: /opt/cosyvoice3
+              readOnly: true
             - name: models
               mountPath: /models
               readOnly: true
@@ -91,7 +159,15 @@ spec:
               readOnly: true
             - name: runtime
               mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+            - name: dshm
+              mountPath: /dev/shm
       volumes:
+        - name: runtime-code
+          configMap:
+            name: speech-cosyvoice3-runtime-code
+            defaultMode: 0444
         - name: models
           persistentVolumeClaim:
             claimName: {{ .Values.storage.modelsClaim | quote }}
@@ -103,3 +179,8 @@ spec:
         - name: runtime
           persistentVolumeClaim:
             claimName: {{ .Values.storage.runtimeClaim | quote }}
+        - name: tmp
+          emptyDir: {}
+        - name: dshm
+          emptyDir:
+            medium: Memory
