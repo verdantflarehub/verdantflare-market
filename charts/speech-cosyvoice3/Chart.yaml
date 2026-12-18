@@ -2,7 +2,7 @@ apiVersion: v2
 name: speech-cosyvoice3
 description: Fun-CosyVoice3-0.5B multilingual zero-shot speech synthesis operator app with lightweight control plane and Studio AppDashboard
 type: application
-version: 0.2.3
+version: 0.2.4
 appVersion: "0.1.2"
 annotations:
   verdantflare.com/app-id: speech-cosyvoice3
