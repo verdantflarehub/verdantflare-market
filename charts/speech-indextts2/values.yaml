@@ -1,5 +1,5 @@
 appId: speech-indextts2
-appVersion: "0.1.1"
+appVersion: "0.1.2"
 namespace: verdantflare-app
 workloadName: speech-indextts2
 replicas: 0
