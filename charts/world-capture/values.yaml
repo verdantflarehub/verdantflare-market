@@ -1,0 +1,32 @@
+appId: world-capture
+appVersion: "0.1.0"
+namespace: verdantflare-app
+workloadName: world-capture
+station:
+  stationId: ''
+  organizationId: ''
+  installationId: ''
+  templateHash: ''
+image:
+  repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+  tag: world-capture-v0.1.0
+  pullPolicy: Always
+replicas: 0
+control:
+  image:
+    repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
+    tag: world-capture-control-v0.1.0
+    pullPolicy: IfNotPresent
+storage:
+  modelsClaim: models-world-reconstruct
+  workspaceClaim: world-reconstruct-tasks
+runtime:
+  peakBudgetMiB: 10240
+  minHeldOutPsnr: "0.0"
+  maxEmptyPixelRatio: "1.0"
+  requireStationLease: "1"
+nodeSelector:
+  kubernetes.io/hostname: verdentflare-5090
+networkPolicy:
+  enabled: true
+  clientName: world-mcp-server

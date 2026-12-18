@@ -1,5 +1,5 @@
 appId: world-dlss5
-appVersion: "0.1.5"
+appVersion: "0.1.6"
 namespace: verdantflare-app
 workloadName: world-dlss5
 station:
@@ -15,7 +15,7 @@ replicas: 0
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: world-dlss5-control-v0.2.3
+    tag: world-dlss5-control-v0.2.4
     pullPolicy: IfNotPresent
 storage:
   workspaceClaim: world-reconstruct-tasks

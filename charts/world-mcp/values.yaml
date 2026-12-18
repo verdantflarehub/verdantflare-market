@@ -1,5 +1,5 @@
 appId: world-mcp
-appVersion: 0.1.39
+appVersion: 0.1.40
 namespace: verdantflare-app
 workloadName: world-mcp-server
 # Runtime replaces station.* with the authenticated installation identity.
@@ -12,13 +12,18 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: world-mcp-v0.1.39
+  tag: world-mcp-v0.1.40
   pullPolicy: Always
 replicas: 1
 operators:
   worldMirrorMcpUrl: http://world-mirror-control.verdantflare-app.svc.cluster.local:8080/mcp
+  worldMirrorControlAccessSecret: world-mirror-studio-access
   world3dgsMcpUrl: http://world-3dgs-control.verdantflare-app.svc.cluster.local:8080/mcp
+  world3dgsControlAccessSecret: world-3dgs-studio-access
   worldDlss5McpUrl: http://world-dlss5-control.verdantflare-app.svc.cluster.local:8080/mcp
+  worldDlss5ControlAccessSecret: world-dlss5-studio-access
+  worldCaptureMcpUrl: http://world-capture-control.verdantflare-app.svc.cluster.local:8080/mcp
+  worldCaptureControlAccessSecret: world-capture-studio-access
 services:
   artifactUrl: https://artifact.verdantflare-station.svc.cluster.local:8094
   etcdEndpoints: http://etcd.verdantflare-station.svc.cluster.local:2379
@@ -28,6 +33,7 @@ services:
   worldMirrorUrl: http://world-mirror.verdantflare-app.svc.cluster.local:8000
   world3dgsUrl: http://world-3dgs.verdantflare-app.svc.cluster.local:8000
   worldDlss5Url: http://world-dlss5.verdantflare-app.svc.cluster.local:8000
+  worldCaptureUrl: http://world-capture.verdantflare-app.svc.cluster.local:8000
   freezeSubmissions: "false"
 # L1 live stage (world.stage.*). The control proxy owns the GPU lease holder;
 # its access token comes from the optional controlAccessSecret. When the URL or

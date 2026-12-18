@@ -80,6 +80,8 @@ spec:
               value: {{ (dig "world3dgsUrl" "" (.Values.services | default dict)) | quote }}
             - name: WORLD_DLSS5_URL
               value: {{ (dig "worldDlss5Url" "" (.Values.services | default dict)) | quote }}
+            - name: WORLD_CAPTURE_URL
+              value: {{ (dig "worldCaptureUrl" "" (.Values.services | default dict)) | quote }}
             - name: WORLD_STAGE_UE5_CONTROL_URL
               value: {{ (dig "controlUrl" "" (.Values.stage | default dict)) | quote }}
             - name: WORLD_STAGE_UE5_SUPERVISOR_URL
@@ -97,6 +99,8 @@ spec:
             {{- if .Values.stage.cookInputsClaim }}
             - name: WORLD_STAGE_COOK_INPUT_DIR
               value: /var/lib/world-stage/inputs
+            - name: WORLD_CAPTURE_SHARED_DIR
+              value: /var/lib/world-capture/inputs
             {{- with .Values.stage.cookBase }}
             - name: WORLD_STAGE_COOK_BASE_DIR
               value: /var/lib/world-stage/base
@@ -119,10 +123,36 @@ spec:
             {{- with .Values.operators }}
             - name: WORLDMIRROR_OPERATOR_MCP_URL
               value: {{ .worldMirrorMcpUrl | default "" | quote }}
+            - name: WORLD_MIRROR_CONTROL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .worldMirrorControlAccessSecret | default "world-mirror-studio-access" }}
+                  key: token
+                  optional: true
             - name: WORLD3DGS_OPERATOR_MCP_URL
               value: {{ .world3dgsMcpUrl | default "" | quote }}
+            - name: WORLD_3DGS_CONTROL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .world3dgsControlAccessSecret | default "world-3dgs-studio-access" }}
+                  key: token
+                  optional: true
             - name: WORLDDLSS5_OPERATOR_MCP_URL
               value: {{ .worldDlss5McpUrl | default "" | quote }}
+            - name: WORLD_DLSS5_CONTROL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .worldDlss5ControlAccessSecret | default "world-dlss5-studio-access" }}
+                  key: token
+                  optional: true
+            - name: WORLDCAPTURE_OPERATOR_MCP_URL
+              value: {{ .worldCaptureMcpUrl | default "" | quote }}
+            - name: WORLD_CAPTURE_CONTROL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .worldCaptureControlAccessSecret | default "world-capture-studio-access" }}
+                  key: token
+                  optional: true
             {{- end }}
             - name: WORLD_MIRROR_NAMESPACE
               value: {{ .Release.Namespace | quote }}
@@ -203,6 +233,9 @@ spec:
             - name: stage-cook-inputs
               mountPath: /var/lib/world-stage/inputs
               subPath: stage-cook-inputs
+            - name: stage-cook-inputs
+              mountPath: /var/lib/world-capture/inputs
+              subPath: world-capture-inputs
             {{- if .Values.stage.cookBase }}
             - name: stage-cook-inputs
               mountPath: /var/lib/world-stage/base
