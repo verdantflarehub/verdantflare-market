@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: speech-cosyvoice3-runtime-code
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: speech-cosyvoice3
+    app.kubernetes.io/part-of: verdantflare-speech
+    speech.verdantflarehub.com/role: runtime
+data:
+  cosyvoice3_server.py: |
+{{ .Files.Get "files/cosyvoice3_server.py" | indent 4 }}
