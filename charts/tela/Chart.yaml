@@ -2,11 +2,11 @@ apiVersion: v2
 name: tela
 description: Tela single-video rendering and editing workspace for MiniMax H3
 type: application
-version: 0.1.18
-appVersion: "0.1.16"
+version: 0.1.19
+appVersion: "0.1.17"
 annotations:
   verdantflare.com/app-id: tela
   verdantflare.com/logo-file: logo.svg
   verdantflare.com/capabilities: '["tela.render","tela.status"]'
   verdantflare.com/models: '["MiniMax-H3"]'
-  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:tela-control-v0.1.13"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:tela-worker-v0.1.13"}]'
+  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:tela-control-v0.1.14"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:tela-worker-v0.1.14"}]'
