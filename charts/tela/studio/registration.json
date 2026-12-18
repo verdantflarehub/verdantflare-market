@@ -93,6 +93,13 @@
     },
     {
       "method": "GET",
+      "path": "/api/v1/tasks/:taskId/content/:part",
+      "upstreamPath": "/api/v1/tasks/:taskId/content/:part",
+      "maxBody": 0,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "GET",
       "path": "/api/v1/materials",
       "upstreamPath": "/api/v1/materials",
       "maxBody": 0,
