@@ -2,8 +2,8 @@ apiVersion: v2
 name: speech-indextts2
 description: IndexTTS2 expressive Mandarin zero-shot speech synthesis operator app with lightweight control plane and Studio AppDashboard
 type: application
-version: 0.2.1
-appVersion: "0.1.1"
+version: 0.2.2
+appVersion: "0.1.2"
 annotations:
   verdantflare.com/app-id: speech-indextts2
   verdantflare.com/models: '["IndexTTS2"]'
