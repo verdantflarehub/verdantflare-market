@@ -1,5 +1,5 @@
 appId: music-mcp
-appVersion: 0.12.16
+appVersion: 0.12.17
 namespace: verdantflare-app
 workloadName: music-mcp-server
 station:
@@ -9,7 +9,7 @@ station:
   templateHash: ""
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: music-mcp-server-v0.12.16
+  tag: music-mcp-server-v0.12.17
   pullPolicy: Always
 replicas: 1
 operators:
@@ -29,6 +29,11 @@ gpuScheduler:
 services:
   etcdEndpoints: http://etcd.verdantflare-station.svc.cluster.local:2379
   projectServiceUrl: https://app-project.verdantflare-app.svc.cluster.local:8443
+  projectReadUrl: https://app-project.verdantflare-app.svc.cluster.local:8096
+  artifactServiceUrl: https://artifact.verdantflare-station.svc.cluster.local:8094
+  speechServiceUrl: http://speech-mcp-server.verdantflare-app.svc.cluster.local:8000
+  platformCaConfigMap: speech-platform-read-ca-v1
+  peerSecretName: speech-business
   projectGrpcAddr: app-project.verdantflare-app.svc.cluster.local:9092
   networkProxyUrl: http://app-network-egress.verdantflare-app.svc.cluster.local:3128
   mcpServiceEndpoint: http://music-mcp-server.verdantflare-app.svc.cluster.local:8000/mcp

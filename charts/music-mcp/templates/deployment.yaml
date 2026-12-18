@@ -44,6 +44,7 @@ spec:
       labels:
         app.kubernetes.io/name: music-mcp-server
         app.kubernetes.io/part-of: verdantflare-music
+        station.verdantflare.com/app-id: {{ .Values.appId | default "music-mcp" | quote }}
         verdantflare.io/gpu-scheduler-client: 'true'
     spec:
       {{- with ($gpuTask.serviceAccount | default "") }}
@@ -138,6 +139,32 @@ spec:
             secretKeyRef:
               key: MUSIC_MCP_BEARER_TOKEN
               name: music-mcp-auth
+        - name: MUSIC_PROJECT_URL
+          value: {{ $svcs.projectReadUrl | default (printf "https://app-project.%s.svc.cluster.local:8096" .Release.Namespace) | quote }}
+        - name: MUSIC_ARTIFACT_URL
+          value: {{ $svcs.artifactServiceUrl | default "https://artifact.verdantflare-station.svc.cluster.local:8094" | quote }}
+        - name: MUSIC_SPEECH_URL
+          value: {{ $svcs.speechServiceUrl | default (printf "http://speech-mcp-server.%s.svc.cluster.local:8000" .Release.Namespace) | quote }}
+        - name: MUSIC_PLATFORM_CA_FILE
+          value: /etc/music/platform/ca.crt
+        - name: MUSIC_PROJECT_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: SPEECH_PROJECT_TOKEN
+              name: {{ $svcs.peerSecretName | default "speech-business" | quote }}
+              optional: true
+        - name: MUSIC_ARTIFACT_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: SPEECH_ARTIFACT_TOKEN
+              name: {{ $svcs.peerSecretName | default "speech-business" | quote }}
+              optional: true
+        - name: MUSIC_SPEECH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: SPEECH_MCP_TOKEN
+              name: {{ $svcs.peerSecretName | default "speech-business" | quote }}
+              optional: true
         envFrom:
         - configMapRef:
             name: music-runtime-config
@@ -172,6 +199,9 @@ spec:
         volumeMounts:
         - mountPath: /data/projects
           name: projects
+        - mountPath: /etc/music/platform
+          name: platform-ca
+          readOnly: true
       dnsPolicy: ClusterFirst
       nodeSelector:
         kubernetes.io/hostname: verdentflare-5090
@@ -183,3 +213,11 @@ spec:
       - name: projects
         persistentVolumeClaim:
           claimName: {{ .Values.storage.existingClaim | default "music-projects" }}
+      - name: platform-ca
+        configMap:
+          defaultMode: 420
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: {{ $svcs.platformCaConfigMap | default "speech-platform-read-ca-v1" | quote }}
+          optional: true
