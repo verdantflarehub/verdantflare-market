@@ -2,11 +2,11 @@ apiVersion: v2
 name: world-capture
 description: 5090 实拍照片与视频重建模型算子应用（路线 D · 实验）：GLOMAP 位姿 + 官方 gsplat 30,000 步 3DGS + Screened Poisson 网格底稿与可选去光照，含轻控制面、Studio AppDashboard 与按需 GPU 调度。
 type: application
-version: 0.1.2
-appVersion: "0.1.2"
+version: 0.1.3
+appVersion: "0.1.3"
 annotations:
   verdantflare.com/app-id: world-capture
   verdantflare.com/dependencies: '[{"appId":"world-mcp","versionRange":">=0.1.40"}]'
   verdantflare.com/capabilities: '["worldcapture.reconstruct", "world.reconstruct"]'
   verdantflare.com/models: '["glomap-gsplat-v1.5.3-capture-5090"]'
-  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-capture-control-v0.1.0"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-capture-v0.1.2"}]'
+  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-capture-control-v0.1.0"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-capture-v0.1.3"}]'
