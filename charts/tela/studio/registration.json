@@ -92,6 +92,20 @@
       "requireManage": true
     },
     {
+      "method": "POST",
+      "path": "/api/v1/tasks/remove",
+      "upstreamPath": "/api/v1/tasks/remove",
+      "maxBody": 65536,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks/:taskId/inputs/:role/:part",
+      "upstreamPath": "/api/v1/tasks/:taskId/inputs/:role/:part",
+      "maxBody": 0,
+      "timeoutSeconds": 30
+    },
+    {
       "method": "GET",
       "path": "/api/v1/tasks/:taskId/content/:part",
       "upstreamPath": "/api/v1/tasks/:taskId/content/:part",
