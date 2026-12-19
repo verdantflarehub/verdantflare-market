@@ -49,6 +49,12 @@ spec:
       automountServiceAccountToken: false
       containers:
       - env:
+        - name: TELA_SUBMIT_TOKEN
+          valueFrom:
+            secretKeyRef: {name: tela-video-mcp-bridge, key: submit, optional: true}
+        - name: TELA_CALLBACK_TOKEN
+          valueFrom:
+            secretKeyRef: {name: tela-video-mcp-bridge, key: callback, optional: true}
         - name: SERVICE_VERSION
           value: {{ printf "v%s" .Values.appVersion | quote }}
         {{- with .Values.gpuTask }}
