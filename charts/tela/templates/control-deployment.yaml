@@ -59,12 +59,18 @@ spec:
       securityContext: {}
       containers:
         - name: control
-          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "tela-control-v0.1.14" (.Values.control | default dict)) }}"
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "tela-control-v0.1.15" (.Values.control | default dict)) }}"
           imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
           ports:
             - name: http
               containerPort: 8080
           env:
+            - name: TELA_SUBMIT_TOKEN
+              valueFrom:
+                secretKeyRef: {name: tela-video-mcp-bridge, key: submit, optional: true}
+            - name: TELA_CALLBACK_TOKEN
+              valueFrom:
+                secretKeyRef: {name: tela-video-mcp-bridge, key: callback, optional: true}
             - name: VF_APP_ID
               value: "tela"
             - name: STATION_RUNTIME_URL
