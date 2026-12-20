@@ -131,6 +131,7 @@
   "mcp": {
     "service": "image-mcp-server",
     "tools": [
+      "image.archive_for_video",
       "image.cancel",
       "image.capabilities",
       "image.create",
