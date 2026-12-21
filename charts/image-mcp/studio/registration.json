@@ -16,34 +16,6 @@
   ],
   "rules": [
     {
-      "method": "POST",
-      "path": "/api/tasks/:taskId/order/recover",
-      "upstreamPath": "/api/tasks/:taskId/order/recover",
-      "maxBody": 4096,
-      "timeoutSeconds": 60
-    },
-    {
-      "method": "POST",
-      "path": "/api/tasks/:taskId/order/revalidate",
-      "upstreamPath": "/api/tasks/:taskId/order/revalidate",
-      "maxBody": 4096,
-      "timeoutSeconds": 60
-    },
-    {
-      "method": "POST",
-      "path": "/api/tasks/:taskId/order/correct",
-      "upstreamPath": "/api/tasks/:taskId/order/correct",
-      "maxBody": 4096,
-      "timeoutSeconds": 60
-    },
-    {
-      "method": "POST",
-      "path": "/api/tasks/:taskId/order/read",
-      "upstreamPath": "/api/tasks/:taskId/order/read",
-      "maxBody": 4096,
-      "timeoutSeconds": 60
-    },
-    {
       "method": "GET",
       "path": "/api/capabilities",
       "upstreamPath": "/api/capabilities",
