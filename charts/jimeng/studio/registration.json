@@ -81,7 +81,7 @@
       "method": "POST",
       "path": "/studio/calls",
       "upstreamPath": "/v1/studio/calls",
-      "maxBody": 16777216,
+      "maxBody": 1048576,
       "requireManage": true
     },
     {
