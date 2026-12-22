@@ -319,6 +319,8 @@ spec:
           value: /etc/video-project-ca/ca.crt
         - name: VIDEO_MODEL_CATALOG_DIR
           value: /etc/video-model-catalog
+        - name: VIDEO_CHANNEL_TOKENS_DIR
+          value: /etc/video-channel-tokens
         - name: ETCD_USERNAME
           valueFrom:
             secretKeyRef:
@@ -402,6 +404,9 @@ spec:
         - mountPath: /etc/video-model-catalog
           name: model-catalog
           readOnly: true
+        - mountPath: /etc/video-channel-tokens
+          name: channel-tokens
+          readOnly: true
       dnsPolicy: ClusterFirst
       nodeSelector:
         kubernetes.io/hostname: verdentflare-5090
@@ -414,6 +419,11 @@ spec:
         secret:
           defaultMode: 420
           secretName: video-app-project-ca
+      - name: channel-tokens
+        secret:
+          defaultMode: 420
+          secretName: video-channel-tokens
+          optional: true
       - name: projects
         persistentVolumeClaim:
           claimName: {{ .Values.storage.existingClaim | default "video-projects" }}
