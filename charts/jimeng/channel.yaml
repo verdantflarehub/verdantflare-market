@@ -41,7 +41,7 @@ capabilities:
         - '3:4'
         - '1:1'
         - '21:9'
-  execution_state: adapter_connected_unverified
+  execution_state: enabled
 - capability_id: video.generate.seedance_2_6_flash
   type: video
   model_id: seedance_2_6_flash
@@ -76,7 +76,7 @@ capabilities:
         - '3:4'
         - '1:1'
         - '21:9'
-  execution_state: adapter_connected_unverified
+  execution_state: enabled
 - capability_id: video.generate.happy_wan
   type: video
   model_id: happy_wan
@@ -112,7 +112,7 @@ capabilities:
         - '3:4'
         - '1:1'
         - '21:9'
-  execution_state: adapter_connected_unverified
+  execution_state: enabled
 - capability_id: video.generate.kling_4_5_preview
   type: video
   model_id: kling_4_5_preview
@@ -145,7 +145,7 @@ capabilities:
         - '3:4'
         - '1:1'
         - '21:9'
-  execution_state: adapter_connected_unverified
+  execution_state: enabled
 - capability_id: video.generate.kling_4_5_preview_draft
   type: video
   model_id: kling_4_5_preview_draft
@@ -178,7 +178,7 @@ capabilities:
         - '3:4'
         - '1:1'
         - '21:9'
-  execution_state: adapter_connected_unverified
+  execution_state: enabled
 - capability_id: video.promote_sample.kling_4_5_preview_promote
   type: video
   model_id: kling_4_5_preview_promote
@@ -195,4 +195,4 @@ capabilities:
       resolution:
         enum:
         - 1080p
-  execution_state: adapter_connected_unverified
+  execution_state: enabled
