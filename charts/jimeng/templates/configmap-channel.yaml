@@ -5,4 +5,4 @@ metadata:
   namespace: {{ .Values.namespace | default .Release.Namespace }}
 data:
   channel.yaml: |
-{{ .Files.Get "channel.yaml" | indent 4 }}
+{{ if .Files }}{{ .Files.Get "channel.yaml" | indent 4 }}{{ end }}

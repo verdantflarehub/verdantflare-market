@@ -38,7 +38,7 @@ spec:
         app.kubernetes.io/name: {{ .Values.workloadName }}
         verdantflare.com/app-id: {{ .Values.appId }}
       annotations:
-        checksum/channel: {{ .Files.Get "channel.yaml" | sha256sum }}
+        checksum/channel: {{ if .Files }}{{ .Files.Get "channel.yaml" | sha256sum }}{{ else }}static{{ end }}
     spec:
       automountServiceAccountToken: false
       containers:

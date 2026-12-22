@@ -2,12 +2,12 @@ apiVersion: v2
 name: jimeng
 description: 管理即梦（Dreamina）官方 CLI 单账号 OAuth 授权与积分，为 Video 提供 SD2.6 / HappyWan / Kling 4.5 视频与样片转正片渠道。
 type: application
-version: 0.1.2
-appVersion: "0.1.2"
+version: 0.1.3
+appVersion: "0.1.3"
 annotations:
   verdantflare.com/app-id: jimeng
   verdantflare.com/logo-file: logo.svg
   verdantflare.com/channel-file: channel.yaml
   verdantflare.com/capabilities: '["jimeng.video"]'
   verdantflare.com/models: '[]'
-  verdantflare.com/images: '[{"component":"gateway","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-jimeng-gateway-v0.1.2"}]'
+  verdantflare.com/images: '[{"component":"gateway","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-jimeng-gateway-v0.1.3"}]'
