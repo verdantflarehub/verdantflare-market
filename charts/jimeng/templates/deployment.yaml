@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.workloadName }}
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Values.workloadName }}
+    verdantflare.com/app-id: {{ .Values.appId }}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: {{ .Values.workloadName }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.workloadName }}
+        verdantflare.com/app-id: {{ .Values.appId }}
+      annotations:
+        checksum/channel: {{ .Files.Get "channel.yaml" | sha256sum }}
+    spec:
+      containers:
+      - name: gateway
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
+        ports:
+        - name: execution
+          containerPort: 8000
+        - name: management
+          containerPort: 8001
+        env:
+        - name: JIMENG_DATA_DIR
+          value: {{ .Values.storage.mountPath }}
+        - name: JIMENG_CHANNEL_YAML
+          value: /etc/jimeng/channel.yaml
+        envFrom:
+        - secretRef:
+            name: {{ .Values.secretName }}
+        volumeMounts:
+        - name: data
+          mountPath: {{ .Values.storage.mountPath }}
+        - name: channel-meta
+          mountPath: /etc/jimeng
+          readOnly: true
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: {{ .Values.storage.existingClaim }}
+      - name: channel-meta
+        configMap:
+          name: {{ .Values.workloadName }}-metadata

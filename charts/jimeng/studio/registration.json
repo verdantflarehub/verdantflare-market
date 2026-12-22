@@ -1,0 +1,74 @@
+{
+  "appApiPolicyRef": "jimeng-management-v1",
+  "backend": {
+    "origin": "http://jimeng-channel.verdantflare-app.svc.cluster.local:8001",
+    "tokenEnv": "STUDIO_APP_JIMENG_TOKEN",
+    "declarationPath": "/internal/dashboard-declaration",
+    "indexPath": "/internal/dashboard-index",
+    "assetPath": "/internal/dashboard/",
+    "assetPrefix": "dashboard/"
+  },
+  "grants": [
+    "app.request",
+    "navigation.request",
+    "navigation.openApp"
+  ],
+  "rules": [
+    {
+      "method": "POST",
+      "path": "/accounts/search",
+      "upstreamPath": "/v1/accounts/search",
+      "maxBody": 32768,
+      "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/:account_id",
+      "upstreamPath": "/v1/accounts/:account_id",
+      "maxBody": 0,
+      "requireManage": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/accounts/:account_id",
+      "upstreamPath": "/v1/accounts/:account_id",
+      "maxBody": 32768,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/:account_id/refresh",
+      "upstreamPath": "/v1/accounts/:account_id/refresh",
+      "maxBody": 8192,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "upstreamPath": "/v1/auth/login",
+      "maxBody": 8192,
+      "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/status",
+      "upstreamPath": "/v1/auth/status",
+      "maxBody": 0,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/auth/refresh",
+      "upstreamPath": "/v1/auth/refresh",
+      "maxBody": 8192,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/calls/search",
+      "upstreamPath": "/v1/calls/search",
+      "maxBody": 32768,
+      "requireManage": true
+    }
+  ]
+}
