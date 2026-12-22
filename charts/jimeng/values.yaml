@@ -11,7 +11,7 @@ channelDiscovery:
   executionUrl: http://jimeng-channel.verdantflare-app.svc.cluster.local:8000
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: video-jimeng-gateway-v0.1.7
+  tag: video-jimeng-gateway-v0.1.8
   pullPolicy: Always
 replicas: 1
 secretName: video-jimeng-gateway
