@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "appId": "video-mcp",
-  "appVersion": "0.18.2",
+  "appVersion": "0.18.3",
   "dashboard": {
     "entryRef": "dashboard/index.html",
     "artifactDigest": "sha256:0f993119c26e91d0ec871be23594e40104465aea2350c8ca911fff50630615be",
