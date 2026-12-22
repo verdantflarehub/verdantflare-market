@@ -13,7 +13,7 @@ spec:
   - from:
     - podSelector:
         matchLabels:
-          verdantflare.com/app-id: video-mcp
+          app.kubernetes.io/name: video-mcp-server
     ports:
     - protocol: TCP
       port: 8000
