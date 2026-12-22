@@ -2,10 +2,28 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ .Values.workloadName }}
-  namespace: {{ .Values.namespace }}
+  namespace: {{ .Release.Namespace }}
   labels:
     app: {{ .Values.workloadName }}
+    app.kubernetes.io/name: {{ .Values.workloadName }}
     verdantflare.com/app-id: {{ .Values.appId }}
+    apps.verdantflare.com/managed: "true"
+  annotations:
+    station.verdantflare.com/app-id: {{ .Values.appId }}
+    {{- if .Values.station }}
+    {{- if .Values.station.stationId }}
+    station.verdantflare.com/station-id: {{ .Values.station.stationId | quote }}
+    {{- end }}
+    {{- if .Values.station.organizationId }}
+    station.verdantflare.com/organization-id: {{ .Values.station.organizationId | quote }}
+    {{- end }}
+    {{- if .Values.station.installationId }}
+    station.verdantflare.com/installation-id: {{ .Values.station.installationId | quote }}
+    {{- end }}
+    {{- if .Values.station.templateHash }}
+    station.verdantflare.com/template-hash: {{ .Values.station.templateHash | quote }}
+    {{- end }}
+    {{- end }}
 spec:
   replicas: 1
   strategy:
@@ -17,10 +35,12 @@ spec:
     metadata:
       labels:
         app: {{ .Values.workloadName }}
+        app.kubernetes.io/name: {{ .Values.workloadName }}
         verdantflare.com/app-id: {{ .Values.appId }}
       annotations:
         checksum/channel: {{ .Files.Get "channel.yaml" | sha256sum }}
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: gateway
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -57,3 +77,4 @@ spec:
       - name: channel-meta
         configMap:
           name: {{ .Values.workloadName }}-metadata
+          optional: true
