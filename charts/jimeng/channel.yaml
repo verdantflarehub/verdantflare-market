@@ -1,0 +1,198 @@
+schema_version: 1
+channel_id: jimeng
+channel_name: 即梦
+activity:
+  service: jimeng-channel
+  port: 8001
+  path: /v1/activity
+capabilities:
+- capability_id: video.generate.seedance_2_6
+  type: video
+  model_id: seedance_2_6
+  display_name: SD2.6
+  operation: video.generate
+  parameter_schema:
+    type: object
+    properties:
+      prompt:
+        type: string
+        minLength: 1
+        maxLength: 20000
+      duration_seconds:
+        type: integer
+        minimum: 4
+        maximum: 30
+      mode:
+        enum:
+        - text_to_video
+        - image_to_video
+        - first_last_frame_to_video
+        - reference_to_video
+      resolution:
+        enum:
+        - 720p
+        - 1080p
+        - 4k
+      aspect_ratio:
+        enum:
+        - '16:9'
+        - '9:16'
+        - '4:3'
+        - '3:4'
+        - '1:1'
+        - '21:9'
+  execution_state: adapter_connected_unverified
+- capability_id: video.generate.seedance_2_6_flash
+  type: video
+  model_id: seedance_2_6_flash
+  display_name: SD2.6 Flash
+  operation: video.generate
+  parameter_schema:
+    type: object
+    properties:
+      prompt:
+        type: string
+        minLength: 1
+        maxLength: 20000
+      duration_seconds:
+        type: integer
+        minimum: 4
+        maximum: 30
+      mode:
+        enum:
+        - text_to_video
+        - image_to_video
+        - first_last_frame_to_video
+        - reference_to_video
+      resolution:
+        enum:
+        - 720p
+        - 1080p
+      aspect_ratio:
+        enum:
+        - '16:9'
+        - '9:16'
+        - '4:3'
+        - '3:4'
+        - '1:1'
+        - '21:9'
+  execution_state: adapter_connected_unverified
+- capability_id: video.generate.happy_wan
+  type: video
+  model_id: happy_wan
+  display_name: HappyWan
+  operation: video.generate
+  parameter_schema:
+    type: object
+    properties:
+      prompt:
+        type: string
+        minLength: 1
+        maxLength: 20000
+      duration_seconds:
+        type: integer
+        minimum: 4
+        maximum: 45
+      mode:
+        enum:
+        - text_to_video
+        - image_to_video
+        - first_last_frame_to_video
+        - reference_to_video
+      resolution:
+        enum:
+        - 480p
+        - 720p
+        - 1080p
+      aspect_ratio:
+        enum:
+        - '16:9'
+        - '9:16'
+        - '4:3'
+        - '3:4'
+        - '1:1'
+        - '21:9'
+  execution_state: adapter_connected_unverified
+- capability_id: video.generate.kling_4_5_preview
+  type: video
+  model_id: kling_4_5_preview
+  display_name: Kling 4.5 Preview
+  operation: video.generate
+  parameter_schema:
+    type: object
+    properties:
+      prompt:
+        type: string
+        minLength: 1
+        maxLength: 20000
+      duration_seconds:
+        type: integer
+        minimum: 4
+        maximum: 45
+      mode:
+        enum:
+        - text_to_video
+        - image_to_video
+        - first_last_frame_to_video
+      resolution:
+        enum:
+        - 1080p
+      aspect_ratio:
+        enum:
+        - '16:9'
+        - '9:16'
+        - '4:3'
+        - '3:4'
+        - '1:1'
+        - '21:9'
+  execution_state: adapter_connected_unverified
+- capability_id: video.generate.kling_4_5_preview_draft
+  type: video
+  model_id: kling_4_5_preview_draft
+  display_name: Kling 4.5 Preview（样片模式）
+  operation: video.generate
+  parameter_schema:
+    type: object
+    properties:
+      prompt:
+        type: string
+        minLength: 1
+        maxLength: 20000
+      duration_seconds:
+        type: integer
+        minimum: 4
+        maximum: 45
+      mode:
+        enum:
+        - text_to_video
+        - image_to_video
+        - first_last_frame_to_video
+      resolution:
+        enum:
+        - 480p
+      aspect_ratio:
+        enum:
+        - '16:9'
+        - '9:16'
+        - '4:3'
+        - '3:4'
+        - '1:1'
+        - '21:9'
+  execution_state: adapter_connected_unverified
+- capability_id: video.promote_sample.kling_4_5_preview_promote
+  type: video
+  model_id: kling_4_5_preview_promote
+  display_name: Kling 4.5 Preview（样片转正片）
+  operation: video.promote_sample
+  parameter_schema:
+    type: object
+    required:
+    - source_call_id
+    properties:
+      source_call_id:
+        type: string
+        minLength: 1
+      resolution:
+        enum:
+        - 1080p
+  execution_state: adapter_connected_unverified
