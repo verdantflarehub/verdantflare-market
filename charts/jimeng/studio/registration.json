@@ -69,6 +69,27 @@
       "upstreamPath": "/v1/calls/search",
       "maxBody": 32768,
       "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/capabilities",
+      "upstreamPath": "/v1/capabilities",
+      "maxBody": 0,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/studio/calls",
+      "upstreamPath": "/v1/studio/calls",
+      "maxBody": 16777216,
+      "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/studio/calls/:call_id",
+      "upstreamPath": "/v1/studio/calls/:call_id",
+      "maxBody": 0,
+      "requireManage": true
     }
   ]
 }
