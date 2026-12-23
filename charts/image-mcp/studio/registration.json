@@ -12,7 +12,8 @@
     "app.request",
     "navigation.request",
     "artifact.read",
-    "navigation.openApp"
+    "navigation.openApp",
+    "image.creation"
   ],
   "rules": [
     {
