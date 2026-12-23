@@ -9,7 +9,7 @@ capabilities:
 - capability_id: video.generate.seedance_2_6
   type: video
   model_id: seedance_2_6
-  display_name: SD2.6
+  display_name: Seedance 2.6
   operation: video.generate
   parameter_schema:
     type: object
@@ -45,7 +45,7 @@ capabilities:
 - capability_id: video.generate.seedance_2_6_flash
   type: video
   model_id: seedance_2_6_flash
-  display_name: SD2.6 Flash
+  display_name: Seedance 2.6 Flash
   operation: video.generate
   parameter_schema:
     type: object
@@ -149,7 +149,7 @@ capabilities:
 - capability_id: video.generate.kling_4_5_preview_draft
   type: video
   model_id: kling_4_5_preview_draft
-  display_name: Kling 4.5 Preview（样片模式）
+  display_name: Kling 4.5 Preview
   operation: video.generate
   parameter_schema:
     type: object
@@ -182,7 +182,7 @@ capabilities:
 - capability_id: video.promote_sample.kling_4_5_preview_promote
   type: video
   model_id: kling_4_5_preview_promote
-  display_name: Kling 4.5 Preview（样片转正片）
+  display_name: Kling 4.5 Promote
   operation: video.promote_sample
   parameter_schema:
     type: object
