@@ -102,7 +102,7 @@
           }
         }
       },
-      "execution_state": "catalog_only"
+      "execution_state": "adapter_connected_unverified"
     },
     {
       "capability_id": "mj.niji_8.generate",

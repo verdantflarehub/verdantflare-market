@@ -203,6 +203,9 @@ spec:
             secretKeyRef:
               key: IMAGE_GOOGLE_CHANNEL_TOKEN
               name: image-channel-authority
+        - name: IMAGE_CHANNEL_FIRST_VALIDATION_JSON
+          valueFrom:
+            configMapKeyRef: {name: midjourney-select-validation, key: validation.json, optional: true}
         - name: IMAGE_MIDJOURNEY_CHANNEL_URL
           value: {{ (dig "midjourneyChannelUrl" (printf "http://midjourney-channel.%s.svc.cluster.local:8000" .Release.Namespace) (.Values.services | default dict)) | quote }}
         - name: MIDJOURNEY_IMAGE_MAX_CONCURRENCY

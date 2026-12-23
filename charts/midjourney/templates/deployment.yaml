@@ -89,6 +89,10 @@ spec:
             {{- if .Values.firstValidation }}
             - name: MIDJOURNEY_FIRST_VALIDATION_JSON
               value: {{ .Values.firstValidation | toJson | quote }}
+            {{- else }}
+            - name: MIDJOURNEY_FIRST_VALIDATION_JSON
+              valueFrom:
+                configMapKeyRef: {name: midjourney-select-validation, key: validation.json, optional: true}
             {{- end }}
             - name: MIDJOURNEY_INSTANCE_ID
               valueFrom:
