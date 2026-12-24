@@ -12,7 +12,8 @@
     "app.request",
     "navigation.request",
     "artifact.read",
-    "navigation.openApp"
+    "navigation.openApp",
+    "music.creation"
   ],
   "rules": [
     {
@@ -99,6 +100,7 @@
     "tools": [
       "workflow.preflight",
       "asset.import",
+      "music.audio.bind",
       "music.generate",
       "duet.plan",
       "duet.instrumental",
