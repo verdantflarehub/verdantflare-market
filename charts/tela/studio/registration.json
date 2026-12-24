@@ -92,6 +92,13 @@
       "requireManage": true
     },
     {
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "upstreamPath": "/api/v1/projects",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
       "method": "POST",
       "path": "/api/v1/tasks/remove",
       "upstreamPath": "/api/v1/tasks/remove",
@@ -123,6 +130,69 @@
       "method": "POST",
       "path": "/api/v1/materials",
       "upstreamPath": "/api/v1/materials",
+      "maxBody": 614400,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/:projectId/tasks",
+      "upstreamPath": "/api/v1/projects/:projectId/tasks",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/:projectId/tasks",
+      "upstreamPath": "/api/v1/projects/:projectId/tasks",
+      "maxBody": 65536,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/:projectId/tasks/:taskId",
+      "upstreamPath": "/api/v1/projects/:projectId/tasks/:taskId",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/:projectId/tasks/:taskId/cancel",
+      "upstreamPath": "/api/v1/projects/:projectId/tasks/:taskId/cancel",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/:projectId/tasks/remove",
+      "upstreamPath": "/api/v1/projects/:projectId/tasks/remove",
+      "maxBody": 65536,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/:projectId/tasks/:taskId/inputs/:role/:part",
+      "upstreamPath": "/api/v1/projects/:projectId/tasks/:taskId/inputs/:role/:part",
+      "maxBody": 0,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/:projectId/tasks/:taskId/content/:part",
+      "upstreamPath": "/api/v1/projects/:projectId/tasks/:taskId/content/:part",
+      "maxBody": 0,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/:projectId/materials",
+      "upstreamPath": "/api/v1/projects/:projectId/materials",
+      "maxBody": 0,
+      "timeoutSeconds": 15
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/:projectId/materials",
+      "upstreamPath": "/api/v1/projects/:projectId/materials",
       "maxBody": 614400,
       "timeoutSeconds": 30
     }
