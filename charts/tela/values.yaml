@@ -1,6 +1,6 @@
 appId: tela
 namespace: verdantflare-app
-appVersion: 0.1.26
+appVersion: 0.1.28
 workloadName: tela-worker
 station:
   stationId: ""
@@ -9,8 +9,8 @@ station:
   templateHash: ""
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: tela-worker-v0.1.26
-  pullPolicy: IfNotPresent
+  tag: tela-worker-v0.1.28
+  pullPolicy: Always
 replicas: 0
 networkPolicy:
   enabled: true
@@ -27,8 +27,8 @@ control:
   projectCaConfigMap: video-project-ca-v1
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: tela-control-v0.1.26
-    pullPolicy: IfNotPresent
+    tag: tela-control-v0.1.28
+    pullPolicy: Always
   runtimeUrl: http://station-runtime.verdantflare-station.svc:5056
   gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc:5056
   etcdEndpoints: http://etcd.verdantflare-station.svc.cluster.local:2379
