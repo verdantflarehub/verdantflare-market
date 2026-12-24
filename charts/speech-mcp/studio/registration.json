@@ -11,7 +11,8 @@
   "grants": [
     "app.request",
     "context.read",
-    "navigation.openApp"
+    "navigation.openApp",
+    "speech.creation"
   ],
   "rules": [
     {
