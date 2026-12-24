@@ -8,4 +8,4 @@ annotations:
   verdantflare.com/app-id: music-mcp
   verdantflare.com/capabilities: '["workflow.preflight","asset.import","music.generate","duet.plan","duet.instrumental","duet.vocal","duet.preview","music.redraw","music.transcribe_score","music.register_score","music.cover_from_score","stems.separate","voice.train","voice.prepare","voice.convert","lyrics.align","mix.master","music.rate_content","music.status","music.result","music.list","music.production_capabilities","music.production_status","music.production_cancel","music.extend_resume","music.conditioning_check","voice.tune","voice.process","music.instrument_render","mix.render"]'
   verdantflare.com/models: '[]'
-  verdantflare.com/images: '[{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-mcp-server-v0.13.0"}]'
+  verdantflare.com/images: '[{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-mcp-server-v0.13.0-dev.51394497657"}]'
