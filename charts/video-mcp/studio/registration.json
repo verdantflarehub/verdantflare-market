@@ -12,7 +12,8 @@
     "app.request",
     "navigation.request",
     "artifact.read",
-    "navigation.openApp"
+    "navigation.openApp",
+    "video.creation"
   ],
   "rules": [
     {
@@ -180,6 +181,7 @@
   "mcp": {
     "service": "video-mcp-server",
     "tools": [
+      "video.archive_candidate",
       "video.cancel",
       "video.capabilities",
       "video.character_swap",
