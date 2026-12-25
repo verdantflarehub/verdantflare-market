@@ -30,6 +30,13 @@
           },
           "thinking": {
             "type": "boolean"
+          },
+          "iw": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3,
+            "default": 1,
+            "description": "Requires an image_prompt input"
           }
         }
       },
