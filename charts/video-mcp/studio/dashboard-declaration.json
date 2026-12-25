@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "appId": "video-mcp",
-  "appVersion": "0.18.14",
+  "appVersion": "0.18.15",
   "dashboard": {
     "entryRef": "dashboard/index.html",
-    "artifactDigest": "sha256:4d5631adf33f4131993d57d56bdaa1016496ef88f8ee96686eec3c198c9fd1c7",
+    "artifactDigest": "sha256:d72e81364e3baa86df1a1baefd03492e6e03809c4b4805f2bb3b7589c05cf190",
     "adapter": "wujie",
     "sdkMajor": 1,
     "minimumSdkVersion": "1.1.0",
