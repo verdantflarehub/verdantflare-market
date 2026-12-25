@@ -30,6 +30,13 @@
           },
           "thinking": {
             "type": "boolean"
+          },
+          "iw": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3,
+            "default": 1,
+            "description": "Requires an image_prompt input"
           }
         }
       },
@@ -102,7 +109,7 @@
           }
         }
       },
-      "execution_state": "catalog_only"
+      "execution_state": "adapter_connected_unverified"
     },
     {
       "capability_id": "mj.niji_8.generate",
