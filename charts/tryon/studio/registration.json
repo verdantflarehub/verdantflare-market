@@ -1,0 +1,128 @@
+{
+  "appApiPolicyRef": "tryon-dashboard-v1",
+  "backend": {
+    "origin": "http://tryon-mcp-server.verdantflare-app.svc.cluster.local:8000",
+    "tokenEnv": "STUDIO_APP_TRYON_TOKEN",
+    "declarationPath": "/internal/dashboard-declaration",
+    "indexPath": "/internal/dashboard-index",
+    "assetPath": "/dashboard/",
+    "assetPrefix": "dashboard/"
+  },
+  "grants": [
+    "app.request",
+    "navigation.request",
+    "artifact.read",
+    "image.result.read"
+  ],
+  "rules": [
+    {
+      "method": "POST",
+      "path": "/api/v1/tryon/create",
+      "upstreamPath": "/api/v1/tryon/create",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tryon/get",
+      "upstreamPath": "/api/v1/tryon/get",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tryon/list",
+      "upstreamPath": "/api/v1/tryon/list",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tryon/retry",
+      "upstreamPath": "/api/v1/tryon/retry",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tryon/capabilities",
+      "upstreamPath": "/api/v1/tryon/capabilities",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tryon/delete_upload",
+      "upstreamPath": "/api/v1/tryon/delete_upload",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/catalog/projects",
+      "upstreamPath": "/api/v1/catalog/projects",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/catalog/assets",
+      "upstreamPath": "/api/v1/catalog/assets",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/catalog/asset",
+      "upstreamPath": "/api/v1/catalog/asset",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/uploads/prepare",
+      "upstreamPath": "/api/v1/uploads/prepare",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/uploads/chunk",
+      "upstreamPath": "/api/v1/uploads/chunk",
+      "maxBody": 524288,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/uploads/commit",
+      "upstreamPath": "/api/v1/uploads/commit",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/uploads/discard",
+      "upstreamPath": "/api/v1/uploads/discard",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/uploads/list",
+      "upstreamPath": "/api/v1/uploads/list",
+      "maxBody": 65536,
+      "timeoutSeconds": 60
+    }
+  ],
+  "mcp": {
+    "service": "tryon-mcp-server",
+    "tools": [
+      "tryon.capabilities",
+      "tryon.create",
+      "tryon.delete_upload",
+      "tryon.get",
+      "tryon.list",
+      "tryon.retry"
+    ]
+  }
+}
