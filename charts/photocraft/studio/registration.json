@@ -113,7 +113,8 @@
       "photocraft.apply_sfx_makeup",
       "photocraft.add_atmosphere",
       "photocraft.composite_patch",
-      "photocraft.export_review"
+      "photocraft.export_review",
+      "photocraft.budget"
     ]
   }
 }
