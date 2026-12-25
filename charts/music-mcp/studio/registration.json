@@ -99,7 +99,6 @@
     "service": "music-mcp-server",
     "tools": [
       "workflow.preflight",
-      "asset.import",
       "music.audio.bind",
       "music.generate",
       "duet.plan",
