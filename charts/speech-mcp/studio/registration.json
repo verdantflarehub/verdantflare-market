@@ -111,6 +111,7 @@
   "mcp": {
     "service": "speech-mcp-server",
     "tools": [
+      "speech.budget",
       "speech.capabilities",
       "speech.voices",
       "speech.create",
