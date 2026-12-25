@@ -1,4 +1,4 @@
-{{- if ne (int .Values.replicas) 1 }}{{ fail "Tryon SQLite requires exactly one replica" }}{{ end }}
+{{- if ne (printf "%v" .Values.replicas) "1" }}{{ required "Tryon SQLite requires exactly one replica" "" }}{{ end }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:

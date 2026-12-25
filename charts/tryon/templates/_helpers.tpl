@@ -16,7 +16,7 @@ station.verdantflare.com/{{ $key }}: {{ $value | quote }}
 {{- end -}}
 {{- define "tryon.claim" -}}
 {{- if .Values.storage.create -}}
-{{- if .Values.storage.existingClaim }}{{ fail "storage.create and storage.existingClaim are mutually exclusive" }}{{ end -}}
+{{- if .Values.storage.existingClaim }}{{ required "storage.create and storage.existingClaim are mutually exclusive" "" }}{{ end -}}
 {{- printf "%s-data" .Release.Name -}}
 {{- else -}}
 {{- required "storage.existingClaim is required when storage.create=false" .Values.storage.existingClaim -}}
