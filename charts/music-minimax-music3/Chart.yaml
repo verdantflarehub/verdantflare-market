@@ -2,7 +2,7 @@ apiVersion: v2
 name: music-minimax-music3
 description: MiniMax Music 3 full-song generation operator app (2-GPU lease + Chengdu cross-cluster bridge + Studio AppDashboard)
 type: application
-version: 0.2.4
+version: 0.2.5
 appVersion: "0.2.4"
 annotations:
   verdantflare.com/app-id: music-minimax-music3

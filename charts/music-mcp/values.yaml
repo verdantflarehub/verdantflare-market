@@ -62,3 +62,7 @@ persistence:
   volumeName: ""
   size: 200Gi
 pvcs: []
+
+# Existing private PVC shared only by Music3 control (writer, uid/gid 65532)
+# and Music MCP (reader). Set both charts to the same claim before enabling Music3.
+music3HandoffClaim: ""
