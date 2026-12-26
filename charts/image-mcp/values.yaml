@@ -19,6 +19,8 @@ image:
   tag: image-mcp-server-v0.3.18
   pullPolicy: Always
 replicas: 1
+# Enable only after TryOn internal TLS and the image-tryon-private Secret are ready.
+tryonPrivatePhotosEnabled: false
 operators:
   imageSrMcpUrl: http://image-sr-control.verdantflare-app.svc.cluster.local:8080/mcp
   imageMossMcpUrl: http://image-moss-control.verdantflare-app.svc.cluster.local:8080/mcp
