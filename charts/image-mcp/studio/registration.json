@@ -161,6 +161,7 @@
     "service": "image-mcp-server",
     "tools": [
       "image.archive_for_video",
+      "image.budget",
       "image.cancel",
       "image.capabilities",
       "image.create",
