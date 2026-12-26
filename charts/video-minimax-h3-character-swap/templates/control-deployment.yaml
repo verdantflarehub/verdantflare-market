@@ -1,3 +1,11 @@
+{{- if not (kindIs "bool" .Values.archiveBridge.enabled) }}{{ fail "archiveBridge.enabled must be boolean" }}{{ end }}
+{{- if .Values.archiveBridge.enabled }}
+{{- if not (dig "enabled" true (.Values.networkPolicy | default dict)) }}{{ fail "Operator archive requires the control network policy" }}{{ end }}
+{{- $tag := .Values.control.image.tag }}
+{{- if or (not (regexMatch "^h3-charswap-control-v[0-9]+[.][0-9]+[.][0-9]+$" $tag)) (not (semverCompare ">0.1.1" (trimPrefix "h3-charswap-control-v" $tag))) }}
+{{- fail "Operator archive requires a newer versioned h3-charswap-control image" }}
+{{- end }}
+{{- end }}
 {{- /* Station binding: Runtime injects station.* (engine-cluster subcharts read global.station first). */}}
 {{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
 apiVersion: v1
@@ -57,6 +65,9 @@ spec:
       securityContext:
         runAsNonRoot: true
         runAsUser: 65532
+        {{- if .Values.archiveBridge.enabled }}
+        runAsGroup: 65532
+        {{- end }}
       containers:
         - name: control
           image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "h3-charswap-control-v0.1.1" (.Values.control | default dict)) }}"
@@ -65,6 +76,21 @@ spec:
             - name: http
               containerPort: 8080
           env:
+            {{- if .Values.archiveBridge.enabled }}
+            - name: VIDEO_CHARSWAP_ARCHIVE_TOKEN
+              valueFrom:
+                secretKeyRef: {name: video-charswap-artifact-bridge, key: archive}
+            - name: VIDEO_ARTIFACT_ROOT
+              value: /data/projects/video/charswap
+            - name: VIDEO_PROJECT_SERVICE_URL
+              value: {{ printf "https://app-project.%s.svc.cluster.local:8443" .Release.Namespace | quote }}
+            - name: VIDEO_PROJECT_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef: {name: video-app-project-service, key: VIDEO_PROJECT_SERVICE_TOKEN}
+            - name: VIDEO_PROJECT_CA_PEM
+              valueFrom:
+                configMapKeyRef: {name: video-project-ca-v1, key: ca.crt}
+            {{- end }}
             - name: VF_APP_ID
               value: "video-minimax-h3-character-swap"
             - name: STATION_RUNTIME_URL
@@ -132,10 +158,20 @@ spec:
             capabilities:
               drop: ["ALL"]
           volumeMounts:
+            {{- if .Values.archiveBridge.enabled }}
+            - name: swap-cache
+              mountPath: /data/projects/video/charswap/artifacts
+              subPath: video/charswap/artifacts
+            {{- end }}
             - name: operator-engine-token
               mountPath: /var/run/secrets/verdantflare/operator-engine
               readOnly: true
       volumes:
+        {{- if .Values.archiveBridge.enabled }}
+        - name: swap-cache
+          persistentVolumeClaim:
+            claimName: {{ .Values.storage.projectsClaim | default "video-projects" | quote }}
+        {{- end }}
         - name: operator-engine-token
           projected:
             sources:

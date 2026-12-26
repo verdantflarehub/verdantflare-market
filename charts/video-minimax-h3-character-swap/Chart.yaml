@@ -2,7 +2,7 @@ apiVersion: v2
 name: video-minimax-h3-character-swap
 description: H3 Ref2VA INT8 single-character video replacement runtime.
 type: application
-version: 0.2.1
+version: 0.2.2
 appVersion: "0.1.2"
 annotations:
   verdantflare.com/app-id: video-minimax-h3-character-swap
