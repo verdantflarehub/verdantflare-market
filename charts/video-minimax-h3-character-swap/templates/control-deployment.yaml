@@ -1,9 +1,9 @@
-{{- if not (kindIs "bool" .Values.archiveBridge.enabled) }}{{ fail "archiveBridge.enabled must be boolean" }}{{ end }}
+{{- if not (kindIs "bool" .Values.archiveBridge.enabled) }}{{ required "archiveBridge.enabled must be boolean" "" }}{{ end }}
 {{- if .Values.archiveBridge.enabled }}
-{{- if not (dig "enabled" true (.Values.networkPolicy | default dict)) }}{{ fail "Operator archive requires the control network policy" }}{{ end }}
+{{- if not (dig "enabled" true (.Values.networkPolicy | default dict)) }}{{ required "Operator archive requires the control network policy" "" }}{{ end }}
 {{- $tag := .Values.control.image.tag }}
-{{- if or (not (regexMatch "^h3-charswap-control-v[0-9]+[.][0-9]+[.][0-9]+$" $tag)) (not (semverCompare ">0.1.1" (trimPrefix "h3-charswap-control-v" $tag))) }}
-{{- fail "Operator archive requires a newer versioned h3-charswap-control image" }}
+{{- if ne $tag "h3-charswap-control-v0.1.21" }}
+{{- required "Bridge requires the control image declared by this Chart" "" }}
 {{- end }}
 {{- end }}
 {{- /* Station binding: Runtime injects station.* (engine-cluster subcharts read global.station first). */}}
@@ -70,7 +70,7 @@ spec:
         {{- end }}
       containers:
         - name: control
-          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "h3-charswap-control-v0.1.1" (.Values.control | default dict)) }}"
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "h3-charswap-control-v0.1.21" (.Values.control | default dict)) }}"
           imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
           ports:
             - name: http

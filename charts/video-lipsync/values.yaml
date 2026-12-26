@@ -42,7 +42,7 @@ archiveBridge:
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: video-lipsync-control-v0.1.20
+    tag: video-lipsync-control-v0.1.21
     pullPolicy: IfNotPresent
   runtimeUrl: http://station-runtime.verdantflare-station.svc:5056
   gpuSchedulerUrl: http://station-runtime.verdantflare-station.svc:5056
