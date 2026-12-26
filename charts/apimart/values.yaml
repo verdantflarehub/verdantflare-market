@@ -1,15 +1,15 @@
 appId: apimart
-appVersion: 0.1.23
+appVersion: 0.1.24
 namespace: verdantflare-app
 workloadName: apimart-channel
 station:
-  stationId: 01a0fae2-dbb6-700e-bcf7-99a39c757706
-  organizationId: 01a0fbf9-0a33-7c31-90d0-a51e3b0a9781
+  stationId: ''
+  organizationId: ''
   installationId: ""
   templateHash: ""
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: apimart-channel-v0.1.23
+  tag: apimart-channel-v0.1.24
   pullPolicy: Always
 replicas: 1
 network:
