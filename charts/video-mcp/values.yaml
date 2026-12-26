@@ -3,6 +3,12 @@ appId: video-mcp
 # video-h3-artifact-bridge Secret containing separate bind and archive keys.
 h3Bridge:
   enabled: false
+# Each archive requires the corresponding video-<operator>-artifact-bridge
+# Secret, key archive. Enable the provider before its control plane.
+operatorArchives:
+  lipsync: false
+  motion: false
+  charswap: false
 etcd:
   secretName: etcd-client-video
 channelDiscovery:
