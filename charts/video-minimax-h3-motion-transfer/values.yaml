@@ -32,6 +32,9 @@ persistence:
   volumeName: ""
   size: 200Gi
 pvcs: []
+archiveBridge:
+  # Requires video-mcp operatorArchives.motion and video-motion-artifact-bridge.
+  enabled: false
 control:
   projectCaConfigMap: video-project-ca-v1
   validationProject: ""

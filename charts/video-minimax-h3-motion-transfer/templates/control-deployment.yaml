@@ -1,3 +1,11 @@
+{{- if not (kindIs "bool" .Values.archiveBridge.enabled) }}{{ fail "archiveBridge.enabled must be boolean" }}{{ end }}
+{{- if .Values.archiveBridge.enabled }}
+{{- if not (dig "enabled" true (.Values.networkPolicy | default dict)) }}{{ fail "Operator archive requires the control network policy" }}{{ end }}
+{{- $tag := .Values.control.image.tag }}
+{{- if or (not (regexMatch "^h3-motion-control-v[0-9]+[.][0-9]+[.][0-9]+$" $tag)) (not (semverCompare ">0.1.2" (trimPrefix "h3-motion-control-v" $tag))) }}
+{{- fail "Operator archive requires a newer versioned h3-motion-control image" }}
+{{- end }}
+{{- end }}
 {{- /* Station binding: Runtime injects station.* (engine-cluster subcharts read global.station first). */}}
 {{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
 apiVersion: v1
@@ -65,6 +73,11 @@ spec:
             - name: http
               containerPort: 8080
           env:
+            {{- if .Values.archiveBridge.enabled }}
+            - name: VIDEO_MOTION_ARCHIVE_TOKEN
+              valueFrom:
+                secretKeyRef: {name: video-motion-artifact-bridge, key: archive}
+            {{- end }}
             - name: VF_APP_ID
               value: "video-minimax-h3-motion-transfer"
             - name: STATION_RUNTIME_URL
