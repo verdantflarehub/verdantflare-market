@@ -65,6 +65,8 @@ spec:
             {{- end }}
             - name: ETCD_ENDPOINTS
               value: {{ required "registry.endpoints is required" .Values.registry.endpoints | quote }}
+            - name: TRYON_INSTALLATION_ID
+              value: {{ .Values.station.installationId | quote }}
             - name: MCP_SERVICE_ENDPOINT
               value: {{ printf "http://%s.%s.svc.cluster.local:8000/mcp" (include "tryon.name" .) .Release.Namespace | quote }}
             - name: ETCD_USERNAME
