@@ -106,7 +106,8 @@
   "mcp": {
     "service": "speech-indextts2-control",
     "tools": [
-      "indextts2.synthesize"
+      "indextts2.synthesize",
+      "indextts2.budget"
     ]
   }
 }
