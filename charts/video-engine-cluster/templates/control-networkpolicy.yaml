@@ -27,6 +27,15 @@ spec:
         - protocol: TCP
           port: 8080
   egress:
+    {{- if .Values.h3Bridge.enabled }}
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: video-mcp-server
+      ports:
+        - protocol: TCP
+          port: 8001
+    {{- end }}
     - to:
         - namespaceSelector:
             matchLabels:
