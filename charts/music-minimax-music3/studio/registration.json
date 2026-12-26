@@ -106,7 +106,8 @@
   "mcp": {
     "service": "music-minimax-music3-control",
     "tools": [
-      "music3.generate"
+      "music3.generate",
+      "music3.budget"
     ]
   }
 }

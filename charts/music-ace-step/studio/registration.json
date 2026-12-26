@@ -106,7 +106,8 @@
   "mcp": {
     "service": "music-ace-step-control",
     "tools": [
-      "acestep.generate"
+      "acestep.generate",
+      "acestep.budget"
     ]
   }
 }

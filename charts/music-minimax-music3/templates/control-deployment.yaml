@@ -60,14 +60,21 @@ spec:
       securityContext:
         runAsNonRoot: true
         runAsUser: 65532
+      {{- if .Values.music3HandoffClaim }}
+        runAsGroup: 65532
+      {{- end }}
       containers:
         - name: control
-          image: "{{ $ctrlImg.repository | default "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" }}:{{ $ctrlImg.tag | default "music-minimax-music3-control-v0.2.3" }}"
+          image: "{{ $ctrlImg.repository | default "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" }}:{{ $ctrlImg.tag | default "music-minimax-music3-control-v0.2.5" }}"
           imagePullPolicy: {{ $ctrlImg.pullPolicy | default "IfNotPresent" }}
           ports:
             - name: http
               containerPort: 8080
           env:
+      {{- if .Values.music3HandoffClaim }}
+            - name: MUSIC3_HANDOFF_DIR
+              value: /var/lib/music3-handoff
+      {{- end }}
             - name: VF_APP_ID
               value: "music-minimax-music3"
             - name: VF_APP_VERSION
@@ -144,10 +151,19 @@ spec:
             capabilities:
               drop: ["ALL"]
           volumeMounts:
+      {{- if .Values.music3HandoffClaim }}
+            - name: music3-handoff
+              mountPath: /var/lib/music3-handoff
+      {{- end }}
             - name: operator-engine-token
               mountPath: /var/run/secrets/verdantflare/operator-engine
               readOnly: true
       volumes:
+      {{- if .Values.music3HandoffClaim }}
+        - name: music3-handoff
+          persistentVolumeClaim:
+            claimName: {{ .Values.music3HandoffClaim | quote }}
+      {{- end }}
         - name: operator-engine-token
           projected:
             sources:

@@ -1,5 +1,5 @@
 appId: music-minimax-music3
-appVersion: "0.2.4"
+appVersion: "0.2.5"
 namespace: verdantflare-app
 workloadName: music-minimax-music3
 replicas: 0
@@ -10,7 +10,7 @@ chengduBridge:
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-    tag: music-minimax-music3-control-v0.2.4
+    tag: music-minimax-music3-control-v0.2.5
     pullPolicy: IfNotPresent
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
@@ -25,3 +25,7 @@ storage:
 networkPolicy:
   enabled: true
   clientName: music-mcp-server
+
+# Existing private PVC shared only by Music3 control (writer, uid/gid 65532)
+# and Music MCP (reader). Set both charts to the same claim before enabling Music3.
+music3HandoffClaim: ""

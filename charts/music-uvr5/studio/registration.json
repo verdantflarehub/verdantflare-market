@@ -106,7 +106,8 @@
   "mcp": {
     "service": "music-uvr5-control",
     "tools": [
-      "uvr5.separate"
+      "uvr5.separate",
+      "uvr5.budget"
     ]
   }
 }

@@ -53,6 +53,10 @@ spec:
       {{- end }}
       containers:
       - env:
+      {{- if .Values.music3HandoffClaim }}
+        - name: MUSIC3_HANDOFF_DIR
+          value: /var/lib/music3-handoff
+      {{- end }}
         - name: ETCD_USERNAME
           valueFrom:
             secretKeyRef:
@@ -197,6 +201,11 @@ spec:
         terminationMessagePath: /dev/termination-log
         terminationMessagePolicy: File
         volumeMounts:
+      {{- if .Values.music3HandoffClaim }}
+        - name: music3-handoff
+          mountPath: /var/lib/music3-handoff
+          readOnly: true
+      {{- end }}
         - mountPath: /data/projects
           name: projects
         - mountPath: /etc/music/platform
@@ -207,9 +216,20 @@ spec:
         kubernetes.io/hostname: verdentflare-5090
       restartPolicy: Always
       schedulerName: default-scheduler
+      {{- if .Values.music3HandoffClaim }}
+      securityContext:
+        supplementalGroups: [65532]
+      {{- else }}
       securityContext: {}
+      {{- end }}
       terminationGracePeriodSeconds: 30
       volumes:
+      {{- if .Values.music3HandoffClaim }}
+      - name: music3-handoff
+        persistentVolumeClaim:
+          claimName: {{ .Values.music3HandoffClaim | quote }}
+          readOnly: true
+      {{- end }}
       - name: projects
         persistentVolumeClaim:
           claimName: {{ .Values.storage.existingClaim | default "music-projects" }}

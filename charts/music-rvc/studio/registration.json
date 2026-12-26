@@ -106,7 +106,8 @@
   "mcp": {
     "service": "music-rvc-control",
     "tools": [
-      "rvc.convert"
+      "rvc.convert",
+      "rvc.budget"
     ]
   }
 }
