@@ -7,6 +7,6 @@ appVersion: "0.1.15"
 annotations:
   verdantflare.com/app-id: world-3dgs
   verdantflare.com/dependencies: '[{"appId":"world-mcp","versionRange":">=0.1.10"}]'
-  verdantflare.com/capabilities: '["world3dgs.reconstruct", "world.reconstruct"]'
+  verdantflare.com/capabilities: '["world3dgs.reconstruct", "world3dgs.budget", "world.reconstruct"]'
   verdantflare.com/models: '["gsplat-cycles-dualuv-5090"]'
   verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-3dgs-control-v0.2.2"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-3dgs-v0.1.15"}]'

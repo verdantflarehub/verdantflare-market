@@ -7,5 +7,5 @@ appVersion: "0.2.4"
 annotations:
   verdantflare.com/app-id: music-minimax-music3
   verdantflare.com/models: '["MiniMax Music 3"]'
-  verdantflare.com/capabilities: '["music3.generate", "music.generate"]'
+  verdantflare.com/capabilities: '["music3.generate", "music3.budget", "music.generate"]'
   verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-minimax-music3-control-v0.2.4"},{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-minimax-music3-v0.1.6"}]'

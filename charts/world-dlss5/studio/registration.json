@@ -106,7 +106,8 @@
   "mcp": {
     "service": "world-dlss5-control",
     "tools": [
-      "worlddlss5.enhance"
+      "worlddlss5.enhance",
+      "worlddlss5.budget"
     ]
   }
 }

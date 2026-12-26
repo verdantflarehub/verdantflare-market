@@ -106,7 +106,8 @@
   "mcp": {
     "service": "world-3dgs-control",
     "tools": [
-      "world3dgs.reconstruct"
+      "world3dgs.reconstruct",
+      "world3dgs.budget"
     ]
   }
 }

@@ -7,6 +7,6 @@ appVersion: "0.1.21"
 annotations:
   verdantflare.com/app-id: world-capture
   verdantflare.com/dependencies: '[{"appId":"world-mcp","versionRange":">=0.1.40"}]'
-  verdantflare.com/capabilities: '["worldcapture.reconstruct", "world.reconstruct"]'
+  verdantflare.com/capabilities: '["worldcapture.reconstruct", "worldcapture.budget", "world.reconstruct"]'
   verdantflare.com/models: '["glomap-gsplat-v1.5.3-capture-5090"]'
   verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-capture-control-v0.1.0"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-capture-v0.1.21"}]'

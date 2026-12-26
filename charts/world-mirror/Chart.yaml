@@ -7,6 +7,6 @@ appVersion: "0.1.8"
 annotations:
   verdantflare.com/app-id: world-mirror
   verdantflare.com/dependencies: '[{"appId":"world-mcp","versionRange":">=0.1.0"}]'
-  verdantflare.com/capabilities: '["worldmirror.reconstruct", "world.reconstruct"]'
+  verdantflare.com/capabilities: '["worldmirror.reconstruct", "worldmirror.budget", "world.reconstruct"]'
   verdantflare.com/models: '["HY-WorldMirror-2.0"]'
   verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-mirror-control-v0.2.2"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-mirror-v0.1.6"}]'

@@ -7,5 +7,5 @@ appVersion: "0.1.3"
 annotations:
   verdantflare.com/app-id: speech-cosyvoice3
   verdantflare.com/models: '["Fun-CosyVoice3-0.5B-2512"]'
-  verdantflare.com/capabilities: '["cosyvoice3.synthesize", "speech.create"]'
+  verdantflare.com/capabilities: '["cosyvoice3.synthesize", "cosyvoice3.budget", "speech.create"]'
   verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:speech-cosyvoice3-control-v0.2.2"},{"component":"speech-cosyvoice3","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:speech-indextts2-v0.1.12"}]'

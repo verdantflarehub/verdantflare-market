@@ -7,6 +7,6 @@ appVersion: "0.1.6"
 annotations:
   verdantflare.com/app-id: world-dlss5
   verdantflare.com/dependencies: '[{"appId":"world-mcp","versionRange":">=0.1.10"}]'
-  verdantflare.com/capabilities: '["worlddlss5.enhance", "world.reconstruct"]'
+  verdantflare.com/capabilities: '["worlddlss5.enhance", "worlddlss5.budget", "world.reconstruct"]'
   verdantflare.com/models: '["DLSS5-honest_tench"]'
   verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-dlss5-control-v0.2.4"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-dlss5-v0.1.5"},{"component":"dlss5-nr","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:dlss5-nr-0.1.2"}]'

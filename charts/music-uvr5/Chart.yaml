@@ -7,5 +7,5 @@ appVersion: "0.1.12"
 annotations:
   verdantflare.com/app-id: music-uvr5
   verdantflare.com/models: '["UVR5 MelBand RoFormer"]'
-  verdantflare.com/capabilities: '["uvr5.separate", "stems.separate"]'
+  verdantflare.com/capabilities: '["uvr5.separate", "uvr5.budget", "stems.separate"]'
   verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-uvr5-control-v0.2.1"},{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-uvr5-v0.1.11"}]'
