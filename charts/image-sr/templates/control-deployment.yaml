@@ -95,6 +95,14 @@ spec:
                   name: {{ (dig "studioAccessSecret" "image-sr-studio-access" (.Values.control | default dict)) }}
                   key: token
                   optional: true
+            - name: SR_IMAGE_LIBRARY_URL
+              value: {{ printf "http://image-mcp-server.%s.svc.cluster.local:8000" .Release.Namespace | quote }}
+            - name: SR_IMAGE_LIBRARY_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ dig "librarySecret" "image-mcp-auth" (.Values.control | default dict) | quote }}
+                  key: {{ dig "librarySecretKey" "IMAGE_MCP_BEARER_TOKEN" (.Values.control | default dict) | quote }}
+                  optional: true
             - name: IMAGE_ARTIFACT_ROOT
               value: "/data/projects/image"
             - name: IMAGE_SR_BASE_URL

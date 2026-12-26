@@ -101,6 +101,13 @@
       "maxBody": 0,
       "timeoutSeconds": 30,
       "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sources",
+      "upstreamPath": "/api/v1/sources",
+      "maxBody": 327680,
+      "timeoutSeconds": 30
     }
   ],
   "mcp": {
