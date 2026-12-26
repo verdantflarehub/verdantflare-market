@@ -1,5 +1,4 @@
-{{- $archives := include "video.operatorArchives" . | fromJson }}
-{{- if $archives }}
+{{- if or .Values.operatorArchives.lipsync .Values.operatorArchives.motion .Values.operatorArchives.charswap }}
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -11,14 +10,14 @@ spec:
       app.kubernetes.io/name: video-mcp-server
   policyTypes: [Ingress]
   ingress:
-    {{- range $name, $peer := $archives }}
+    {{- range $name, $on := .Values.operatorArchives }}{{ if $on }}
     - from:
         - podSelector:
             matchLabels:
-              app.kubernetes.io/name: {{ $peer.client }}
+              app.kubernetes.io/name: {{ template "video.archivePorts" (dict "name" $name "field" "client") }}
               app.kubernetes.io/component: control-plane
       ports:
         - protocol: TCP
-          port: {{ $peer.port }}
-    {{- end }}
+          port: {{ template "video.archivePorts" (dict "name" $name "field" "port") }}
+    {{- end }}{{ end }}
 {{- end }}

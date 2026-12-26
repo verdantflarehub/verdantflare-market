@@ -1,8 +1,14 @@
-{{- if not (kindIs "bool" .Values.h3Bridge.enabled) }}{{ fail "h3Bridge.enabled must be boolean" }}{{ end }}
-{{- $archives := include "video.operatorArchives" . | fromJson }}
+{{- if not (kindIs "bool" .Values.h3Bridge.enabled) }}{{ required "h3Bridge.enabled must be boolean" "" }}{{ end }}
+{{- $archives := false }}
+{{- range $name, $on := .Values.operatorArchives }}
+{{- if or (not (hasKey (dict "lipsync" true "motion" true "charswap" true) $name)) (not (kindIs "bool" $on)) }}
+{{- required "operatorArchives accepts only boolean lipsync, motion and charswap flags" "" }}
+{{- end }}
+{{- if $on }}{{ $archives = true }}{{ end }}
+{{- end }}
 {{- if or .Values.h3Bridge.enabled $archives }}
-{{- if or (not (regexMatch "^[0-9]+[.][0-9]+[.][0-9]+$" .Values.appVersion)) (not (semverCompare ">0.18.17" .Values.appVersion)) (ne .Values.image.tag (printf "video-mcp-server-v%s" .Values.appVersion)) }}
-{{- fail "Operator bridges require a matching versioned Video MCP image with the private listener" }}
+{{- if or (ne .Values.appVersion .Chart.AppVersion) (ne .Values.image.tag (printf "video-mcp-server-v%s" .Chart.AppVersion)) }}
+{{- required "Operator bridges require the matching Video MCP release image" "" }}
 {{- end }}
 {{- end }}
 apiVersion: apps/v1
@@ -60,14 +66,14 @@ spec:
         - name: VIDEO_CHARSWAP_CACHE
           value: "1"
         {{- end }}
-        {{- range $name, $_ := $archives }}
+        {{- range $name, $on := .Values.operatorArchives }}{{ if $on }}
         - name: VIDEO_{{ upper $name }}_BIND_TOKEN
           valueFrom:
             secretKeyRef: {name: video-{{ $name }}-artifact-bridge, key: bind}
         - name: VIDEO_{{ upper $name }}_ARCHIVE_TOKEN
           valueFrom:
             secretKeyRef: {name: video-{{ $name }}-artifact-bridge, key: archive}
-        {{- end }}
+        {{- end }}{{ end }}
         {{- if .Values.h3Bridge.enabled }}
         - name: VIDEO_H3_BIND_TOKEN
           valueFrom:
@@ -418,11 +424,11 @@ spec:
           name: h3-bridge
           protocol: TCP
         {{- end }}
-        {{- range $name, $peer := $archives }}
-        - containerPort: {{ $peer.port }}
+        {{- range $name, $on := .Values.operatorArchives }}{{ if $on }}
+        - containerPort: {{ template "video.archivePorts" (dict "name" $name "field" "port") }}
           name: {{ $name }}-bridge
           protocol: TCP
-        {{- end }}
+        {{- end }}{{ end }}
         readinessProbe:
           failureThreshold: 3
           httpGet:
