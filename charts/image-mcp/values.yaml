@@ -1,5 +1,5 @@
 appId: image-mcp
-appVersion: "0.3.18"
+appVersion: "0.3.19"
 namespace: verdantflare-app
 workloadName: image-mcp-server
 serviceAccount:
@@ -16,9 +16,11 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: image-mcp-server-v0.3.18
+  tag: image-mcp-server-v0.3.19
   pullPolicy: Always
 replicas: 1
+# Enable only after TryOn internal TLS and the image-tryon-private Secret are ready.
+tryonPrivatePhotosEnabled: false
 operators:
   imageSrMcpUrl: http://image-sr-control.verdantflare-app.svc.cluster.local:8080/mcp
   imageMossMcpUrl: http://image-moss-control.verdantflare-app.svc.cluster.local:8080/mcp
