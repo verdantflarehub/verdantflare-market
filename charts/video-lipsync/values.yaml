@@ -36,6 +36,9 @@ persistence:
   volumeName: ""
   size: 20Gi
 pvcs: []
+archiveBridge:
+  # Requires video-mcp operatorArchives.lipsync and video-lipsync-artifact-bridge.
+  enabled: false
 control:
   image:
     repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
