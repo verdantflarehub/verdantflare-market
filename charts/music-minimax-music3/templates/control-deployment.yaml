@@ -65,7 +65,7 @@ spec:
       {{- end }}
       containers:
         - name: control
-          image: "{{ $ctrlImg.repository | default "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" }}:{{ $ctrlImg.tag | default "music-minimax-music3-control-v0.2.5" }}"
+          image: "{{ $ctrlImg.repository | default "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" }}:{{ $ctrlImg.tag | default "music-minimax-music3-control-v0.2.7" }}"
           imagePullPolicy: {{ $ctrlImg.pullPolicy | default "IfNotPresent" }}
           ports:
             - name: http
