@@ -2,11 +2,11 @@ apiVersion: v2
 name: world-mirror
 description: WorldMirror 2.0 场景重建模型算子应用（路线 A）：含轻控制面、Studio AppDashboard 与按需 GPU 调度。
 type: application
-version: 0.2.2
-appVersion: "0.1.8"
+version: 0.2.3
+appVersion: "0.1.9"
 annotations:
   verdantflare.com/app-id: world-mirror
   verdantflare.com/dependencies: '[{"appId":"world-mcp","versionRange":">=0.1.0"}]'
-  verdantflare.com/capabilities: '["worldmirror.reconstruct", "world.reconstruct"]'
+  verdantflare.com/capabilities: '["worldmirror.reconstruct", "worldmirror.budget", "world.reconstruct"]'
   verdantflare.com/models: '["HY-WorldMirror-2.0"]'
-  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-mirror-control-v0.2.2"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-mirror-v0.1.6"}]'
+  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-mirror-control-v0.2.3"},{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-mirror-v0.1.6"}]'
