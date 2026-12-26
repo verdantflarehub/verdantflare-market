@@ -19,3 +19,12 @@ spec:
       ports:
         - protocol: TCP
           port: 8000
+        - protocol: TCP
+          port: 8443
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: image-mcp-server
+      ports:
+        - protocol: TCP
+          port: 8443

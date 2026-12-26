@@ -45,7 +45,20 @@ spec:
           ports:
             - name: http
               containerPort: 8000
+            - name: internal-https
+              containerPort: 8443
           env:
+            - name: TRYON_INTERNAL_TLS_CERT
+              value: /etc/tryon-tls/tls.crt
+            - name: TRYON_INTERNAL_TLS_KEY
+              value: /etc/tryon-tls/tls.key
+            {{- range $key := list "TRYON_PROJECT_PHOTO_URL" "TRYON_PROJECT_PHOTO_TOKEN" "TRYON_ARTIFACT_PHOTO_URL" "TRYON_ARTIFACT_PHOTO_TOKEN" "TRYON_IMAGE_EXECUTION_TOKEN" }}
+            - name: {{ $key }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.credentials.privateAccessSecret | quote }}
+                  key: {{ $key }}
+            {{- end }}
             - name: ETCD_ENDPOINTS
               value: {{ required "registry.endpoints is required" .Values.registry.endpoints | quote }}
             - name: MCP_SERVICE_ENDPOINT
@@ -99,6 +112,9 @@ spec:
             periodSeconds: 5
             failureThreshold: 24
           volumeMounts:
+            - name: internal-tls
+              mountPath: /etc/tryon-tls
+              readOnly: true
             - name: data
               mountPath: /data/tryon
             - name: credentials
@@ -107,6 +123,15 @@ spec:
             - name: temporary
               mountPath: /tmp
       volumes:
+        - name: internal-tls
+          secret:
+            secretName: {{ .Values.credentials.internalTlsSecret | quote }}
+            defaultMode: 0440
+            items:
+              - key: tls.crt
+                path: tls.crt
+              - key: tls.key
+                path: tls.key
         - name: data
           persistentVolumeClaim:
             claimName: {{ include "tryon.claim" . }}
