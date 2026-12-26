@@ -1,5 +1,5 @@
 appId: grok
-appVersion: 0.1.20
+appVersion: 0.1.21
 namespace: verdantflare-app
 workloadName: grok-channel
 station:
@@ -9,7 +9,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: grok-channel-v0.1.20
+  tag: grok-channel-v0.1.21
   pullPolicy: Always
 replicas: 1
 network:
