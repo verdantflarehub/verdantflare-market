@@ -100,7 +100,8 @@
       "h3motion.cancel",
       "h3motion.result",
       "h3motion.preview",
-      "h3motion.status"
+      "h3motion.status",
+      "h3motion.budget"
     ]
   }
 }

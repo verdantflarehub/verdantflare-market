@@ -201,7 +201,8 @@
     "service": "tela-control",
     "tools": [
       "tela.render",
-      "tela.status"
+      "tela.status",
+      "tela.budget"
     ]
   }
 }
