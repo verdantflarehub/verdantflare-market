@@ -72,6 +72,9 @@ spec:
               containerPort: 8080
           env:
             {{- if .Values.archiveBridge.enabled }}
+            - name: VIDEO_LIPSYNC_BIND_TOKEN
+              valueFrom:
+                secretKeyRef: {name: video-lipsync-artifact-bridge, key: bind}
             - name: VIDEO_LIPSYNC_ARCHIVE_TOKEN
               valueFrom:
                 secretKeyRef: {name: video-lipsync-artifact-bridge, key: archive}
