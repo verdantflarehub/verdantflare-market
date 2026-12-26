@@ -195,6 +195,7 @@
   "mcp": {
     "service": "app-world",
     "tools": [
+      "world.budget",
       "world.register",
       "world.get",
       "world.list",
