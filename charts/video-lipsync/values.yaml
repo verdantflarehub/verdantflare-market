@@ -37,7 +37,7 @@ persistence:
   size: 20Gi
 pvcs: []
 archiveBridge:
-  # Requires video-mcp operatorArchives.lipsync and video-lipsync-artifact-bridge.
+  # Requires video-mcp operatorArchives.lipsync and distinct bind and archive keys in video-lipsync-artifact-bridge.
   enabled: false
 control:
   image:
