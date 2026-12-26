@@ -12,6 +12,7 @@
     "app.request",
     "navigation.request",
     "artifact.read",
+    "artifact.write",
     "image.result.read"
   ],
   "rules": [
@@ -80,27 +81,6 @@
     },
     {
       "method": "POST",
-      "path": "/api/v1/uploads/prepare",
-      "upstreamPath": "/api/v1/uploads/prepare",
-      "maxBody": 65536,
-      "timeoutSeconds": 60
-    },
-    {
-      "method": "POST",
-      "path": "/api/v1/uploads/chunk",
-      "upstreamPath": "/api/v1/uploads/chunk",
-      "maxBody": 524288,
-      "timeoutSeconds": 60
-    },
-    {
-      "method": "POST",
-      "path": "/api/v1/uploads/commit",
-      "upstreamPath": "/api/v1/uploads/commit",
-      "maxBody": 65536,
-      "timeoutSeconds": 60
-    },
-    {
-      "method": "POST",
       "path": "/api/v1/uploads/discard",
       "upstreamPath": "/api/v1/uploads/discard",
       "maxBody": 65536,
@@ -117,6 +97,7 @@
   "mcp": {
     "service": "tryon-mcp-server",
     "tools": [
+      "tryon.budget",
       "tryon.capabilities",
       "tryon.create",
       "tryon.delete_upload",

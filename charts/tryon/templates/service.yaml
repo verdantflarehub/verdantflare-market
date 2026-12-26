@@ -15,3 +15,6 @@ spec:
     - name: http
       port: 8000
       targetPort: http
+    - name: internal-https
+      port: 8443
+      targetPort: internal-https
