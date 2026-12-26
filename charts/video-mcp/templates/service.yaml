@@ -28,6 +28,12 @@ spec:
     port: 8000
     protocol: TCP
     targetPort: http
+  {{- if .Values.h3Bridge.enabled }}
+  - name: h3-bridge
+    port: 8001
+    protocol: TCP
+    targetPort: h3-bridge
+  {{- end }}
   selector:
     app.kubernetes.io/name: video-mcp-server
   type: ClusterIP

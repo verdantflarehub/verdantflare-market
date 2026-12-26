@@ -1,4 +1,8 @@
 appId: video-mcp
+# Enable on the provider first, with a matching image and pre-provisioned
+# video-h3-artifact-bridge Secret containing separate bind and archive keys.
+h3Bridge:
+  enabled: false
 etcd:
   secretName: etcd-client-video
 channelDiscovery:
