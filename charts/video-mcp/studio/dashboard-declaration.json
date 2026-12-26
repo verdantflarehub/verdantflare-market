@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "appId": "video-mcp",
-  "appVersion": "0.18.17",
+  "appVersion": "0.18.18",
   "dashboard": {
     "entryRef": "dashboard/index.html",
-    "artifactDigest": "sha256:3c4014fe73c8444a00764c8fb70bfea0c80b4a8de5ee9b8822a70fd9da351c51",
+    "artifactDigest": "sha256:fff95ef1cdea742080ade72acc490f85184b0a0a9a6ebde6579c61170b6489b8",
     "adapter": "wujie",
     "sdkMajor": 1,
     "minimumSdkVersion": "1.1.0",
@@ -14,7 +14,8 @@
     ],
     "optionalCapabilities": [
       "navigation.openApp",
-      "video.creation"
+      "video.creation",
+      "artifact.read"
     ],
     "appApiPolicyRef": "video-mcp-dashboard-v1",
     "keepAlive": true
