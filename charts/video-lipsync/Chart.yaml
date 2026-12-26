@@ -2,7 +2,7 @@ apiVersion: v2
 name: video-lipsync
 description: 5090 asynchronous video lip-sync runtime backed by ByteDance LatentSync 1.6.
 type: application
-version: 0.2.3
+version: 0.2.4
 appVersion: "0.1.8"
 annotations:
   verdantflare.com/app-id: video-lipsync

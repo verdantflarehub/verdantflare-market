@@ -1,3 +1,11 @@
+{{- if not (kindIs "bool" .Values.archiveBridge.enabled) }}{{ fail "archiveBridge.enabled must be boolean" }}{{ end }}
+{{- if .Values.archiveBridge.enabled }}
+{{- if not (dig "enabled" true (.Values.networkPolicy | default dict)) }}{{ fail "Operator archive requires the control network policy" }}{{ end }}
+{{- $tag := .Values.control.image.tag }}
+{{- if or (not (regexMatch "^video-lipsync-control-v[0-9]+[.][0-9]+[.][0-9]+$" $tag)) (not (semverCompare ">0.1.20" (trimPrefix "video-lipsync-control-v" $tag))) }}
+{{- fail "Operator archive requires a newer versioned video-lipsync-control image" }}
+{{- end }}
+{{- end }}
 {{- /* Station binding: Runtime injects station.* (engine-cluster subcharts read global.station first). */}}
 {{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
 apiVersion: v1
@@ -63,6 +71,11 @@ spec:
             - name: http
               containerPort: 8080
           env:
+            {{- if .Values.archiveBridge.enabled }}
+            - name: VIDEO_LIPSYNC_ARCHIVE_TOKEN
+              valueFrom:
+                secretKeyRef: {name: video-lipsync-artifact-bridge, key: archive}
+            {{- end }}
             - name: VF_APP_ID
               value: "video-lipsync"
             - name: STATION_RUNTIME_URL
