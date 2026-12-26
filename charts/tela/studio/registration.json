@@ -9,7 +9,9 @@
     "assetPrefix": "dashboard/"
   },
   "grants": [
-    "app.request"
+    "app.request",
+    "artifact.read",
+    "artifact.write"
   ],
   "rules": [
     {
@@ -107,31 +109,10 @@
     },
     {
       "method": "GET",
-      "path": "/api/v1/tasks/:taskId/inputs/:role/:part",
-      "upstreamPath": "/api/v1/tasks/:taskId/inputs/:role/:part",
-      "maxBody": 0,
-      "timeoutSeconds": 30
-    },
-    {
-      "method": "GET",
-      "path": "/api/v1/tasks/:taskId/content/:part",
-      "upstreamPath": "/api/v1/tasks/:taskId/content/:part",
-      "maxBody": 0,
-      "timeoutSeconds": 30
-    },
-    {
-      "method": "GET",
       "path": "/api/v1/materials",
       "upstreamPath": "/api/v1/materials",
       "maxBody": 0,
       "timeoutSeconds": 15
-    },
-    {
-      "method": "POST",
-      "path": "/api/v1/materials",
-      "upstreamPath": "/api/v1/materials",
-      "maxBody": 614400,
-      "timeoutSeconds": 30
     },
     {
       "method": "GET",
@@ -170,31 +151,10 @@
     },
     {
       "method": "GET",
-      "path": "/api/v1/projects/:projectId/tasks/:taskId/inputs/:role/:part",
-      "upstreamPath": "/api/v1/projects/:projectId/tasks/:taskId/inputs/:role/:part",
-      "maxBody": 0,
-      "timeoutSeconds": 30
-    },
-    {
-      "method": "GET",
-      "path": "/api/v1/projects/:projectId/tasks/:taskId/content/:part",
-      "upstreamPath": "/api/v1/projects/:projectId/tasks/:taskId/content/:part",
-      "maxBody": 0,
-      "timeoutSeconds": 30
-    },
-    {
-      "method": "GET",
       "path": "/api/v1/projects/:projectId/materials",
       "upstreamPath": "/api/v1/projects/:projectId/materials",
       "maxBody": 0,
       "timeoutSeconds": 15
-    },
-    {
-      "method": "POST",
-      "path": "/api/v1/projects/:projectId/materials",
-      "upstreamPath": "/api/v1/projects/:projectId/materials",
-      "maxBody": 614400,
-      "timeoutSeconds": 30
     }
   ],
   "mcp": {
