@@ -34,6 +34,12 @@ spec:
     protocol: TCP
     targetPort: h3-bridge
   {{- end }}
+  {{- range $name, $peer := include "video.operatorArchives" . | fromJson }}
+  - name: {{ $name }}-bridge
+    port: {{ $peer.port }}
+    protocol: TCP
+    targetPort: {{ $name }}-bridge
+  {{- end }}
   selector:
     app.kubernetes.io/name: video-mcp-server
   type: ClusterIP
