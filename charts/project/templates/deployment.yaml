@@ -84,6 +84,36 @@ spec:
             secretKeyRef:
               key: PROJECT_SERVICE_TOKEN
               name: app-project-secret
+        - name: PROJECT_CREW_REVIEW_PUBLIC_KEY
+          valueFrom:
+            secretKeyRef:
+              key: PROJECT_CREW_REVIEW_PUBLIC_KEY
+              name: app-project-secret
+              optional: true
+        - name: PROJECT_TRYON_TOKEN_SHA256
+          valueFrom:
+            secretKeyRef:
+              key: PROJECT_TRYON_TOKEN_SHA256
+              name: app-project-secret
+              optional: true
+        - name: PROJECT_TRYON_TOKEN_EXPIRES_AT
+          valueFrom:
+            secretKeyRef:
+              key: PROJECT_TRYON_TOKEN_EXPIRES_AT
+              name: app-project-secret
+              optional: true
+        - name: PROJECT_TRYON_PREVIOUS_TOKEN_SHA256
+          valueFrom:
+            secretKeyRef:
+              key: PROJECT_TRYON_PREVIOUS_TOKEN_SHA256
+              name: app-project-secret
+              optional: true
+        - name: PROJECT_TRYON_PREVIOUS_TOKEN_EXPIRES_AT
+          valueFrom:
+            secretKeyRef:
+              key: PROJECT_TRYON_PREVIOUS_TOKEN_EXPIRES_AT
+              name: app-project-secret
+              optional: true
         - name: PROJECT_AUTHORITY_TOKEN
           valueFrom:
             secretKeyRef:

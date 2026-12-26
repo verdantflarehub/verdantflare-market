@@ -1,15 +1,15 @@
 appId: project
-appVersion: "0.1.89"
+appVersion: "0.1.90"
 namespace: verdantflare-app
 workloadName: app-project
 station:
-  stationId: 01a0fae2-dbb6-700e-bcf7-99a39c757706
-  organizationId: 01a0fbf9-0a33-7c31-90d0-a51e3b0a9781
-  installationId: 01a14d91-e71e-7070-a420-97b5f6714f1d
+  stationId: ''
+  organizationId: ''
+  installationId: ''
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: project-v0.1.89
+  tag: project-v0.1.90
   pullPolicy: Always
 replicas: 1
 services:
