@@ -74,6 +74,9 @@ spec:
               containerPort: 8080
           env:
             {{- if .Values.archiveBridge.enabled }}
+            - name: VIDEO_MOTION_BIND_TOKEN
+              valueFrom:
+                secretKeyRef: {name: video-motion-artifact-bridge, key: bind}
             - name: VIDEO_MOTION_ARCHIVE_TOKEN
               valueFrom:
                 secretKeyRef: {name: video-motion-artifact-bridge, key: archive}

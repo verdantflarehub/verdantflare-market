@@ -33,7 +33,7 @@ persistence:
   size: 200Gi
 pvcs: []
 archiveBridge:
-  # Requires video-mcp operatorArchives.motion and video-motion-artifact-bridge.
+  # Requires video-mcp operatorArchives.motion and distinct bind and archive keys in video-motion-artifact-bridge.
   enabled: false
 control:
   projectCaConfigMap: video-project-ca-v1

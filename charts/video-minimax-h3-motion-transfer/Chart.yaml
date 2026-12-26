@@ -2,7 +2,7 @@ apiVersion: v2
 name: video-minimax-h3-motion-transfer
 description: Transfer reference motion to a target character with H3 and Tela.
 type: application
-version: 0.1.4
+version: 0.1.5
 appVersion: "0.1.3"
 annotations:
   verdantflare.com/app-id: video-minimax-h3-motion-transfer
