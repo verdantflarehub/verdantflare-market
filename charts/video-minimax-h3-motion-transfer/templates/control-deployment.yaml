@@ -2,7 +2,7 @@
 {{- if .Values.archiveBridge.enabled }}
 {{- if not (dig "enabled" true (.Values.networkPolicy | default dict)) }}{{ required "Operator archive requires the control network policy" "" }}{{ end }}
 {{- $tag := .Values.control.image.tag }}
-{{- if ne $tag "h3-motion-control-v0.1.3" }}
+{{- if ne $tag "h3-motion-control-v0.1.5" }}
 {{- required "Bridge requires the control image declared by this Chart" "" }}
 {{- end }}
 {{- end }}
@@ -67,7 +67,7 @@ spec:
       securityContext: {}
       containers:
         - name: control
-          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "h3-motion-control-v0.1.3" (.Values.control | default dict)) }}"
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "h3-motion-control-v0.1.5" (.Values.control | default dict)) }}"
           imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
           ports:
             - name: http
