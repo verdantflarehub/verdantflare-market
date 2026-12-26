@@ -1,3 +1,10 @@
+{{- if not (kindIs "bool" .Values.h3Bridge.enabled) }}{{ fail "h3Bridge.enabled must be boolean" }}{{ end }}
+{{- if .Values.h3Bridge.enabled }}
+{{- if not (dig "enabled" true (.Values.networkPolicy | default dict)) }}{{ fail "H3 bridge requires the control network policy" }}{{ end }}
+{{- if or (not (regexMatch "^[0-9]+[.][0-9]+[.][0-9]+$" .Values.appVersion)) (not (semverCompare ">0.1.18" .Values.appVersion)) (ne .Values.control.image.tag (printf "video-engine-cluster-control-v%s" .Values.appVersion)) }}
+{{- fail "H3 bridge requires a matching versioned control image with the private client" }}
+{{- end }}
+{{- end }}
 {{- /* Station binding: Runtime injects station.* (engine-cluster subcharts read global.station first). */}}
 {{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
 apiVersion: v1
@@ -63,6 +70,14 @@ spec:
             - name: http
               containerPort: 8080
           env:
+            {{- if .Values.h3Bridge.enabled }}
+            - name: VIDEO_H3_BIND_TOKEN
+              valueFrom:
+                secretKeyRef: {name: video-h3-artifact-bridge, key: bind}
+            - name: VIDEO_H3_ARCHIVE_TOKEN
+              valueFrom:
+                secretKeyRef: {name: video-h3-artifact-bridge, key: archive}
+            {{- end }}
             - name: VF_APP_ID
               value: "video-engine-cluster"
             - name: STATION_RUNTIME_URL

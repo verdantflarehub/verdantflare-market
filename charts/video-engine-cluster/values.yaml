@@ -1,4 +1,7 @@
 appId: video-engine-cluster
+# Enable only after video-mcp's private H3 port and both credentials are ready.
+h3Bridge:
+  enabled: false
 appVersion: "0.1.18"
 namespace: verdantflare-app
 station:
