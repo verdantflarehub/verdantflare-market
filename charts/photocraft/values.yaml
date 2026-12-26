@@ -1,5 +1,5 @@
 appId: photocraft
-appVersion: "0.1.20"
+appVersion: "0.2.6"
 namespace: verdantflare-app
 workloadName: photocraft-control
 station:
@@ -29,7 +29,7 @@ engine:
       memory: 8Gi
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: photocraft-v0.1.20
+  tag: photocraft-v0.2.6
   pullPolicy: IfNotPresent
 replicas: 1
 resources:
