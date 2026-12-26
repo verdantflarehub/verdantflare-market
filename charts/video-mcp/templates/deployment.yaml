@@ -61,6 +61,9 @@ spec:
           value: "1"
         {{- end }}
         {{- range $name, $_ := $archives }}
+        - name: VIDEO_{{ upper $name }}_BIND_TOKEN
+          valueFrom:
+            secretKeyRef: {name: video-{{ $name }}-artifact-bridge, key: bind}
         - name: VIDEO_{{ upper $name }}_ARCHIVE_TOKEN
           valueFrom:
             secretKeyRef: {name: video-{{ $name }}-artifact-bridge, key: archive}

@@ -4,7 +4,7 @@ appId: video-mcp
 h3Bridge:
   enabled: false
 # Each archive requires the corresponding video-<operator>-artifact-bridge
-# Secret, key archive. Enable the provider before its control plane.
+# Secret, distinct keys bind and archive. Enable the provider before its control plane.
 operatorArchives:
   lipsync: false
   motion: false
