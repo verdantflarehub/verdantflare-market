@@ -2,10 +2,10 @@ apiVersion: v2
 name: music-yue2
 description: YuE2-3B score-conditioned cover arrangement operator app with lightweight control plane and Studio AppDashboard
 type: application
-version: 0.2.2
-appVersion: "0.1.3"
+version: 0.2.3
+appVersion: "0.2.3"
 annotations:
   verdantflare.com/app-id: music-yue2
   verdantflare.com/models: '["YuE2-3B", "YuE2-Vae", "SheetSage2"]'
   verdantflare.com/capabilities: '["yue2.generate", "yue2.budget", "music.cover_from_score"]'
-  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-yue2-control-v0.2.2"},{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-yue2-v0.1.1"}]'
+  verdantflare.com/images: '[{"component":"control","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-yue2-control-v0.2.3"},{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-yue2-v0.1.1"}]'
