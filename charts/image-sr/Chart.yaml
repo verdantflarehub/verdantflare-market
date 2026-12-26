@@ -2,8 +2,8 @@ apiVersion: v2
 name: image-sr
 description: Kandinsky ImageSR 2.0 super-resolution operator app with Studio AppDashboard and lightweight control plane
 type: application
-version: 0.2.6
-appVersion: "0.2.6"
+version: 0.2.7
+appVersion: "0.2.7"
 annotations:
   verdantflare.com/app-id: image-sr
   verdantflare.com/models: '["Kandinsky ImageSR 2.0"]'
