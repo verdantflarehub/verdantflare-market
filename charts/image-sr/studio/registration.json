@@ -104,6 +104,13 @@
     },
     {
       "method": "POST",
+      "path": "/api/v1/tasks/cleanup",
+      "upstreamPath": "/api/v1/tasks/cleanup",
+      "maxBody": 65536,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
       "path": "/api/v1/sources",
       "upstreamPath": "/api/v1/sources",
       "maxBody": 327680,
