@@ -67,6 +67,8 @@ spec:
               value: "image-sr"
             - name: VF_APP_VERSION
               value: {{ .Chart.AppVersion | quote }}
+            - name: GOMEMLIMIT
+              value: "640MiB"
             - name: INSTALLATION_ID
               value: {{ $st.installationId | default "" | quote }}
             - name: MCP_SERVICE_ENDPOINT
@@ -157,10 +159,10 @@ spec:
           resources:
             requests:
               cpu: 10m
-              memory: 32Mi
+              memory: 128Mi
             limits:
-              cpu: 200m
-              memory: 256Mi
+              cpu: "1"
+              memory: 1Gi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
