@@ -1,5 +1,5 @@
 appId: tryon
-appVersion: 0.1.25
+appVersion: 0.1.26
 workloadName: tryon-mcp-server
 station:
   stationId: ''
@@ -8,7 +8,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: tryon-v0.1.25
+  tag: tryon-v0.1.26
   pullPolicy: Always
 imagePullSecrets: []
 replicas: 1
@@ -24,6 +24,8 @@ credentials:
   callersKey: callers.json
   internalTlsSecret: tryon-internal-tls
   privateAccessSecret: tryon-private-access
+  projectPhotoCaConfigMap: app-internal-ca
+  artifactPhotoCaConfigMap: app-internal-ca
 storage:
   create: true
   existingClaim: ''

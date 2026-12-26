@@ -48,6 +48,10 @@ spec:
             - name: internal-https
               containerPort: 8443
           env:
+            - name: TRYON_PROJECT_PHOTO_CA_FILE
+              value: /etc/tryon-project-ca/ca.crt
+            - name: TRYON_ARTIFACT_PHOTO_CA_FILE
+              value: /etc/tryon-artifact-ca/ca.crt
             - name: TRYON_INTERNAL_TLS_CERT
               value: /etc/tryon-tls/tls.crt
             - name: TRYON_INTERNAL_TLS_KEY
@@ -112,6 +116,12 @@ spec:
             periodSeconds: 5
             failureThreshold: 24
           volumeMounts:
+            - name: project-photo-ca
+              mountPath: /etc/tryon-project-ca
+              readOnly: true
+            - name: artifact-photo-ca
+              mountPath: /etc/tryon-artifact-ca
+              readOnly: true
             - name: internal-tls
               mountPath: /etc/tryon-tls
               readOnly: true
@@ -123,6 +133,18 @@ spec:
             - name: temporary
               mountPath: /tmp
       volumes:
+        - name: project-photo-ca
+          configMap:
+            name: {{ .Values.credentials.projectPhotoCaConfigMap | quote }}
+            items:
+              - key: ca.crt
+                path: ca.crt
+        - name: artifact-photo-ca
+          configMap:
+            name: {{ .Values.credentials.artifactPhotoCaConfigMap | quote }}
+            items:
+              - key: ca.crt
+                path: ca.crt
         - name: internal-tls
           secret:
             secretName: {{ .Values.credentials.internalTlsSecret | quote }}
