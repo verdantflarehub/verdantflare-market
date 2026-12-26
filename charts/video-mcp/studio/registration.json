@@ -182,6 +182,7 @@
     "service": "video-mcp-server",
     "tools": [
       "video.archive_candidate",
+      "video.budget",
       "video.cancel",
       "video.capabilities",
       "video.character_swap",
