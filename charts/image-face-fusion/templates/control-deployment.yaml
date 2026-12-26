@@ -65,6 +65,20 @@ spec:
             - name: http
               containerPort: 8080
           env:
+            - name: IMAGE_PROJECT_SERVICE_URL
+              value: {{ printf "https://app-project.%s.svc.cluster.local:8443" .Release.Namespace | quote }}
+            - name: IMAGE_PROJECT_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: image-face-fusion-project-access
+                  key: IMAGE_PROJECT_SERVICE_TOKEN
+                  optional: true
+            - name: IMAGE_PROJECT_CA_PEM
+              valueFrom:
+                configMapKeyRef:
+                  name: image-project-ca-v1
+                  key: ca.crt
+                  optional: true
             - name: VF_APP_ID
               value: "image-face-fusion"
             - name: VF_APP_VERSION
