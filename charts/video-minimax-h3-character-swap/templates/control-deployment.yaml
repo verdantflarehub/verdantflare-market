@@ -77,6 +77,9 @@ spec:
               containerPort: 8080
           env:
             {{- if .Values.archiveBridge.enabled }}
+            - name: VIDEO_CHARSWAP_BIND_TOKEN
+              valueFrom:
+                secretKeyRef: {name: video-charswap-artifact-bridge, key: bind}
             - name: VIDEO_CHARSWAP_ARCHIVE_TOKEN
               valueFrom:
                 secretKeyRef: {name: video-charswap-artifact-bridge, key: archive}
