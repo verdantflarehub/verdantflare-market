@@ -1,17 +1,17 @@
 appId: higgsfield
 channelDiscovery:
   executionUrl: http://higgsfield-channel.verdantflare-app.svc.cluster.local:8000
-appVersion: 0.6.0
+appVersion: 0.6.1
 namespace: verdantflare-app
 workloadName: higgsfield-channel
 station:
-  stationId: 01a0fae2-dbb6-700e-bcf7-99a39c757706
-  organizationId: 01a0fbf9-0a33-7c31-90d0-a51e3b0a9781
-  installationId: 01a14d95-e8e1-76a3-9c5d-6ddc7ad2ae19
+  stationId: ''
+  organizationId: ''
+  installationId: ''
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: video-higgsfield-gateway-v0.6.0
+  tag: video-higgsfield-gateway-v0.6.1
   pullPolicy: Always
 replicas: 1
 network:
