@@ -1,5 +1,5 @@
 schema_version: 1
 channel_id: muse
 channel_name: Muse
-version: "0.1.5"
+version: "0.1.6"
 capabilities: []
