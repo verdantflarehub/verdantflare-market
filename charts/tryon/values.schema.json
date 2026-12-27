@@ -18,6 +18,7 @@
       "properties": {
         "repository": {"type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9./:_-]+$"},
         "tag": {"const": "tryon-v0.1.28"},
+        "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
         "pullPolicy": {"const": "Always"}
       }
     },
