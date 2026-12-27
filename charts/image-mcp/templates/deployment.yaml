@@ -281,7 +281,7 @@ spec:
         - name: FACEFUSION_OPERATOR_MCP_URL
           value: {{ .faceFusionMcpUrl | default "" | quote }}
         {{- end }}
-        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}{{ with .Values.image.digest }}@{{ . }}{{ end }}"
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}@{{ .Values.image.digest }}"
         imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" }}
         livenessProbe:
           failureThreshold: 3
