@@ -100,8 +100,7 @@
       "videoh3.interpolate",
       "videoh3.depth",
       "videoh3.cancel",
-      "videoh3.status",
-      "videoh3.budget"
+      "videoh3.status"
     ]
   }
 }

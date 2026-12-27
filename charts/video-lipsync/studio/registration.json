@@ -97,8 +97,7 @@
     "tools": [
       "videolipsync.sync",
       "videolipsync.cancel",
-      "videolipsync.status",
-      "videolipsync.budget"
+      "videolipsync.status"
     ]
   }
 }
