@@ -33,6 +33,7 @@ metadata:
     {{- end }}
     {{- end }}
   labels:
+    verdantflare.ai/appcenter-service: "true"
     app.kubernetes.io/component: api
     app.kubernetes.io/name: video-mcp-server
     app.kubernetes.io/part-of: verdantflare-video
