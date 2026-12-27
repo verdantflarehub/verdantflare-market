@@ -149,7 +149,7 @@ capabilities:
 - capability_id: video.generate.kling_4_5_preview_draft
   type: video
   model_id: kling_4_5_preview_draft
-  display_name: Kling 4.5 Preview
+  display_name: Kling 4.5 Preview Draft
   operation: video.generate
   parameter_schema:
     type: object
