@@ -1,0 +1,32 @@
+{
+  "appApiPolicyRef": "muse-management-v1",
+  "backend": {
+    "origin": "http://muse-channel.verdantflare-app.svc.cluster.local:8001",
+    "tokenEnv": "STUDIO_APP_MUSE_TOKEN",
+    "declarationPath": "/internal/dashboard-declaration",
+    "indexPath": "/internal/dashboard-index",
+    "assetPath": "/internal/dashboard/",
+    "assetPrefix": "dashboard/"
+  },
+  "grants": [
+    "app.request"
+  ],
+  "rules": [
+    {
+      "method": "GET",
+      "path": "/v1/works",
+      "upstreamPath": "/v1/works",
+      "maxBody": 0,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/media",
+      "upstreamPath": "/v1/media",
+      "maxBody": 1024,
+      "timeoutSeconds": 30,
+      "requireManage": true
+    }
+  ]
+}

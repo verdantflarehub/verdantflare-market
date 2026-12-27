@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "image",
+    "storage",
+    "bindingSecret",
+    "station"
+  ],
+  "properties": {
+    "appId": {
+      "const": "muse"
+    },
+    "appVersion": {
+      "const": "0.1.3"
+    },
+    "namespace": {
+      "const": "verdantflare-app"
+    },
+    "workloadName": {
+      "const": "muse-channel"
+    },
+    "bindingSecret": {
+      "const": "muse-binding"
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "tag",
+        "digest"
+      ],
+      "properties": {
+        "repository": {
+          "const": "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app"
+        },
+        "tag": {
+          "const": "muse-v0.1.3"
+        },
+        "digest": {
+          "const": "sha256:1b3c105343ceaefc980e4f3a651dc063a6cc6b4bb7c1f0baf8df76275dbd801c"
+        }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "existingClaim"
+      ],
+      "properties": {
+        "existingClaim": {
+          "const": "muse"
+        }
+      }
+    },
+    "station": {
+      "type": "object",
+      "properties": {
+        "stationId": {
+          "type": "string"
+        },
+        "organizationId": {
+          "type": "string"
+        },
+        "installationId": {
+          "type": "string"
+        },
+        "templateHash": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

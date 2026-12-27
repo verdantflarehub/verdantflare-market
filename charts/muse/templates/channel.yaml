@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: muse-channel-metadata
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    {{- include "muse.annotations" . | nindent 4 }}
+data:
+  channel.yaml: |
+    {{- if .Files }}
+    {{- .Files.Get "channel.yaml" | nindent 4 }}
+    {{- else }}
+    {}
+    {{- end }}

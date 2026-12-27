@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: muse-channel
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: muse-channel
+    apps.verdantflare.com/managed: "true"
+  annotations:
+    {{- include "muse.annotations" . | nindent 4 }}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: muse-channel
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: muse-channel
+      annotations:
+        checksum/channel: {{ if .Files }}{{ .Files.Get "channel.yaml" | sha256sum }}{{ else }}static{{ end }}
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        kubernetes.io/os: linux
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: gateway
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}@{{ .Values.image.digest }}"
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          ports:
+            - {name: execution, containerPort: 8000}
+            - {name: management, containerPort: 8001}
+          env:
+            - {name: MUSE_MODE, value: managed}
+            - {name: MUSE_BIND, value: "0.0.0.0"}
+            - {name: MUSE_DB, value: /data/orders.db}
+            - {name: MUSE_STATION, value: {{ .Values.station.stationId | quote }}}
+            - {name: MUSE_ORG, value: {{ .Values.station.organizationId | quote }}}
+            {{- range $key := list "MUSE_USER" "MUSE_PROJECT" "MUSE_MANAGEMENT_TOKEN" "MUSE_IMAGE_TOKEN" "MUSE_VIDEO_TOKEN" }}
+            - name: {{ $key }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ required "bindingSecret is required" $.Values.bindingSecret | quote }}
+                  key: {{ $key }}
+            {{- end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          livenessProbe:
+            httpGet: {path: /health, port: execution}
+            timeoutSeconds: 3
+          readinessProbe:
+            httpGet: {path: /ready, port: execution}
+            timeoutSeconds: 3
+          volumeMounts:
+            - {name: ledger, mountPath: /data}
+            - {name: channel, mountPath: /etc/muse, readOnly: true}
+      volumes:
+        - name: ledger
+          persistentVolumeClaim:
+            claimName: {{ required "existing dedicated PVC required" .Values.storage.existingClaim | quote }}
+        - name: channel
+          configMap:
+            name: muse-channel-metadata
