@@ -1,16 +1,16 @@
 {{- if .Values.analysis.tls.enabled -}}
   {{- if not .Values.analysis.tls.existingSecretName -}}
-    {{- fail "Google analysis TLS requires an existing certificate Secret" -}}
+    {{- required "Google analysis TLS requires an existing certificate Secret" "" -}}
   {{- end -}}
   {{- if not .Values.networkPolicy.enabled -}}
-    {{- fail "Google analysis TLS requires NetworkPolicy" -}}
+    {{- required "Google analysis TLS requires NetworkPolicy" "" -}}
   {{- end -}}
 {{- end -}}
 {{- if and .Values.storage.create (not .Values.storage.storageClassName) -}}
-  {{- fail "Google 渠道新建状态卷必须指定 StorageClass" -}}
+  {{- required "Google 渠道新建状态卷必须指定 StorageClass" "" -}}
 {{- end -}}
 {{- if and (not .Values.storage.create) (not .Values.storage.existingClaim) -}}
-  {{- fail "Google 渠道必须新建状态卷或引用已有 PVC" -}}
+  {{- required "Google 渠道必须新建状态卷或引用已有 PVC" "" -}}
 {{- end -}}
 apiVersion: apps/v1
 kind: Deployment
@@ -46,7 +46,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/channel-metadata: {{ .Files.Get "channel.yaml" | sha256sum }}
+        checksum/channel-metadata: {{ if .Files }}{{ .Files.Get "channel.yaml" | sha256sum }}{{ else }}static{{ end }}
       labels:
         {{- include "google.labels" . | nindent 8 }}
     spec:
