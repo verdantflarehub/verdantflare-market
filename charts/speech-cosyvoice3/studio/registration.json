@@ -106,8 +106,7 @@
   "mcp": {
     "service": "speech-cosyvoice3-control",
     "tools": [
-      "cosyvoice3.synthesize",
-      "cosyvoice3.budget"
+      "cosyvoice3.synthesize"
     ]
   }
 }
