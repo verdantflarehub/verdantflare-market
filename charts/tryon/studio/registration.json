@@ -97,7 +97,6 @@
   "mcp": {
     "service": "tryon-mcp-server",
     "tools": [
-      "tryon.budget",
       "tryon.capabilities",
       "tryon.create",
       "tryon.delete_upload",
