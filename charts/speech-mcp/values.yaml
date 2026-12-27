@@ -10,6 +10,7 @@ station:
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
   tag: speech-mcp-server-v0.2.28
+  digest: sha256:a3b90881bd47e12ab7ff243c555cd2a4d1d57c5c1f9528746b502724efdbb1cf
   pullPolicy: Always
 replicas: 1
 operators:

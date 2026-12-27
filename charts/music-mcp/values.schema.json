@@ -7,10 +7,11 @@
     "appVersion": {"const": "0.13.9"},
     "image": {
       "type": "object",
-      "required": ["repository", "tag", "pullPolicy"],
+      "required": ["repository", "tag", "digest", "pullPolicy"],
       "properties": {
         "repository": {"type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9./:_-]+$"},
         "tag": {"const": "music-mcp-server-v0.13.9"},
+        "digest": {"const": "sha256:1ba9485363b3ceaccbd4831c3121e9a4a8556cbc376ba467874f8f14e53553dd"},
         "pullPolicy": {"const": "Always"}
       }
     }

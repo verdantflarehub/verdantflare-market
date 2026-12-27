@@ -10,6 +10,7 @@ station:
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
   tag: music-mcp-server-v0.13.9
+  digest: sha256:1ba9485363b3ceaccbd4831c3121e9a4a8556cbc376ba467874f8f14e53553dd
   pullPolicy: Always
 replicas: 1
 operators:
