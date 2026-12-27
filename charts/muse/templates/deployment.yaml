@@ -56,6 +56,14 @@ spec:
                   name: {{ required "bindingSecret is required" $.Values.bindingSecret | quote }}
                   key: {{ $key }}
             {{- end }}
+            {{- range $domain := list "image" "video" }}
+            - name: MUSE_{{ upper $domain }}_BUDGET_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: muse-{{ $domain }}-budget
+                  key: MUSE_{{ upper $domain }}_BUDGET_TOKEN
+                  optional: true
+            {{- end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           livenessProbe:
