@@ -106,8 +106,7 @@
   "mcp": {
     "service": "world-capture-control",
     "tools": [
-      "worldcapture.reconstruct",
-      "worldcapture.budget"
+      "worldcapture.reconstruct"
     ]
   }
 }
