@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["appId", "appVersion", "image"],
+  "properties": {
+    "appId": {"const": "image-mcp"},
+    "appVersion": {"const": "0.3.21"},
+    "image": {
+      "type": "object",
+      "required": ["repository", "tag", "pullPolicy"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9./:_-]+$"},
+        "tag": {"const": "image-mcp-server-v0.3.21"},
+        "pullPolicy": {"const": "Always"}
+      }
+    }
+  }
+}
