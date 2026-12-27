@@ -1,0 +1,81 @@
+{
+  "appApiPolicyRef": "google-management-v1",
+  "backend": {
+    "assetPath": "/internal/dashboard/",
+    "assetPrefix": "dashboard/",
+    "declarationPath": "/internal/dashboard-declaration",
+    "indexPath": "/internal/dashboard-index",
+    "origin": "http://google-channel.verdantflare-app.svc.cluster.local:8000",
+    "tokenEnv": "STUDIO_APP_GOOGLE_TOKEN"
+  },
+  "grants": [
+    "app.request",
+    "navigation.request",
+    "navigation.openApp"
+  ],
+  "rules": [
+    {
+      "maxBody": 32768,
+      "method": "POST",
+      "path": "/accounts/search",
+      "requireManage": true,
+      "upstreamPath": "/v1/accounts/search"
+    },
+    {
+      "maxBody": 32768,
+      "method": "POST",
+      "path": "/calls/search",
+      "requireManage": true,
+      "upstreamPath": "/v1/calls/search"
+    },
+    {
+      "maxBody": 32768,
+      "method": "POST",
+      "path": "/accounts",
+      "requireManage": true,
+      "upstreamPath": "/v1/accounts"
+    },
+    {
+      "maxBody": 0,
+      "method": "GET",
+      "path": "/accounts/:account_id",
+      "requireManage": true,
+      "upstreamPath": "/v1/accounts/:account_id"
+    },
+    {
+      "maxBody": 32768,
+      "method": "PATCH",
+      "path": "/accounts/:account_id",
+      "requireManage": true,
+      "upstreamPath": "/v1/accounts/:account_id"
+    },
+    {
+      "maxBody": 32768,
+      "method": "DELETE",
+      "path": "/accounts/:account_id",
+      "requireManage": true,
+      "upstreamPath": "/v1/accounts/:account_id"
+    },
+    {
+      "maxBody": 32768,
+      "method": "PUT",
+      "path": "/accounts/:account_id/credential",
+      "requireManage": true,
+      "upstreamPath": "/v1/accounts/:account_id/credential"
+    },
+    {
+      "maxBody": 32768,
+      "method": "POST",
+      "path": "/accounts/:account_id/refresh",
+      "requireManage": true,
+      "upstreamPath": "/v1/accounts/:account_id/refresh"
+    },
+    {
+      "maxBody": 0,
+      "method": "GET",
+      "path": "/proxies",
+      "requireManage": true,
+      "upstreamPath": "/v1/proxies"
+    }
+  ]
+}
