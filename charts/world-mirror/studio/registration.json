@@ -106,8 +106,7 @@
   "mcp": {
     "service": "world-mirror-control",
     "tools": [
-      "worldmirror.reconstruct",
-      "worldmirror.budget"
+      "worldmirror.reconstruct"
     ]
   }
 }
