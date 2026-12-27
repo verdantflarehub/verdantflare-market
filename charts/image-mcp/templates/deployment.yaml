@@ -49,6 +49,12 @@ spec:
       {{- end }}
       containers:
       - env:
+        - name: MUSE_IMAGE_BUDGET_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: muse-image-budget
+              key: MUSE_IMAGE_BUDGET_TOKEN
+              optional: true
         - name: IMAGE_STYLES_UI
           value: {{ .Values.styleLibrary.ui | quote }}
         - name: IMAGE_STYLES_WRITE
