@@ -17,6 +17,7 @@ station:
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
   tag: image-mcp-server-v0.3.22
+  digest: sha256:c21e58abf0812b3ccb38d892cbf7d28964b9ad5990cfc450a07b3f3d113150f0
   pullPolicy: Always
 replicas: 1
 # Enable only after TryOn internal TLS and the image-tryon-private Secret are ready.

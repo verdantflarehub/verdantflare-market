@@ -400,7 +400,7 @@ spec:
             secretKeyRef:
               key: IMAGE_PROJECT_SERVICE_TOKEN
               name: image-channel-authority
-        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}{{ with .Values.image.digest }}@{{ . }}{{ end }}"
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}@{{ .Values.image.digest }}"
         imagePullPolicy: {{ .Values.image.pullPolicy | default "Always" }}
         livenessProbe:
           failureThreshold: 3

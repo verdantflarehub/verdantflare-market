@@ -31,6 +31,7 @@ station:
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
   tag: video-mcp-server-v0.18.29
+  digest: sha256:19e95de6e0e1260d28baad00e7f7a32d8abd516bd91ff16244ed6caeb36868b9
   pullPolicy: Always
 replicas: 1
 gpuTask:
