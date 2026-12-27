@@ -120,8 +120,7 @@
   "mcp": {
     "service": "image-sr-control",
     "tools": [
-      "imagesr.upscale",
-      "imagesr.budget"
+      "imagesr.upscale"
     ]
   }
 }

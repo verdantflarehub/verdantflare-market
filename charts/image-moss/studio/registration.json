@@ -113,8 +113,7 @@
   "mcp": {
     "service": "image-moss-control",
     "tools": [
-      "imagemoss.generate",
-      "imagemoss.budget"
+      "imagemoss.generate"
     ]
   }
 }
