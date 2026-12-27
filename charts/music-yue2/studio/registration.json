@@ -106,8 +106,7 @@
   "mcp": {
     "service": "music-yue2-control",
     "tools": [
-      "yue2.generate",
-      "yue2.budget"
+      "yue2.generate"
     ]
   }
 }
