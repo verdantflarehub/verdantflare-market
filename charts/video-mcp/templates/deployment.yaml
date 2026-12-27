@@ -63,6 +63,12 @@ spec:
       automountServiceAccountToken: false
       containers:
       - env:
+        - name: MUSE_VIDEO_BUDGET_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: muse-video-budget
+              key: MUSE_VIDEO_BUDGET_TOKEN
+              optional: true
         {{- if .Values.operatorArchives.charswap }}
         - name: VIDEO_CHARSWAP_CACHE
           value: "1"

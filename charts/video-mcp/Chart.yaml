@@ -2,10 +2,10 @@ apiVersion: v2
 name: video-mcp
 description: 统一视频工具与渠道。安装后查看能力，按需连接本地模型服务。
 type: application
-version: 0.1.115
-appVersion: "0.18.36"
+version: 0.1.116
+appVersion: "0.18.37"
 annotations:
   verdantflare.com/app-id: video-mcp
   verdantflare.com/capabilities: '["video.archive_candidate","video.production_shoot","video.shot_preview","video.shot_generate","video.generate","video.regenerate_2k","video.character_swap","video.motion_transfer","video.motion_transfer.preview","video.status","video.result","video.cancel"]'
   verdantflare.com/models: '[]'
-  verdantflare.com/images: '[{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-mcp-server-v0.18.36@sha256:e290a8bdd84e9b43bc8464e3a9f16e4f7156cdc254ebf201a6190b857027877b"}]'
+  verdantflare.com/images: '[{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-mcp-server-v0.18.37@sha256:d53392b6c3da8ae6d041ef92e7516e4e502235678a8fdbe12304d250fe39ceec"}]'

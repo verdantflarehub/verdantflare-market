@@ -2,10 +2,10 @@ apiVersion: v2
 name: image-mcp
 description: 生成图像、编辑画面与局部重绘。
 type: application
-version: 0.1.82
-appVersion: "0.3.27"
+version: 0.1.83
+appVersion: "0.3.28"
 annotations:
   verdantflare.com/app-id: image-mcp
   verdantflare.com/capabilities: '["image.generate","image.edit","image.inpaint","image.faceswap","image.rate_content"]'
   verdantflare.com/models: '["MOSS Image"]'
-  verdantflare.com/images: '[{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:image-mcp-server-v0.3.27@sha256:f1d3a87eceb81ce96b7719fb97f5196d57d8effc67ec81339fc6b6e85c66e95f"}]'
+  verdantflare.com/images: '[{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:image-mcp-server-v0.3.28@sha256:8e530b6533ebfebe9ecf200c639ec9d014ffa41b0f8baf0af896bfd6a49e623e"}]'
