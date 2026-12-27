@@ -51,13 +51,6 @@
       "timeoutSeconds": 15
     },
     {
-      "method": "GET",
-      "path": "/api/tasks/:taskId/audio/:kind",
-      "upstreamPath": "/api/tasks/:taskId/audio/:kind",
-      "maxBody": 0,
-      "timeoutSeconds": 60
-    },
-    {
       "method": "POST",
       "path": "/api/tasks/:taskId/review",
       "upstreamPath": "/api/tasks/:taskId/review",

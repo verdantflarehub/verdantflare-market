@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["appId", "appVersion", "image"],
+  "properties": {
+    "appId": {"const": "speech-mcp"},
+    "appVersion": {"const": "0.2.27"},
+    "image": {
+      "type": "object",
+      "required": ["repository", "tag", "pullPolicy"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9./:_-]+$"},
+        "tag": {"const": "speech-mcp-server-v0.2.27"},
+        "pullPolicy": {"const": "Always"}
+      }
+    }
+  }
+}
