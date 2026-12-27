@@ -4,14 +4,14 @@
   "required": ["appId", "appVersion", "image"],
   "properties": {
     "appId": {"const": "video-mcp"},
-    "appVersion": {"const": "0.18.31"},
+    "appVersion": {"const": "0.18.32"},
     "image": {
       "type": "object",
       "required": ["repository", "tag", "digest", "pullPolicy"],
       "properties": {
         "repository": {"type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9./:_-]+$"},
-        "tag": {"const": "video-mcp-server-v0.18.31"},
-        "digest": {"const": "sha256:f17e184afd606f91e8b6dba361380de73cf44a448fad4a62738a26f1678ad9ec"},
+        "tag": {"const": "video-mcp-server-v0.18.32"},
+        "digest": {"const": "sha256:38d00148e56ceb37b040fe0a568c55937b4c8ae2801889e444036f2f26e165c3"},
         "pullPolicy": {"const": "Always"}
       }
     }
