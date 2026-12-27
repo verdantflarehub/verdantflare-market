@@ -4,13 +4,13 @@
   "required": ["appId", "appVersion", "image"],
   "properties": {
     "appId": {"const": "image-mcp"},
-    "appVersion": {"const": "0.3.21"},
+    "appVersion": {"const": "0.3.22"},
     "image": {
       "type": "object",
       "required": ["repository", "tag", "pullPolicy"],
       "properties": {
         "repository": {"type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9./:_-]+$"},
-        "tag": {"const": "image-mcp-server-v0.3.21"},
+        "tag": {"const": "image-mcp-server-v0.3.22"},
         "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
         "pullPolicy": {"const": "Always"}
       }
