@@ -1,5 +1,5 @@
 appId: speech-mcp
-appVersion: 0.2.28
+appVersion: 0.2.29
 namespace: verdantflare-app
 workloadName: speech-mcp-server
 station:
@@ -9,8 +9,8 @@ station:
   templateHash: ""
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: speech-mcp-server-v0.2.28
-  digest: sha256:a3b90881bd47e12ab7ff243c555cd2a4d1d57c5c1f9528746b502724efdbb1cf
+  tag: speech-mcp-server-v0.2.29
+  digest: sha256:b0cda2fdf295a4f3b734277915c63b2422080b49e4afaf5354b70c5dd0538f9b
   pullPolicy: Always
 replicas: 1
 operators:
