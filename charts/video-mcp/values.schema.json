@@ -11,6 +11,7 @@
       "properties": {
         "repository": {"type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9./:_-]+$"},
         "tag": {"const": "video-mcp-server-v0.18.24"},
+        "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
         "pullPolicy": {"const": "Always"}
       }
     }

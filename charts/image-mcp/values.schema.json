@@ -11,6 +11,7 @@
       "properties": {
         "repository": {"type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9./:_-]+$"},
         "tag": {"const": "image-mcp-server-v0.3.21"},
+        "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
         "pullPolicy": {"const": "Always"}
       }
     }
