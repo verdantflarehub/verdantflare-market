@@ -1,0 +1,13 @@
+apiVersion: v2
+name: muse
+description: Muse read-only personal media workbench
+type: application
+version: 0.1.3
+appVersion: "0.1.3"
+annotations:
+  verdantflare.com/app-id: muse
+  verdantflare.com/logo-file: logo.svg
+  verdantflare.com/channel-file: channel.yaml
+  verdantflare.com/capabilities: '["muse.channel.manage"]'
+  verdantflare.com/models: '[]'
+  verdantflare.com/images: '[{"component":"gateway","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:muse-v0.1.3@sha256:1b3c105343ceaefc980e4f3a651dc063a6cc6b4bb7c1f0baf8df76275dbd801c"}]'

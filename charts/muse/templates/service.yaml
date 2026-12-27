@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: muse-channel
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    {{- include "muse.annotations" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: muse-channel
+  ports:
+    - {name: execution, port: 8000, targetPort: execution}
+    - {name: management, port: 8001, targetPort: management}
