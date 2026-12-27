@@ -106,8 +106,7 @@
   "mcp": {
     "service": "image-face-fusion-control",
     "tools": [
-      "facefusion.swap",
-      "facefusion.budget"
+      "facefusion.swap"
     ]
   }
 }
