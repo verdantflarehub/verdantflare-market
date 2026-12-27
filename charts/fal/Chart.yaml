@@ -2,12 +2,12 @@ apiVersion: v2
 name: fal
 description: 管理组织级 fal.ai 授权，提供视频报价、执行及历史任务查询。
 type: application
-version: 0.1.13
-appVersion: 0.2.25
+version: 0.1.14
+appVersion: 0.2.26
 annotations:
   verdantflare.com/app-id: fal
   verdantflare.com/logo-file: logo.png
   verdantflare.com/channel-file: channel.yaml
   verdantflare.com/capabilities: '["fal.channel.manage"]'
   verdantflare.com/models: '[]'
-  verdantflare.com/images: '[{"component":"gateway","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-fal-gateway-v0.2.25"}]'
+  verdantflare.com/images: '[{"component":"gateway","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-fal-gateway-v0.2.26"}]'
