@@ -2,7 +2,7 @@ apiVersion: v2
 name: project
 description: Studio 工程版本、工作空间与产物修订管理中心。
 type: application
-version: 0.1.47
+version: 0.1.48
 appVersion: "0.1.134"
 annotations:
   verdantflare.com/app-id: project
