@@ -135,6 +135,14 @@ spec:
               fieldPath: metadata.uid
         - name: VIDEO_SUPER_RESOLUTION_RUNTIME_URL
           value: {{ (dig "superResolutionRuntimeUrl" (printf "http://video-super-resolution.%s.svc.cluster.local:8000" .Release.Namespace) (.Values.services | default dict)) | quote }}
+        - name: VIDEO_REFVSR_RUNTIME_URL
+          value: {{ printf "http://video-refvsr.%s.svc.cluster.local:8000" .Release.Namespace | quote }}
+        - name: VIDEO_REFVSR_RUNTIME_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: video-refvsr-runtime
+              key: token
+              optional: true
         - name: VIDEO_SR_RUNTIME_VERSION
           value: video-super-resolution-v0.1.5
         - name: VIDEO_DEPTH_RUNTIME_URL
