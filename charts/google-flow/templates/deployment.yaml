@@ -122,6 +122,18 @@ spec:
           value: "127.0.0.1,localhost,.svc,.svc.cluster.local"
         - name: no_proxy
           value: "127.0.0.1,localhost,.svc,.svc.cluster.local"
+        - name: GOOGLE_FLOW_IMAGE_BUDGET_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: google-flow-image-budget
+              key: GOOGLE_FLOW_IMAGE_BUDGET_TOKEN
+              optional: true
+        - name: GOOGLE_FLOW_VIDEO_BUDGET_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: google-flow-video-budget
+              key: GOOGLE_FLOW_VIDEO_BUDGET_TOKEN
+              optional: true
         envFrom:
         - secretRef:
             name: {{ .Values.secrets.binding | default "google-flow-binding" }}
