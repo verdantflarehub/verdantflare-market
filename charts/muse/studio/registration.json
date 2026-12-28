@@ -27,6 +27,46 @@
       "maxBody": 1024,
       "timeoutSeconds": 30,
       "requireManage": true
+    },
+    {
+      "method": "GET",
+      "path": "/v1/desktop",
+      "upstreamPath": "/v1/desktop",
+      "maxBody": 0,
+      "timeoutSeconds": 25,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/desktop/open",
+      "upstreamPath": "/v1/desktop/open",
+      "maxBody": 512,
+      "timeoutSeconds": 25,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/desktop/check",
+      "upstreamPath": "/v1/desktop/check",
+      "maxBody": 512,
+      "timeoutSeconds": 25,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/desktop/confirm",
+      "upstreamPath": "/v1/desktop/confirm",
+      "maxBody": 512,
+      "timeoutSeconds": 25,
+      "requireManage": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/desktop/close",
+      "upstreamPath": "/v1/desktop/close",
+      "maxBody": 512,
+      "timeoutSeconds": 25,
+      "requireManage": true
     }
   ]
 }
