@@ -65,12 +65,43 @@ spec:
         fsGroup: 65532
       containers:
         - name: control
-          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "photocraft-control-v0.2.11" (.Values.control | default dict)) }}"
+          image: "{{ (dig "image" "repository" "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app" (.Values.control | default dict)) }}:{{ (dig "image" "tag" "photocraft-control-v0.2.13" (.Values.control | default dict)) }}"
           imagePullPolicy: {{ (dig "image" "pullPolicy" "IfNotPresent" (.Values.control | default dict)) }}
           ports:
             - name: http
               containerPort: 8080
+            {{- if .Values.operationSpec.enabled }}
+            - name: spec-https
+              containerPort: 8445
+            {{- end }}
           env:
+            {{- if .Values.operationSpec.enabled }}
+            - name: PHOTOCRAFT_SPEC_TLS
+              value: "1"
+            - name: PHOTOCRAFT_EXECUTION_SOURCE
+              value: "internal"
+            - name: SSL_CERT_FILE
+              value: /var/run/secrets/verdantflare/photocraft-spec/ca.crt
+            - name: PHOTOCRAFT_SPEC_PROJECT_URL
+              value: {{ (dig "projectServiceUrl" "https://app-project.verdantflare-app.svc.cluster.local:8443" (.Values.services | default dict)) | quote }}
+            - name: PHOTOCRAFT_SPEC_ARTIFACT_URL
+              value: {{ (dig "artifactUrl" "https://artifact.verdantflare-station.svc.cluster.local:8094" (.Values.services | default dict)) | quote }}
+            - name: PHOTOCRAFT_IMAGE_SPEC_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: photocraft-operation-spec
+                  key: image-token
+            - name: PHOTOCRAFT_SPEC_PROJECT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: photocraft-operation-spec
+                  key: project-token
+            - name: PHOTOCRAFT_SPEC_ARTIFACT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: photocraft-operation-spec
+                  key: artifact-token
+            {{- end }}
             - name: VF_APP_ID
               value: "photocraft"
             - name: VF_APP_VERSION
@@ -153,6 +184,11 @@ spec:
             capabilities:
               drop: ["ALL"]
           volumeMounts:
+            {{- if .Values.operationSpec.enabled }}
+            - name: spec-tls
+              mountPath: /var/run/secrets/verdantflare/photocraft-spec
+              readOnly: true
+            {{- end }}
             - name: operator-engine-token
               mountPath: /var/run/secrets/verdantflare/operator-engine
               readOnly: true
@@ -249,6 +285,16 @@ spec:
             - name: tmp
               mountPath: /tmp
       volumes:
+        {{- if .Values.operationSpec.enabled }}
+        - name: spec-tls
+          secret:
+            secretName: photocraft-operation-spec
+            defaultMode: 0440
+            items:
+              - {key: tls.crt, path: tls.crt}
+              - {key: tls.key, path: tls.key}
+              - {key: ca.crt, path: ca.crt}
+        {{- end }}
         - name: operator-engine-token
           projected:
             sources:
@@ -295,3 +341,8 @@ spec:
     - name: http
       port: 8080
       targetPort: http
+    {{- if .Values.operationSpec.enabled }}
+    - name: spec-https
+      port: 8445
+      targetPort: spec-https
+    {{- end }}
