@@ -1,11 +1,11 @@
 appId: muse
-appVersion: "0.1.7"
+appVersion: "0.1.8"
 namespace: verdantflare-app
 workloadName: muse-channel
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: muse-v0.1.7
-  digest: sha256:002458bb85482bbb57c5c9375ea30965619f9533f54ef2acd61f09af1d0ec4b9
+  tag: muse-v0.1.8
+  digest: sha256:6e1787d65de57bdc7d951d19b52478f121099fbe2cd8290f77cafcf24051ad5e
 station:
   stationId: ""
   organizationId: ""
