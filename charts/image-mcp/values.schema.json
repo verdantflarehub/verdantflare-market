@@ -5,14 +5,17 @@
   "properties": {
     "appId": {"const": "image-mcp"},
     "photoCraftSpecEnabled": {"type": "boolean"},
-    "appVersion": {"const": "0.3.30"},
+    "googleBudgetDedicated": {"type": "boolean"},
+    "grokBudgetDedicated": {"type": "boolean"},
+    "googleFlowBudgetDedicated": {"type": "boolean"},
+    "appVersion": {"const": "0.3.31"},
     "image": {
       "type": "object",
       "required": ["repository", "tag", "digest", "pullPolicy"],
       "properties": {
         "repository": {"type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9./:_-]+$"},
-        "tag": {"const": "image-mcp-server-v0.3.30"},
-        "digest": {"const": "sha256:8374bf0ede4bf3fbe2c096d288c64ec1ece959c96f5672a3b2050aca9c16c622"},
+        "tag": {"const": "image-mcp-server-v0.3.31"},
+        "digest": {"const": "sha256:3448f26e625f888e60f69e32c83db8786d16f6639c29310726744a1937524e50"},
         "pullPolicy": {"const": "Always"}
       }
     }
