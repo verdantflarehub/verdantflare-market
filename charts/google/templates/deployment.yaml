@@ -95,6 +95,18 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.network.existingSecretName | quote }}
                   key: {{ .Values.network.tokenKey | quote }}
+            - name: GOOGLE_IMAGE_BUDGET_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: google-image-budget
+                  key: GOOGLE_IMAGE_BUDGET_TOKEN
+                  optional: true
+            - name: GOOGLE_VIDEO_BUDGET_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: google-video-budget
+                  key: GOOGLE_VIDEO_BUDGET_TOKEN
+                  optional: true
           envFrom:
             - secretRef:
                 name: {{ .Values.auth.existingSecretName | quote }}
