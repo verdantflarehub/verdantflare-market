@@ -1,21 +1,24 @@
+{{ range $slot := ternary (list "world-stage-ue5" "world-stage-ue5-2") (list "world-stage-ue5") ($.Values.secondStage | default false) }}
+{{ with $ }}
+---
 {{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: world-stage-ue5
+  name: {{ $slot }}
   namespace: {{ .Release.Namespace }}
   labels:
-    app.kubernetes.io/name: world-stage-ue5-control
+    app.kubernetes.io/name: {{ $slot }}-control
     apps.verdantflare.com/managed: "true"
 automountServiceAccountToken: false
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: world-stage-ue5-control
+  name: {{ $slot }}-control
   namespace: {{ .Release.Namespace }}
   labels:
-    app.kubernetes.io/name: world-stage-ue5-control
+    app.kubernetes.io/name: {{ $slot }}-control
     app.kubernetes.io/component: control-plane
     app.kubernetes.io/part-of: verdantflare-world
     apps.verdantflare.com/managed: "true"
@@ -24,7 +27,7 @@ metadata:
   annotations:
     verdantflare.ai/appcenter-service: "true"
     apps.verdantflare.com/display-name: UE5 Live Cloud Stage
-    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    station.verdantflare.com/app-id: {{ $slot | quote }}
     {{- with $st.stationId }}
     station.verdantflare.com/station-id: {{ . | quote }}
     {{- end }}
@@ -42,18 +45,18 @@ spec:
   progressDeadlineSeconds: 180
   selector:
     matchLabels:
-      app.kubernetes.io/name: world-stage-ue5-control
+      app.kubernetes.io/name: {{ $slot }}-control
       app.kubernetes.io/component: control-plane
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: world-stage-ue5-control
+        app.kubernetes.io/name: {{ $slot }}-control
         app.kubernetes.io/component: control-plane
         verdantflare.ai/operator-db: "true"
-        verdantflare.com/app-id: world-stage-ue5
+        verdantflare.com/app-id: {{ $slot }}
         verdantflare.io/gpu-scheduler-client: "true"
     spec:
-      serviceAccountName: world-stage-ue5
+      serviceAccountName: {{ $slot }}
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
@@ -67,13 +70,13 @@ spec:
               containerPort: 8080
           env:
             - name: VF_APP_ID
-              value: "world-stage-ue5"
+              value: "{{ $slot }}"
             - name: VF_APP_VERSION
               value: {{ .Chart.AppVersion | quote }}
             - name: INSTALLATION_ID
               value: {{ $st.installationId | default "" | quote }}
             - name: MCP_SERVICE_ENDPOINT
-              value: "http://world-stage-ue5-control.verdantflare-app.svc.cluster.local:8080/mcp"
+              value: "http://{{ $slot }}-control.verdantflare-app.svc.cluster.local:8080/mcp"
             - name: STATION_RUNTIME_URL
               value: {{ (dig "runtimeUrl" "http://station-runtime.verdantflare-station.svc.cluster.local:5056" (.Values.control | default dict)) | quote }}
             - name: GPU_SCHEDULER_URL
@@ -153,16 +156,18 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: world-stage-ue5-control
+  name: {{ $slot }}-control
   namespace: {{ .Release.Namespace }}
   labels:
-    app.kubernetes.io/name: world-stage-ue5-control
+    app.kubernetes.io/name: {{ $slot }}-control
     app.kubernetes.io/component: control-plane
 spec:
   selector:
-    app.kubernetes.io/name: world-stage-ue5-control
+    app.kubernetes.io/name: {{ $slot }}-control
     app.kubernetes.io/component: control-plane
   ports:
     - name: http
       port: 8080
       targetPort: http
+{{ end }}
+{{ end }}

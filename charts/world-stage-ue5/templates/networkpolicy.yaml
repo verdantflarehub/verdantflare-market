@@ -1,13 +1,16 @@
 {{- if (dig "enabled" true (.Values.networkPolicy | default dict)) }}
+{{ range $slot := ternary (list "world-stage-ue5" "world-stage-ue5-2") (list "world-stage-ue5") ($.Values.secondStage | default false) }}
+{{ with $ }}
+---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: world-stage-ue5-control-policy
+  name: {{ $slot }}-control-policy
   namespace: {{ .Release.Namespace }}
 spec:
   podSelector:
     matchLabels:
-      app.kubernetes.io/name: world-stage-ue5-control
+      app.kubernetes.io/name: {{ $slot }}-control
       app.kubernetes.io/component: control-plane
   policyTypes:
     - Ingress
@@ -51,7 +54,7 @@ spec:
     - to:
         - podSelector:
             matchLabels:
-              app.kubernetes.io/name: world-stage-ue5
+              app.kubernetes.io/name: {{ $slot }}
       ports:
         - protocol: TCP
           port: 8000
@@ -68,12 +71,12 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: world-stage-ue5
+  name: {{ $slot }}
   namespace: {{ .Release.Namespace }}
 spec:
   podSelector:
     matchLabels:
-      app.kubernetes.io/name: world-stage-ue5
+      app.kubernetes.io/name: {{ $slot }}
   policyTypes:
     - Ingress
     - Egress
@@ -84,7 +87,7 @@ spec:
               app.kubernetes.io/name: {{ (dig "clientName" "world-mcp-server" (.Values.networkPolicy | default dict)) }}
         - podSelector:
             matchLabels:
-              app.kubernetes.io/name: world-stage-ue5-control
+              app.kubernetes.io/name: {{ $slot }}-control
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: verdantflare-station
@@ -129,6 +132,8 @@ spec:
         - protocol: UDP
           port: 49160
           endPort: 49259
+{{ end }}
+{{ end }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -211,18 +216,21 @@ spec:
         - protocol: TCP
           port: 8000
 {{- if (dig "ciliumHostTurn" false (.Values.networkPolicy | default dict)) }}
+{{ range $slot := ternary (list "world-stage-ue5" "world-stage-ue5-2") (list "world-stage-ue5") ($.Values.secondStage | default false) }}
+{{ with $ }}
 ---
+
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: world-stage-ue5-host-turn
+  name: {{ $slot }}-host-turn
   namespace: {{ .Release.Namespace }}
   annotations:
-    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    station.verdantflare.com/app-id: {{ $slot | quote }}
 spec:
   endpointSelector:
     matchLabels:
-      app.kubernetes.io/name: world-stage-ue5
+      app.kubernetes.io/name: {{ $slot }}
   egress:
     - toEntities:
         - host
@@ -232,5 +240,7 @@ spec:
               protocol: UDP
             - port: {{ (dig "turnPort" 3478 (.Values.networkPolicy | default dict)) | quote }}
               protocol: TCP
+{{ end }}
+{{ end }}
 {{- end }}
 {{- end }}

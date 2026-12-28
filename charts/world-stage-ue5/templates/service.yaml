@@ -1,10 +1,13 @@
+{{ range $slot := ternary (list "world-stage-ue5" "world-stage-ue5-2") (list "world-stage-ue5") ($.Values.secondStage | default false) }}
+{{ with $ }}
+---
 apiVersion: v1
 kind: Service
 metadata:
-  name: world-stage-ue5
+  name: {{ $slot }}
   namespace: {{ .Release.Namespace }}
   annotations:
-    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    station.verdantflare.com/app-id: {{ $slot | quote }}
     {{- with .Values.station }}
     {{- with .stationId }}
     station.verdantflare.com/station-id: {{ . | quote }}
@@ -20,14 +23,16 @@ metadata:
     {{- end }}
     {{- end }}
   labels:
-    app.kubernetes.io/name: world-stage-ue5
+    app.kubernetes.io/name: {{ $slot }}
     app.kubernetes.io/part-of: verdantflare-world
 spec:
   type: ClusterIP
   selector:
-    app.kubernetes.io/name: world-stage-ue5
+    app.kubernetes.io/name: {{ $slot }}
   ports:
     - name: http
       port: 8000
       protocol: TCP
       targetPort: http
+{{ end }}
+{{ end }}
