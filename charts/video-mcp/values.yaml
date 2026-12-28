@@ -1,4 +1,7 @@
 appId: video-mcp
+googleBudgetDedicated: false
+grokBudgetDedicated: false
+googleFlowBudgetDedicated: false
 # Enable on the provider first, with a matching image and pre-provisioned
 # video-h3-artifact-bridge Secret containing separate bind and archive keys.
 h3Bridge:
@@ -20,7 +23,7 @@ channelDiscovery:
     - fal
     - grok
     - google
-appVersion: "0.18.40"
+appVersion: "0.18.42"
 namespace: verdantflare-app
 workloadName: video-mcp-server
 station:
@@ -30,8 +33,8 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: video-mcp-server-v0.18.40
-  digest: sha256:730cd1d635fcfb072cfc94f86d48bcd01a761fc552e75870df91957d4ef4a237
+  tag: video-mcp-server-v0.18.42
+  digest: sha256:360e48162988589a21ec4e2cc23c2aaae05d427e6454846e5050b4d18a0544ec
   pullPolicy: Always
 replicas: 1
 gpuTask:

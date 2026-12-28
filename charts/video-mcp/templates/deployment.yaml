@@ -63,6 +63,33 @@ spec:
       automountServiceAccountToken: false
       containers:
       - env:
+        {{- if .Values.googleBudgetDedicated }}
+        - name: GOOGLE_BUDGET_MODE
+          value: dedicated
+        - name: GOOGLE_VIDEO_BUDGET_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: google-video-budget
+              key: GOOGLE_VIDEO_BUDGET_TOKEN
+        {{- end }}
+        {{- if .Values.grokBudgetDedicated }}
+        - name: GROK_BUDGET_MODE
+          value: dedicated
+        - name: GROK_VIDEO_BUDGET_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: grok-video-budget
+              key: GROK_VIDEO_BUDGET_TOKEN
+        {{- end }}
+        {{- if .Values.googleFlowBudgetDedicated }}
+        - name: GOOGLE_FLOW_BUDGET_MODE
+          value: dedicated
+        - name: GOOGLE_FLOW_VIDEO_BUDGET_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: google-flow-video-budget
+              key: GOOGLE_FLOW_VIDEO_BUDGET_TOKEN
+        {{- end }}
         - name: MUSE_VIDEO_BUDGET_TOKEN
           valueFrom:
             secretKeyRef:
