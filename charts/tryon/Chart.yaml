@@ -2,10 +2,10 @@ apiVersion: v2
 name: tryon
 description: Persistent wardrobe try-on orchestration and Studio Dashboard.
 type: application
-version: 0.1.33
-appVersion: 0.1.33
+version: 0.1.34
+appVersion: 0.1.34
 annotations:
   verdantflare.com/app-id: tryon
   verdantflare.com/capabilities: '["tryon.create","tryon.get","tryon.list","tryon.retry","tryon.capabilities","tryon.delete_upload"]'
   verdantflare.com/models: '[]'
-  verdantflare.com/images: '[{"component":"app","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:tryon-v0.1.33@sha256:87af8d02957e67f6983c228a1f43edf2fb28f098863b035784b814729f1092dc"}]'
+  verdantflare.com/images: '[{"component":"app","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:tryon-v0.1.34@sha256:96bbd24fe101f1f56d6b31a2fcc817ea467d3da57970eae71f189f245caddf4f"}]'
