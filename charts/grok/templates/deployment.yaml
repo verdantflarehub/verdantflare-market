@@ -49,6 +49,18 @@ spec:
             secretKeyRef:
               key: {{ .Values.network.tokenKey | default "token" }}
               name: {{ .Values.network.existingSecretName | default "network-channel-grok-access" }}
+        - name: GROK_IMAGE_BUDGET_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: grok-image-budget
+              key: GROK_IMAGE_BUDGET_TOKEN
+              optional: true
+        - name: GROK_VIDEO_BUDGET_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: grok-video-budget
+              key: GROK_VIDEO_BUDGET_TOKEN
+              optional: true
         envFrom:
         - secretRef:
             name: grok-channel-auth
