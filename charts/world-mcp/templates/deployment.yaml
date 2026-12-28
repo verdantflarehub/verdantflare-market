@@ -83,6 +83,8 @@ spec:
             - name: WORLD_CAPTURE_URL
               value: {{ (dig "worldCaptureUrl" "" (.Values.services | default dict)) | quote }}
             {{- with .Values.stage.second }}
+            - name: WORLD_STAGE_GPU_UUIDS
+              value: {{ $.Values.stage.gpuUUIDs | default list | join "," | quote }}
             - name: WORLD_STAGE_UE5_2_CONTROL_URL
               value: {{ .controlUrl | quote }}
             - name: WORLD_STAGE_UE5_2_SUPERVISOR_URL

@@ -39,6 +39,8 @@ services:
 # its access token comes from the optional controlAccessSecret. When the URL or
 # secret is absent every stage tool and route fails closed with 503.
 stage:
+  # Supply the station GPU inventory when enabling the second runtime.
+  gpuUUIDs: []
   # Shared replay workspace volume: world-mcp publishes verified Cook inputs
   # into stage-cook-inputs/ (per revision) and stage-cook-base/ (fixed base).
   cookInputsClaim: world-reconstruct-tasks
