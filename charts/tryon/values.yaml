@@ -1,5 +1,5 @@
 appId: tryon
-appVersion: 0.1.30
+appVersion: 0.1.32
 workloadName: tryon-mcp-server
 station:
   stationId: ''
@@ -8,7 +8,8 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: tryon-v0.1.30
+  tag: tryon-v0.1.32
+  digest: sha256:7868be17900f0a8d3c6af0fbe8da5d521e1b13092217205ba4285a78061f01d3
   pullPolicy: Always
 imagePullSecrets: []
 replicas: 1
