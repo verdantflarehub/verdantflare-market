@@ -12,7 +12,7 @@
       "const": "muse"
     },
     "appVersion": {
-      "const": "0.1.11"
+      "const": "0.1.12"
     },
     "namespace": {
       "const": "verdantflare-app"
@@ -36,10 +36,10 @@
           "const": "registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app"
         },
         "tag": {
-          "const": "muse-v0.1.11"
+          "const": "muse-v0.1.12"
         },
         "digest": {
-          "const": "sha256:06ee9dbc7d1ad7e38b08adc129d7979693585f2bf635572834c8ec149a8daf82"
+          "const": "sha256:75486eb3853658e9951c415fb9239d4c79c7682b27bf3741287bb1487e52e03b"
         }
       }
     },
