@@ -49,6 +49,33 @@ spec:
       {{- end }}
       containers:
       - env:
+        {{- if .Values.googleBudgetDedicated }}
+        - name: GOOGLE_BUDGET_MODE
+          value: dedicated
+        - name: GOOGLE_IMAGE_BUDGET_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: google-image-budget
+              key: GOOGLE_IMAGE_BUDGET_TOKEN
+        {{- end }}
+        {{- if .Values.grokBudgetDedicated }}
+        - name: GROK_BUDGET_MODE
+          value: dedicated
+        - name: GROK_IMAGE_BUDGET_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: grok-image-budget
+              key: GROK_IMAGE_BUDGET_TOKEN
+        {{- end }}
+        {{- if .Values.googleFlowBudgetDedicated }}
+        - name: GOOGLE_FLOW_BUDGET_MODE
+          value: dedicated
+        - name: GOOGLE_FLOW_IMAGE_BUDGET_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: google-flow-image-budget
+              key: GOOGLE_FLOW_IMAGE_BUDGET_TOKEN
+        {{- end }}
         - name: MUSE_IMAGE_BUDGET_TOKEN
           valueFrom:
             secretKeyRef:
