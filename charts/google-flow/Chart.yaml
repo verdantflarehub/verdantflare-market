@@ -2,7 +2,7 @@ apiVersion: v2
 name: google-flow
 description: 管理 Google Flow 会员授权、节奏策略与登录桌面，为 Video 与 Image 提供会员渠道。
 type: application
-version: 0.1.12
+version: 0.1.13
 appVersion: "0.3.24"
 annotations:
   verdantflare.com/app-id: google-flow
