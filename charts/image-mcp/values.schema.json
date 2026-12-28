@@ -8,14 +8,14 @@
     "googleBudgetDedicated": {"type": "boolean"},
     "grokBudgetDedicated": {"type": "boolean"},
     "googleFlowBudgetDedicated": {"type": "boolean"},
-    "appVersion": {"const": "0.3.31"},
+    "appVersion": {"const": "0.3.32"},
     "image": {
       "type": "object",
       "required": ["repository", "tag", "digest", "pullPolicy"],
       "properties": {
         "repository": {"type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9./:_-]+$"},
-        "tag": {"const": "image-mcp-server-v0.3.31"},
-        "digest": {"const": "sha256:3448f26e625f888e60f69e32c83db8786d16f6639c29310726744a1937524e50"},
+        "tag": {"const": "image-mcp-server-v0.3.32"},
+        "digest": {"const": "sha256:dec8bac74c929ad3f4f4e91e7b57c189bbf7674dc61e62490058aa44cb2af6b7"},
         "pullPolicy": {"const": "Always"}
       }
     }
