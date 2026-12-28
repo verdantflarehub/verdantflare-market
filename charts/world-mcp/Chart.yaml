@@ -7,6 +7,6 @@ appVersion: 0.1.57
 annotations:
   verdantflare.com/app-id: world-mcp
   verdantflare.com/dependencies: '[{"appId":"project","versionRange":">=0.1.0"}]'
-  verdantflare.com/capabilities: '["world.reconstruct","world.job_status","world.job_cancel","world.job_result","world.publish","world.stage.open","world.stage.status","world.stage.control_light","world.stage.sequence_lights","world.stage.set_camera","world.stage.enhancer.set","world.stage.record_take","world.stage.close","world.stage.replay_render"]'
+  verdantflare.com/capabilities: '["world.reconstruct","world.job_status","world.job_cancel","world.job_result","world.publish","world.stage.open","world.stage.list","world.stage.status","world.stage.control_light","world.stage.sequence_lights","world.stage.set_camera","world.stage.enhancer.set","world.stage.record_take","world.stage.close","world.stage.replay_render"]'
   verdantflare.com/models: '[]'
   verdantflare.com/images: '[{"component":"app","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:world-mcp-v0.1.57"}]'

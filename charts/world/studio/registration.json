@@ -95,6 +95,13 @@
     },
     {
       "method": "POST",
+      "path": "/api/v1/world/stage/list",
+      "upstreamPath": "/api/v1/world/stage/list",
+      "maxBody": 262144,
+      "timeoutSeconds": 30
+    },
+    {
+      "method": "POST",
       "path": "/api/v1/world/stage/status",
       "upstreamPath": "/api/v1/world/stage/status",
       "maxBody": 262144,

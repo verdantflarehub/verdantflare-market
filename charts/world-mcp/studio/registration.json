@@ -18,6 +18,20 @@
   "rules": [
     {
       "method": "POST",
+      "path": "/api/v1/world/stage/list",
+      "upstreamPath": "/api/v1/world/stage/list",
+      "maxBody": 1048576,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/world/stage/close",
+      "upstreamPath": "/api/v1/world/stage/close",
+      "maxBody": 1048576,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
       "path": "/api/v1/world/reconstruct",
       "upstreamPath": "/api/v1/world/reconstruct",
       "maxBody": 1048576,
@@ -89,6 +103,7 @@
       "world.job_result",
       "world.publish",
       "world.stage.open",
+      "world.stage.list",
       "world.stage.status",
       "world.stage.control_light",
       "world.stage.sequence_lights",
