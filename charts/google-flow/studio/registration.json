@@ -1,0 +1,150 @@
+{
+  "appApiPolicyRef": "google-flow-management-v1",
+  "backend": {
+    "assetPath": "/internal/dashboard/",
+    "assetPrefix": "dashboard/",
+    "declarationPath": "/internal/dashboard-declaration",
+    "indexPath": "/internal/dashboard-index",
+    "origin": "http://google-flow-channel.verdantflare-app.svc.cluster.local:8001",
+    "tokenEnv": "STUDIO_APP_GOOGLE_FLOW_TOKEN"
+  },
+  "grants": [
+    "app.request",
+    "navigation.request",
+    "navigation.openApp"
+  ],
+  "rules": [
+    {
+      "maxBody": 0,
+      "method": "GET",
+      "path": "/overview",
+      "upstreamPath": "/overview"
+    },
+    {
+      "maxBody": 0,
+      "method": "GET",
+      "path": "/proxies",
+      "upstreamPath": "/proxies"
+    },
+    {
+      "maxBody": 0,
+      "method": "GET",
+      "path": "/accounts",
+      "upstreamPath": "/accounts"
+    },
+    {
+      "maxBody": 8192,
+      "method": "POST",
+      "path": "/accounts",
+      "upstreamPath": "/accounts"
+    },
+    {
+      "maxBody": 0,
+      "method": "GET",
+      "path": "/accounts/:account_id",
+      "upstreamPath": "/accounts/:account_id"
+    },
+    {
+      "maxBody": 8192,
+      "method": "PUT",
+      "path": "/accounts/:account_id",
+      "upstreamPath": "/accounts/:account_id"
+    },
+    {
+      "maxBody": 0,
+      "method": "DELETE",
+      "path": "/accounts/:account_id",
+      "upstreamPath": "/accounts/:account_id"
+    },
+    {
+      "maxBody": 0,
+      "method": "GET",
+      "path": "/accounts/:account_id/policy",
+      "upstreamPath": "/accounts/:account_id/policy"
+    },
+    {
+      "maxBody": 16384,
+      "method": "PUT",
+      "path": "/accounts/:account_id/policy",
+      "upstreamPath": "/accounts/:account_id/policy"
+    },
+    {
+      "maxBody": 4096,
+      "method": "POST",
+      "path": "/accounts/:account_id/policy/defaults",
+      "upstreamPath": "/accounts/:account_id/policy/defaults"
+    },
+    {
+      "maxBody": 4096,
+      "method": "POST",
+      "path": "/accounts/:account_id/action/:action",
+      "upstreamPath": "/accounts/:account_id/action/:action"
+    },
+    {
+      "maxBody": 4096,
+      "method": "POST",
+      "path": "/accounts/:account_id/desktop/login",
+      "upstreamPath": "/accounts/:account_id/desktop/login"
+    },
+    {
+      "maxBody": 4096,
+      "method": "POST",
+      "path": "/accounts/:account_id/desktop/check-auth",
+      "upstreamPath": "/accounts/:account_id/desktop/check-auth"
+    },
+    {
+      "maxBody": 0,
+      "method": "GET",
+      "path": "/policy",
+      "upstreamPath": "/policy"
+    },
+    {
+      "maxBody": 16384,
+      "method": "PUT",
+      "path": "/policy",
+      "upstreamPath": "/policy"
+    },
+    {
+      "maxBody": 4096,
+      "method": "POST",
+      "path": "/policy/defaults",
+      "upstreamPath": "/policy/defaults"
+    },
+    {
+      "maxBody": 4096,
+      "method": "POST",
+      "path": "/channel/:action",
+      "upstreamPath": "/channel/:action"
+    },
+    {
+      "maxBody": 0,
+      "method": "GET",
+      "path": "/calls",
+      "upstreamPath": "/calls"
+    },
+    {
+      "maxBody": 4096,
+      "method": "POST",
+      "path": "/calls/:value/reconcile",
+      "upstreamPath": "/calls/:value/reconcile"
+    },
+    {
+      "maxBody": 0,
+      "method": "GET",
+      "path": "/audit",
+      "upstreamPath": "/audit"
+    },
+    {
+      "maxBody": 0,
+      "method": "GET",
+      "path": "/desktop",
+      "upstreamPath": "/desktop"
+    },
+    {
+      "maxBody": 4096,
+      "method": "POST",
+      "path": "/desktop/:action",
+      "upstreamPath": "/desktop/:action"
+    }
+  ]
+}
