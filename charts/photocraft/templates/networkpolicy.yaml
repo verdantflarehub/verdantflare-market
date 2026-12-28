@@ -16,6 +16,15 @@ spec:
     - Ingress
     - Egress
   ingress:
+    {{- if .Values.operationSpec.enabled }}
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: image-mcp-server
+      ports:
+        - protocol: TCP
+          port: 8445
+    {{- end }}
     - from:
         - namespaceSelector:
             matchLabels:
