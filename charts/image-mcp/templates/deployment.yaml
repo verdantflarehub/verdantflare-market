@@ -168,6 +168,15 @@ spec:
             secretKeyRef:
               key: IMAGE_PROJECT_SERVICE_TOKEN
               name: image-channel-authority
+        {{- if .Values.photoCraftSpecEnabled }}
+        - name: IMAGE_PHOTOCRAFT_SPEC_URL
+          value: {{ printf "https://photocraft-control.%s.svc.cluster.local:8445" .Release.Namespace | quote }}
+        - name: IMAGE_PHOTOCRAFT_SPEC_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: image-photocraft-spec
+              key: token
+        {{- end }}
         - name: IMAGE_PROJECT_CA_PEM
           valueFrom:
             configMapKeyRef:

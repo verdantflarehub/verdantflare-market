@@ -1,5 +1,6 @@
 appId: image-mcp
-appVersion: "0.3.29"
+photoCraftSpecEnabled: false
+appVersion: "0.3.30"
 namespace: verdantflare-app
 workloadName: image-mcp-server
 serviceAccount:
@@ -16,8 +17,8 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: image-mcp-server-v0.3.29
-  digest: sha256:0f25c3d9fb7fc0f2cef59e56109dc5a8bee7b886c986056672b3b6a2c25326f7
+  tag: image-mcp-server-v0.3.30
+  digest: sha256:8374bf0ede4bf3fbe2c096d288c64ec1ece959c96f5672a3b2050aca9c16c622
   pullPolicy: Always
 replicas: 1
 # Enable only after TryOn internal TLS and the image-tryon-private Secret are ready.
