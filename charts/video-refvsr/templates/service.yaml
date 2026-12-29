@@ -6,7 +6,7 @@ metadata:
 spec:
   type: ClusterIP
   selector:
-    app.kubernetes.io/name: video-refvsr
+    app.kubernetes.io/name: video-refvsr-worker
   ports:
   - name: http
     port: 8000
