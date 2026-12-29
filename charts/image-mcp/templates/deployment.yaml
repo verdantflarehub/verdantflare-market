@@ -1,3 +1,6 @@
+{{- if and .Values.musePrivateTransport (or (not .Values.museAccountBinding) (ne .Release.Namespace "verdantflare-app")) }}
+{{- fail "Muse private transport requires the bound application namespace" }}
+{{- end }}
 {{- $tryon := eq (.Values.tryonPrivatePhotosEnabled | default false) true -}}
 apiVersion: apps/v1
 kind: Deployment
@@ -46,6 +49,9 @@ spec:
     spec:
       {{- if and .Values.serviceAccount .Values.serviceAccount.name }}
       serviceAccountName: {{ .Values.serviceAccount.name | quote }}
+      {{- end }}
+      {{- if .Values.musePrivateTransport }}
+      automountServiceAccountToken: false
       {{- end }}
       containers:
       - env:
@@ -97,6 +103,14 @@ spec:
             secretKeyRef:
               name: muse-installation-account
               key: MUSE_ACCOUNT
+        {{- end }}
+        {{- if .Values.musePrivateTransport }}
+        - name: MUSE_ORIGIN
+          value: "https://muse-channel.verdantflare-app.svc.cluster.local:8443"
+        - name: MUSE_ORDER_CA_FILE
+          value: "/etc/orders/ca.crt"
+        - name: MUSE_IMAGE_JOURNAL
+          value: "/data/projects/image/muse-journal.db"
         {{- end }}
         - name: MUSE_IMAGE_BUDGET_TOKEN
           valueFrom:
@@ -375,8 +389,92 @@ spec:
         terminationMessagePath: /dev/termination-log
         terminationMessagePolicy: File
         volumeMounts:
+        {{- if .Values.musePrivateTransport }}
+        - {name: order-ca, mountPath: /etc/orders, readOnly: true}
+        - {name: api-identity, mountPath: /var/run/secrets/kubernetes.io/serviceaccount, readOnly: true}
+        {{- end }}
         - mountPath: /data/projects
           name: projects
+      {{- if .Values.musePrivateTransport }}
+      {{- range $role, $port := dict "lookup" 8911 "input" 8912 "frame" 8913 }}
+      - name: muse-{{ $role }}
+        image: "{{ $.Values.image.repository }}:{{ $.Values.image.tag }}@{{ $.Values.image.digest }}"
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities: {drop: ["ALL"]}
+        resources:
+          requests: {cpu: 20m, memory: 64Mi}
+          limits: {cpu: 500m, memory: 384Mi}
+        command: ["python3", "-B", "-m", "muse_installation", "image", "{{ $role }}", "{{ $port }}"]
+        readinessProbe:
+          exec:
+            command: ["python3", "-B", "-c", "import socket; socket.create_connection(('127.0.0.1', {{ $port }}), 1).close()"]
+          timeoutSeconds: 3
+        env:
+          - name: MUSE_ORG
+            value: {{ $.Values.station.organizationId | quote }}
+          - name: MUSE_USER
+            valueFrom:
+              secretKeyRef: {name: muse-binding, key: MUSE_USER}
+          - name: MUSE_PROJECT
+            valueFrom:
+              secretKeyRef: {name: muse-binding, key: MUSE_PROJECT}
+          - name: MUSE_ACCOUNT
+            valueFrom:
+              secretKeyRef: {name: muse-installation-account, key: MUSE_ACCOUNT}
+          - name: MUSE_IMAGE_JOURNAL
+            value: "/data/projects/image/muse-journal.db"
+          - name: MUSE_IMAGE_{{ upper $role }}_TOKEN
+            valueFrom:
+              secretKeyRef: {name: "muse-image-{{ $role }}", key: "MUSE_IMAGE_{{ upper $role }}_TOKEN"}
+          - name: IMAGE_ARTIFACT_ROOT
+            value: "/data/projects/image"
+          - name: IMAGE_PROJECT_SERVICE_TOKEN
+            valueFrom:
+              secretKeyRef: {name: image-channel-authority, key: IMAGE_PROJECT_SERVICE_TOKEN}
+          - name: IMAGE_PROJECT_SERVICE_URL
+            value: {{ (dig "projectServiceUrl" (printf "https://app-project.%s.svc.cluster.local:8443" $.Release.Namespace) ($.Values.services | default dict)) | quote }}
+          - name: IMAGE_PROJECT_CA_PEM
+            valueFrom:
+              configMapKeyRef: {name: image-project-ca-v1, key: ca.crt}
+        volumeMounts:
+          - {name: projects, mountPath: /data/projects, readOnly: true}
+      {{- end }}
+      - name: muse-proxy
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}@{{ .Values.image.digest }}"
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities: {drop: ["ALL"]}
+        resources:
+          requests: {cpu: 20m, memory: 64Mi}
+          limits: {cpu: 500m, memory: 384Mi}
+        command: ["/usr/local/bin/muse-domain-proxy"]
+        ports: [{name: muse-tls, containerPort: 9443}]
+        readinessProbe:
+          tcpSocket: {port: muse-tls}
+        volumeMounts:
+          - {name: muse-domain-server, mountPath: /etc/private, readOnly: true}
+        env:
+          - name: MUSE_PROXY_DOMAIN
+            value: "image"
+          - name: MUSE_PROXY_PORT
+            value: "9443"
+          - name: MUSE_PROXY_CERT
+            value: "/etc/private/tls.crt"
+          - name: MUSE_PROXY_KEY
+            value: "/etc/private/tls.key"
+          - name: MUSE_PROXY_BIND
+            valueFrom:
+              fieldRef: {fieldPath: status.podIP}
+          - name: MUSE_PROXY_LOOKUP_PORT
+            value: "8911"
+          - name: MUSE_PROXY_INPUT_PORT
+            value: "8912"
+          - name: MUSE_PROXY_FRAME_PORT
+            value: "8913"
+      {{- end }}
       dnsPolicy: ClusterFirst
       nodeSelector:
         kubernetes.io/hostname: verdentflare-5090
@@ -385,6 +483,21 @@ spec:
       securityContext: {}
       terminationGracePeriodSeconds: 30
       volumes:
+      {{- if .Values.musePrivateTransport }}
+      - {name: order-ca, configMap: {name: muse-order-ca}}
+      - {name: muse-domain-server, secret: {secretName: muse-image-server}}
+      - name: api-identity
+        projected:
+          sources:
+            - serviceAccountToken: {path: token, expirationSeconds: 3600}
+            - configMap:
+                name: kube-root-ca.crt
+                items: [{key: ca.crt, path: ca.crt}]
+            - downwardAPI:
+                items:
+                  - path: namespace
+                    fieldRef: {fieldPath: metadata.namespace}
+      {{- end }}
       - name: projects
         persistentVolumeClaim:
           claimName: {{ .Values.storage.existingClaim | default "image-projects" }}

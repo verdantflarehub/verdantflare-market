@@ -24,6 +24,9 @@ metadata:
     app.kubernetes.io/part-of: verdantflare-image
 spec:
   ports:
+  {{- if .Values.musePrivateTransport }}
+  - {name: muse-tls, port: 9443, targetPort: muse-tls, protocol: TCP}
+  {{- end }}
   - name: http
     port: 8000
     protocol: TCP

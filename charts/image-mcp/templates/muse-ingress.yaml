@@ -1,0 +1,18 @@
+{{- if .Values.musePrivateTransport }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: image-mcp-muse-reader
+  namespace: {{ .Release.Namespace }}
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: image-mcp-server}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: muse-channel}
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: video-mcp-server}
+      ports: [{port: 9443, protocol: TCP}]
+{{- end }}
