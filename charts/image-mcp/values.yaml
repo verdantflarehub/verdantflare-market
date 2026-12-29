@@ -3,6 +3,7 @@ appId: image-mcp
 musePrivateTransport: false
 museImageCollection: false
 museImageCreation: false
+museImageOriginal: false
 museAccountBinding: false
 googleBudgetDedicated: false
 grokBudgetDedicated: false

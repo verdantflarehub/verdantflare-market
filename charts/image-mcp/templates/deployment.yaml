@@ -1,3 +1,6 @@
+{{- if and .Values.museImageOriginal (not .Values.museImageCreation) }}
+{{- fail "Muse project originals require image creation" }}
+{{- end }}
 {{- if and .Values.museImageCreation (not .Values.museImageCollection) }}
 {{- fail "Muse image creation requires collection in the same domain" }}
 {{- end }}
@@ -115,6 +118,13 @@ spec:
         {{- if .Values.museImageCreation }}
         - name: MUSE_IMAGE_CREATION
           value: "mcp"
+        {{- if .Values.museImageOriginal }}
+        {{- range $key := list "STUDIO_ENDPOINT" "PROJECT_REVISION" "REFERENCE_LIMIT" "IMPORT_TOKEN" }}
+        - name: MUSE_IMAGE_{{ $key }}
+          valueFrom:
+            secretKeyRef: {name: muse-image-import, key: "MUSE_IMAGE_{{ $key }}"}
+        {{- end }}
+        {{- end }}
         {{- end }}
         - name: MUSE_STATION
           value: {{ .Values.station.stationId | quote }}
@@ -416,7 +426,11 @@ spec:
         - mountPath: /data/projects
           name: projects
       {{- if .Values.musePrivateTransport }}
-      {{- range $role, $port := dict "lookup" 8911 "input" 8912 "frame" 8913 }}
+      {{- $roles := dict "lookup" 8911 "input" 8912 "frame" 8913 }}
+      {{- if .Values.museImageOriginal }}
+      {{- $_ := set $roles "original" 8914 }}
+      {{- end }}
+      {{- range $role, $port := $roles }}
       - name: muse-{{ $role }}
         image: "{{ $.Values.image.repository }}:{{ $.Values.image.tag }}@{{ $.Values.image.digest }}"
         securityContext:
@@ -445,6 +459,14 @@ spec:
               secretKeyRef: {name: muse-installation-account, key: MUSE_ACCOUNT}
           - name: MUSE_IMAGE_JOURNAL
             value: "/data/projects/image/muse-journal.db"
+          {{- if eq $role "original" }}
+          - name: MUSE_IMAGE_STUDIO_ENDPOINT
+            valueFrom:
+              secretKeyRef: {name: muse-image-import, key: MUSE_IMAGE_STUDIO_ENDPOINT}
+          - name: MUSE_IMAGE_STUDIO_TOKEN
+            valueFrom:
+              secretKeyRef: {name: muse-image-studio, key: MUSE_IMAGE_STUDIO_TOKEN}
+          {{- end }}
           - name: MUSE_IMAGE_{{ upper $role }}_TOKEN
             valueFrom:
               secretKeyRef: {name: "muse-image-{{ $role }}", key: "MUSE_IMAGE_{{ upper $role }}_TOKEN"}
@@ -496,6 +518,10 @@ spec:
           {{- end }}
           - name: MUSE_PROXY_INPUT_PORT
             value: "8912"
+          {{- if .Values.museImageOriginal }}
+          - name: MUSE_PROXY_ORIGINAL_PORT
+            value: "8914"
+          {{- end }}
           - name: MUSE_PROXY_FRAME_PORT
             value: "8913"
       {{- end }}
