@@ -5,7 +5,7 @@ metadata:
   namespace: {{ .Release.Namespace }}
   labels:
     app.kubernetes.io/name: video-refvsr
-    app.kubernetes.io/version: {{ .Values.appVersion | default "0.1.5" | quote }}
+    app.kubernetes.io/version: {{ .Values.appVersion | default .Chart.AppVersion | quote }}
     apps.verdantflare.com/managed: 'true'
     verdantflare.ai/appcenter-service: "false"
   annotations:
