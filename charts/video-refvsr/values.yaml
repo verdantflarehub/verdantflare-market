@@ -1,5 +1,5 @@
 appId: video-refvsr
-appVersion: "0.18.41"
+appVersion: "0.18.42"
 namespace: verdantflare-app
 replicas: 1
 global: {}

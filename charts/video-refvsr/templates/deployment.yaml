@@ -44,7 +44,7 @@ spec:
       terminationGracePeriodSeconds: 60
       initContainers:
         - name: code
-          image: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-mcp-server-v0.18.41@sha256:dfb1b53aad476f3c18b0ebc801e4ea03ec75255eb66f04cc74968c121ecc51d6
+          image: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-mcp-server-v0.18.42@sha256:360e48162988589a21ec4e2cc23c2aaae05d427e6454846e5050b4d18a0544ec
           command: ["cp", "-R", "/opt/refvsr/.", "/worker/"]
           securityContext: &limited
             allowPrivilegeEscalation: false
@@ -80,8 +80,8 @@ spec:
             - {name: HOME, value: /tmp}
             - {name: POD_UID, valueFrom: {fieldRef: {fieldPath: metadata.uid}}}
           resources:
-            limits: {nvidia.com/gpu: 1}
-            requests: {nvidia.com/gpu: 1}
+            limits: {nvidia.com/gpu: "1"}
+            requests: {nvidia.com/gpu: "1"}
           readinessProbe:
             tcpSocket: {port: 8000}
             periodSeconds: 5
