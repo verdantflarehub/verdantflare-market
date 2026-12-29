@@ -2,8 +2,8 @@ apiVersion: v2
 name: video-refvsr
 description: TaoMate-RefVSR reference-guided 2x super-resolution workspace for Video MCP
 type: application
-version: 0.1.5
-appVersion: "0.18.45"
+version: 0.1.6
+appVersion: "0.18.46"
 annotations:
   verdantflare.com/app-id: video-refvsr
   verdantflare.com/models: '["TaoMate-RefVSR"]'

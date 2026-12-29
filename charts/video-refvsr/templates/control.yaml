@@ -110,7 +110,9 @@ spec:
       volumes:
         - {name: workspace, emptyDir: {}}
         - name: bundle
-          configMap: {name: video-refvsr-dashboard}
+          projected:
+            sources:
+              - configMap: {name: video-refvsr-dashboard, optional: false}
         - name: operator
           projected:
             sources:
