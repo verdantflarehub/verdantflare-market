@@ -4,14 +4,14 @@
   "required": ["appId", "appVersion", "image"],
   "properties": {
     "appId": {"const": "music-mcp"},
-    "appVersion": {"const": "0.13.14"},
+    "appVersion": {"const": "0.13.15"},
     "image": {
       "type": "object",
       "required": ["repository", "tag", "digest", "pullPolicy"],
       "properties": {
         "repository": {"type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9./:_-]+$"},
-        "tag": {"const": "music-mcp-server-v0.13.14"},
-        "digest": {"const": "sha256:1d3aa6b1c31d1f88a6117d9d2e395e951af7e19ec600fab7d35ab74390405d81"},
+        "tag": {"const": "music-mcp-server-v0.13.15"},
+        "digest": {"const": "sha256:a597c5b10da25f155690083bcc353b004ea883db0ad9e1ab3ea04803163f54c1"},
         "pullPolicy": {"const": "Always"}
       }
     }
