@@ -1,10 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: video-refvsr
+  name: video-refvsr-worker
   namespace: {{ .Release.Namespace }}
   labels:
-    app.kubernetes.io/name: video-refvsr
+    app.kubernetes.io/name: video-refvsr-worker
     app.kubernetes.io/version: {{ .Values.appVersion | default .Chart.AppVersion | quote }}
     apps.verdantflare.com/managed: 'true'
     verdantflare.ai/appcenter-service: "false"
@@ -33,7 +33,7 @@ spec:
   progressDeadlineSeconds: 3600
   selector:
     matchLabels: &id001
-      app.kubernetes.io/name: video-refvsr
+      app.kubernetes.io/name: video-refvsr-worker
   template:
     metadata:
       labels:

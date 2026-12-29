@@ -3,7 +3,7 @@ kind: NetworkPolicy
 metadata: {name: video-refvsr-runtime, namespace: {{ .Release.Namespace }}}
 spec:
   podSelector:
-    matchLabels: {app.kubernetes.io/name: video-refvsr}
+    matchLabels: {app.kubernetes.io/name: video-refvsr-worker}
   policyTypes: [Ingress]
   ingress:
     - from:
