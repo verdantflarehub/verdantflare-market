@@ -1,5 +1,5 @@
 appId: project
-appVersion: "0.1.139"
+appVersion: "0.1.140"
 namespace: verdantflare-app
 workloadName: app-project
 station:
@@ -9,7 +9,7 @@ station:
   templateHash: ''
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: project-v0.1.139
+  tag: project-v0.1.140
   pullPolicy: Always
 replicas: 1
 services:
