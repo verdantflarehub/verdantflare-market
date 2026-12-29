@@ -30,6 +30,19 @@ spec:
               app: openclash
       ports:
         - {protocol: TCP, port: 1082}
+    {{- if .Values.musePrivateTransport }}
+    - to:
+        - podSelector:
+            matchExpressions:
+              - {key: app.kubernetes.io/name, operator: In, values: [image-mcp-server, video-mcp-server]}
+      ports: [{protocol: TCP, port: 9443}]
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: verdantflare-station}
+          podSelector:
+            matchLabels: {app.kubernetes.io/name: etcd, etcd.verdantflare.com/member: persistent}
+      ports: [{protocol: TCP, port: 2379}]
+    {{- end }}
   ingress:
     - from:
         - podSelector:
@@ -38,6 +51,9 @@ spec:
                 operator: In
                 values: [image-mcp-server, video-mcp-server]
       ports:
+        {{- if .Values.musePrivateTransport }}
+        - {protocol: TCP, port: 8443}
+        {{- end }}
         - {protocol: TCP, port: 8000}
     - from:
         - namespaceSelector:

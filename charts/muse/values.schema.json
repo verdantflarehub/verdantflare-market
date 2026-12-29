@@ -8,6 +8,7 @@
     "station"
   ],
   "properties": {
+    "musePrivateTransport": {"type": "boolean"},
     "museAccountBinding": {"type": "boolean"},
     "appId": {
       "const": "muse"

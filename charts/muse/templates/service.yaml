@@ -11,5 +11,8 @@ spec:
     app.kubernetes.io/name: muse-channel
   ports:
     - {name: execution, port: 8000, targetPort: execution}
+    {{- if .Values.musePrivateTransport }}
+    - {name: orders, port: 8443, targetPort: orders}
+    {{- end }}
     - {name: management, port: 8001, targetPort: management}
     - {name: desktop, port: 48083, targetPort: desktop}

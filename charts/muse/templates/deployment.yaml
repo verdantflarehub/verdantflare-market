@@ -1,3 +1,6 @@
+{{- if and .Values.musePrivateTransport (or (not .Values.museAccountBinding) (ne .Release.Namespace "verdantflare-app")) }}
+{{- fail "Muse private transport requires the bound application namespace" }}
+{{- end }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -55,8 +58,48 @@ spec:
             capabilities: {drop: ["ALL"]}
           ports:
             - {name: execution, containerPort: 8000}
+            {{- if .Values.musePrivateTransport }}
+            - {name: orders, containerPort: 8443}
+            {{- end }}
             - {name: management, containerPort: 8001}
           env:
+            {{- if .Values.musePrivateTransport }}
+            - name: MUSE_DOMAIN_CA_FILE
+              value: "/etc/muse-domain/ca.crt"
+            - name: MUSE_ORDER_TLS_PORT
+              value: "8443"
+            - name: MUSE_ORDER_TLS_CERT
+              value: "/etc/orders/tls.crt"
+            - name: MUSE_ORDER_TLS_KEY
+              value: "/etc/orders/tls.key"
+            - name: MUSE_IMAGE_LOOKUP_ORIGIN
+              value: "https://image-mcp-server.verdantflare-app.svc.cluster.local:9443"
+            - name: MUSE_IMAGE_LOOKUP_TOKEN
+              valueFrom:
+                secretKeyRef: {name: muse-image-lookup, key: MUSE_IMAGE_LOOKUP_TOKEN}
+            - name: MUSE_VIDEO_LOOKUP_ORIGIN
+              value: "https://video-mcp-server.verdantflare-app.svc.cluster.local:9443"
+            - name: MUSE_VIDEO_LOOKUP_TOKEN
+              valueFrom:
+                secretKeyRef: {name: muse-video-lookup, key: MUSE_VIDEO_LOOKUP_TOKEN}
+            - name: MUSE_IMAGE_FRAME_ORIGIN
+              value: "https://image-mcp-server.verdantflare-app.svc.cluster.local:9443"
+            - name: MUSE_IMAGE_FRAME_TOKEN
+              valueFrom:
+                secretKeyRef: {name: muse-image-frame, key: MUSE_IMAGE_FRAME_TOKEN}
+            - name: CHANNEL_DISCOVERY_SCOPE_ID
+              valueFrom:
+                secretKeyRef: {name: muse-directory-reader, key: CHANNEL_DISCOVERY_SCOPE_ID}
+            - name: CHANNEL_DISCOVERY_ETCD_URL
+              valueFrom:
+                secretKeyRef: {name: muse-directory-reader, key: CHANNEL_DISCOVERY_ETCD_URL}
+            - name: ETCD_USERNAME
+              valueFrom:
+                secretKeyRef: {name: muse-directory-reader, key: ETCD_USERNAME}
+            - name: ETCD_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: muse-directory-reader, key: ETCD_PASSWORD}
+            {{- end }}
             - {name: MUSE_MODE, value: managed}
             - {name: MUSE_DESKTOP, value: enabled}
             - {name: MUSE_BIND, value: "0.0.0.0"}
@@ -98,12 +141,30 @@ spec:
             timeoutSeconds: 3
           volumeMounts:
             - {name: ledger, mountPath: /data}
+            {{- if .Values.musePrivateTransport }}
+            - {name: domain-ca, mountPath: /etc/muse-domain, readOnly: true}
+            - {name: orders-tls, mountPath: /etc/orders, readOnly: true}
+            {{- end }}
             - {name: channel, mountPath: /etc/muse, readOnly: true}
             - {name: control, mountPath: /run/muse}
         - name: browser
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}@{{ .Values.image.digest }}"
           command: ["/opt/browser/bin/python", "-I", "-B", "/opt/muse_desktop.py"]
           env:
+            {{- if .Values.musePrivateTransport }}
+            - name: MUSE_DOMAIN_CA_FILE
+              value: "/etc/muse-domain/ca.crt"
+            - name: MUSE_IMAGE_INPUT_ORIGIN
+              value: "https://image-mcp-server.verdantflare-app.svc.cluster.local:9443"
+            - name: MUSE_IMAGE_INPUT_TOKEN
+              valueFrom:
+                secretKeyRef: {name: muse-image-input, key: MUSE_IMAGE_INPUT_TOKEN}
+            - name: MUSE_VIDEO_INPUT_ORIGIN
+              value: "https://video-mcp-server.verdantflare-app.svc.cluster.local:9443"
+            - name: MUSE_VIDEO_INPUT_TOKEN
+              valueFrom:
+                secretKeyRef: {name: muse-video-input, key: MUSE_VIDEO_INPUT_TOKEN}
+            {{- end }}
             - {name: HOME, value: /tmp}
             - {name: DISPLAY, value: ":1"}
             {{- if .Values.museAccountBinding }}
@@ -139,6 +200,9 @@ spec:
             limits: {cpu: "2", memory: 2Gi}
           volumeMounts:
             - {name: control, mountPath: /run/muse}
+            {{- if .Values.musePrivateTransport }}
+            - {name: domain-ca, mountPath: /etc/muse-domain, readOnly: true}
+            {{- end }}
             - {name: ledger, mountPath: /profiles, subPath: browser}
             - {name: temp, mountPath: /tmp}
             - {name: shm, mountPath: /dev/shm}
@@ -147,6 +211,10 @@ spec:
               command: ["/usr/bin/test", "-S", "/run/muse/control.sock"]
             timeoutSeconds: 3
       volumes:
+        {{- if .Values.musePrivateTransport }}
+        - {name: orders-tls, secret: {secretName: muse-order-server}}
+        - {name: domain-ca, configMap: {name: muse-domain-ca}}
+        {{- end }}
         - name: control
           emptyDir: {medium: Memory, sizeLimit: 8Mi}
         - name: temp
