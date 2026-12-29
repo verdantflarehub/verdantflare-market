@@ -1,0 +1,99 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: video-refvsr
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: video-refvsr
+    app.kubernetes.io/version: {{ .Values.appVersion | default "0.1.5" | quote }}
+    apps.verdantflare.com/managed: 'true'
+    verdantflare.ai/appcenter-service: "false"
+  annotations:
+    verdantflare.ai/appcenter-service: "false"
+    station.verdantflare.com/app-id: {{ .Values.appId | default .Chart.Name | quote }}
+    {{- $st := ((.Values.global).station | default .Values.station) }}
+    {{- if $st }}
+    {{- if $st.stationId }}
+    station.verdantflare.com/station-id: {{ $st.stationId | quote }}
+    {{- end }}
+    {{- if $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ $st.organizationId | quote }}
+    {{- end }}
+    {{- if $st.installationId }}
+    station.verdantflare.com/installation-id: {{ $st.installationId | quote }}
+    {{- end }}
+    {{- if $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ $st.templateHash | quote }}
+    {{- end }}
+    {{- end }}
+spec:
+  replicas: {{ .Values.replicas }}
+  strategy:
+    type: Recreate
+  progressDeadlineSeconds: 3600
+  selector:
+    matchLabels: &id001
+      app.kubernetes.io/name: video-refvsr
+  template:
+    metadata:
+      labels:
+        <<: *id001
+        app: video-refvsr
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+      initContainers:
+        - name: code
+          image: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-mcp-server-v0.18.41@sha256:dfb1b53aad476f3c18b0ebc801e4ea03ec75255eb66f04cc74968c121ecc51d6
+          command: ["cp", "-R", "/opt/refvsr/.", "/worker/"]
+          securityContext: &limited
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: code, mountPath: /worker}
+      containers:
+        - name: runtime
+          image: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-minimax-h3-fasth3-v0.1.5
+          imagePullPolicy: IfNotPresent
+          # Station NodeGPU resolves pod-<uid>-<container> via CRI. No Pod API credentials.
+          command: [python3, -B, -c]
+          args:
+            - |
+              import os, uuid, uvicorn
+              from refvsr_worker import main
+              uid = uuid.UUID(os.environ["POD_UID"])
+              if not uid.int:
+                  raise RuntimeError("missing_pod_identity")
+              main.identify = lambda: f"pod-{uid}-runtime"
+              uvicorn.run(main.app, host="0.0.0.0", port=8000, access_log=False)
+          ports:
+            - {name: http, containerPort: 8000}
+          workingDir: /worker
+          securityContext: *limited
+          env:
+            - name: VIDEO_SR_RUNTIME_TOKEN
+              valueFrom: {secretKeyRef: {name: video-refvsr-runtime, key: token}}
+            - {name: VIDEO_GPU_GRANT_POLICY, value: enforce}
+            - {name: VIDEO_PROCESSING_ROOT, value: /state}
+            - {name: VIDEO_ARTIFACT_ROOT, value: /source}
+            - {name: HOME, value: /tmp}
+            - {name: POD_UID, valueFrom: {fieldRef: {fieldPath: metadata.uid}}}
+          resources:
+            limits: {nvidia.com/gpu: 1}
+            requests: {nvidia.com/gpu: 1}
+          readinessProbe:
+            tcpSocket: {port: 8000}
+            periodSeconds: 5
+          volumeMounts:
+            - {name: code, mountPath: /worker, readOnly: true}
+            - {name: projects, mountPath: /source/artifacts, subPath: video/artifacts, readOnly: true}
+            - {name: projects, mountPath: /state, subPath: video/refvsr}
+            - {name: projects, mountPath: /opt/models/refvsr-12253298-af560946, subPath: video/.tmp/refvsr-12253298-af560946, readOnly: true}
+            - {name: models, mountPath: /models, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: code, emptyDir: {}}
+        - {name: tmp, emptyDir: {sizeLimit: 35Gi}}
+        - {name: projects, persistentVolumeClaim: {claimName: {{ .Values.storage.projectsClaim | quote }}}}
+        - {name: models, persistentVolumeClaim: {claimName: {{ .Values.storage.modelsClaim | quote }}, readOnly: true}}

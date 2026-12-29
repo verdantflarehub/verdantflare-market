@@ -1,0 +1,9 @@
+appId: video-refvsr
+appVersion: "0.1.5"
+replicas: 1
+global: {}
+station: {}
+storage:
+  create: false
+  projectsClaim: video-projects
+  modelsClaim: models-minimax-h3
