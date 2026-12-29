@@ -122,7 +122,12 @@ spec:
         {{- range $key := list "STUDIO_ENDPOINT" "PROJECT_REVISION" "REFERENCE_LIMIT" "IMPORT_TOKEN" }}
         - name: MUSE_IMAGE_{{ $key }}
           valueFrom:
-            secretKeyRef: {name: muse-image-import, key: "MUSE_IMAGE_{{ $key }}"}
+            secretKeyRef:
+              name: muse-image-import
+              key: "MUSE_IMAGE_{{ $key }}"
+              {{- if eq $key "REFERENCE_LIMIT" }}
+              optional: true
+              {{- end }}
         {{- end }}
         {{- end }}
         {{- end }}
