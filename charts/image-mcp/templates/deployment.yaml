@@ -76,6 +76,28 @@ spec:
               name: google-flow-image-budget
               key: GOOGLE_FLOW_IMAGE_BUDGET_TOKEN
         {{- end }}
+        {{- if .Values.museAccountBinding }}
+        {{- if not (and .Values.station.stationId .Values.station.organizationId) }}
+        {{- fail "Muse account requires station and organization" }}
+        {{- end }}
+        - name: MUSE_ORG
+          value: {{ .Values.station.organizationId | quote }}
+        - name: MUSE_USER
+          valueFrom:
+            secretKeyRef:
+              name: muse-binding
+              key: MUSE_USER
+        - name: MUSE_PROJECT
+          valueFrom:
+            secretKeyRef:
+              name: muse-binding
+              key: MUSE_PROJECT
+        - name: MUSE_ACCOUNT
+          valueFrom:
+            secretKeyRef:
+              name: muse-installation-account
+              key: MUSE_ACCOUNT
+        {{- end }}
         - name: MUSE_IMAGE_BUDGET_TOKEN
           valueFrom:
             secretKeyRef:
