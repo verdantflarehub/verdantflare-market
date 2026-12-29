@@ -2,7 +2,7 @@ apiVersion: v2
 name: muse
 description: Muse read-only personal media workbench
 type: application
-version: 0.1.15
+version: 0.1.16
 appVersion: "0.1.13"
 annotations:
   verdantflare.com/app-id: muse

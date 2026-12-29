@@ -9,6 +9,8 @@
   ],
   "properties": {
     "musePrivateTransport": {"type": "boolean"},
+    "museImageCollection": {"type": "boolean"},
+    "museVideoCollection": {"type": "boolean"},
     "museAccountBinding": {"type": "boolean"},
     "appId": {
       "const": "muse"

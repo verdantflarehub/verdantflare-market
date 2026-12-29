@@ -1,3 +1,6 @@
+{{- if and (or .Values.museImageCollection .Values.museVideoCollection) (not .Values.musePrivateTransport) }}
+{{- fail "Muse collection requires private transport" }}
+{{- end }}
 {{- if and .Values.musePrivateTransport (or (not .Values.museAccountBinding) (ne .Release.Namespace "verdantflare-app")) }}
 {{- fail "Muse private transport requires the bound application namespace" }}
 {{- end }}
@@ -72,6 +75,15 @@ spec:
               value: "/etc/orders/tls.crt"
             - name: MUSE_ORDER_TLS_KEY
               value: "/etc/orders/tls.key"
+            {{- range $domain, $enabled := dict "image" .Values.museImageCollection "video" .Values.museVideoCollection }}
+            {{- if $enabled }}
+            - name: MUSE_{{ upper $domain }}_COLLECT_ORIGIN
+              value: "https://{{ $domain }}-mcp-server.verdantflare-app.svc.cluster.local:9443"
+            - name: MUSE_{{ upper $domain }}_COLLECT_TOKEN
+              valueFrom:
+                secretKeyRef: {name: "muse-{{ $domain }}-collect", key: "MUSE_{{ upper $domain }}_COLLECT_TOKEN"}
+            {{- end }}
+            {{- end }}
             - name: MUSE_IMAGE_LOOKUP_ORIGIN
               value: "https://image-mcp-server.verdantflare-app.svc.cluster.local:9443"
             - name: MUSE_IMAGE_LOOKUP_TOKEN
