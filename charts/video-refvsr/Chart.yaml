@@ -1,0 +1,11 @@
+apiVersion: v2
+name: video-refvsr
+description: TaoMate-RefVSR reference-guided 2x super-resolution worker for Video MCP
+type: application
+version: 0.1.0
+appVersion: "0.1.5"
+annotations:
+  verdantflare.com/app-id: video-refvsr
+  verdantflare.com/models: '["TaoMate-RefVSR"]'
+  verdantflare.com/capabilities: '["video.sr"]'
+  verdantflare.com/images: '[{"component":"runtime","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-minimax-h3-fasth3-v0.1.5"},{"component":"code","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-mcp-server-v0.18.41@sha256:dfb1b53aad476f3c18b0ebc801e4ea03ec75255eb66f04cc74968c121ecc51d6"}]'
