@@ -116,6 +116,9 @@ spec:
           valueFrom:
             secretKeyRef: {name: video-h3-artifact-bridge, key: archive}
         {{- end }}
+        - name: REFVSR_SUBMIT_TOKEN
+          valueFrom:
+            secretKeyRef: {name: video-refvsr-video-mcp-bridge, key: submit, optional: true}
         - name: TELA_SUBMIT_TOKEN
           valueFrom:
             secretKeyRef: {name: tela-video-mcp-bridge, key: submit, optional: true}
