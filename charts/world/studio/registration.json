@@ -60,6 +60,13 @@
     },
     {
       "method": "POST",
+      "path": "/api/v1/world/budget",
+      "upstreamPath": "/api/v1/world/budget",
+      "maxBody": 131072,
+      "timeoutSeconds": 60
+    },
+    {
+      "method": "POST",
       "path": "/api/v1/world/analyze",
       "upstreamPath": "/api/v1/world/analyze",
       "maxBody": 131072,
