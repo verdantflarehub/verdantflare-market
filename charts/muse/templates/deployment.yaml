@@ -1,6 +1,9 @@
 {{- if and .Values.museVideoCreation (not .Values.museVideoCollection) }}
 {{- fail "Muse video creation requires collection in the same domain" }}
 {{- end }}
+{{- if and .Values.museImageOriginal (not .Values.museImageCreation) }}
+{{- fail "Muse project originals require image creation" }}
+{{- end }}
 {{- if and .Values.museImageCreation (not .Values.museImageCollection) }}
 {{- fail "Muse image creation requires collection in the same domain" }}
 {{- end }}
@@ -104,6 +107,13 @@ spec:
             - name: MUSE_VIDEO_LOOKUP_TOKEN
               valueFrom:
                 secretKeyRef: {name: muse-video-lookup, key: MUSE_VIDEO_LOOKUP_TOKEN}
+            {{- if .Values.museImageOriginal }}
+            - name: MUSE_IMAGE_ORIGINAL_ORIGIN
+              value: "https://image-mcp-server.verdantflare-app.svc.cluster.local:9443"
+            - name: MUSE_IMAGE_ORIGINAL_TOKEN
+              valueFrom:
+                secretKeyRef: {name: muse-image-original, key: MUSE_IMAGE_ORIGINAL_TOKEN}
+            {{- end }}
             - name: MUSE_IMAGE_FRAME_ORIGIN
               value: "https://image-mcp-server.verdantflare-app.svc.cluster.local:9443"
             - name: MUSE_IMAGE_FRAME_TOKEN

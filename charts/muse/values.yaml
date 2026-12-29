@@ -3,6 +3,7 @@ appId: muse
 musePrivateTransport: false
 museImageCollection: false
 museImageCreation: false
+museImageOriginal: false
 museVideoCollection: false
 museVideoCreation: false
 museAccountBinding: false
