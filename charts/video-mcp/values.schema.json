@@ -4,6 +4,7 @@
   "required": ["appId", "appVersion", "image"],
   "properties": {
     "musePrivateTransport": {"type": "boolean"},
+    "museVideoCollection": {"type": "boolean"},
     "museAccountBinding": {"type": "boolean"},
     "appId": {"const": "video-mcp"},
     "googleBudgetDedicated": {"type": "boolean"},

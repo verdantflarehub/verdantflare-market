@@ -1,3 +1,6 @@
+{{- if and .Values.museVideoCollection (not .Values.musePrivateTransport) }}
+{{- fail "Muse collection requires private transport" }}
+{{- end }}
 {{- if and .Values.musePrivateTransport (or (not .Values.museAccountBinding) (ne .Release.Namespace "verdantflare-app")) }}
 {{- fail "Muse private transport requires the bound application namespace" }}
 {{- end }}
@@ -116,6 +119,16 @@ spec:
               key: MUSE_ACCOUNT
         {{- end }}
         {{- if .Values.musePrivateTransport }}
+        {{- if .Values.museVideoCollection }}
+        - name: MUSE_STATION
+          value: {{ .Values.station.stationId | quote }}
+        - name: MUSE_VIDEO_TOKEN
+          valueFrom:
+            secretKeyRef: {name: muse-binding, key: MUSE_VIDEO_TOKEN}
+        - name: MUSE_VIDEO_COLLECT_TOKEN
+          valueFrom:
+            secretKeyRef: {name: muse-video-collect, key: MUSE_VIDEO_COLLECT_TOKEN}
+        {{- end }}
         - name: MUSE_ORIGIN
           value: "https://muse-channel.verdantflare-app.svc.cluster.local:8443"
         - name: MUSE_ORDER_CA_FILE
@@ -617,6 +630,10 @@ spec:
               fieldRef: {fieldPath: status.podIP}
           - name: MUSE_PROXY_LOOKUP_PORT
             value: "8911"
+          {{- if .Values.museVideoCollection }}
+          - name: MUSE_PROXY_COLLECT_PORT
+            value: "8000"
+          {{- end }}
           - name: MUSE_PROXY_INPUT_PORT
             value: "8912"
       {{- end }}
