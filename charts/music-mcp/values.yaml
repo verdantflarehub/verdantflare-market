@@ -1,5 +1,5 @@
 appId: music-mcp
-appVersion: 0.13.13
+appVersion: 0.13.14
 namespace: verdantflare-app
 workloadName: music-mcp-server
 station:
@@ -9,8 +9,8 @@ station:
   templateHash: ""
 image:
   repository: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app
-  tag: music-mcp-server-v0.13.13
-  digest: sha256:b9fcd36181418a9447dfd73c1c7c1ae1e3515f1dca13337cc12f63c570f40941
+  tag: music-mcp-server-v0.13.14
+  digest: sha256:1d3aa6b1c31d1f88a6117d9d2e395e951af7e19ec600fab7d35ab74390405d81
   pullPolicy: Always
 replicas: 1
 operators:
