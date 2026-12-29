@@ -1,4 +1,6 @@
 appId: video-mcp
+# Enable only after verified account handoff and compatible host installation.
+museAccountBinding: false
 googleBudgetDedicated: false
 grokBudgetDedicated: false
 googleFlowBudgetDedicated: false
