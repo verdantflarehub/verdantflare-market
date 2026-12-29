@@ -4,14 +4,14 @@
   "required": ["appId", "appVersion", "image"],
   "properties": {
     "appId": {"const": "speech-mcp"},
-    "appVersion": {"const": "0.2.30"},
+    "appVersion": {"const": "0.2.31"},
     "image": {
       "type": "object",
       "required": ["repository", "tag", "digest", "pullPolicy"],
       "properties": {
         "repository": {"type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9./:_-]+$"},
-        "tag": {"const": "speech-mcp-server-v0.2.30"},
-        "digest": {"const": "sha256:3f343d4ef9e81ce05438caeb4ae4f3d004de427b40171725e8bde8a4beb44147"},
+        "tag": {"const": "speech-mcp-server-v0.2.31"},
+        "digest": {"const": "sha256:c48df36d1423bd83c2cff0af36974cabb1cde1afdd5628604bf4f7f876a2b427"},
         "pullPolicy": {"const": "Always"}
       }
     }
