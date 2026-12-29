@@ -1,3 +1,6 @@
+{{- if and .Values.museImageCollection (not .Values.musePrivateTransport) }}
+{{- fail "Muse collection requires private transport" }}
+{{- end }}
 {{- if and .Values.musePrivateTransport (or (not .Values.museAccountBinding) (ne .Release.Namespace "verdantflare-app")) }}
 {{- fail "Muse private transport requires the bound application namespace" }}
 {{- end }}
@@ -105,6 +108,16 @@ spec:
               key: MUSE_ACCOUNT
         {{- end }}
         {{- if .Values.musePrivateTransport }}
+        {{- if .Values.museImageCollection }}
+        - name: MUSE_STATION
+          value: {{ .Values.station.stationId | quote }}
+        - name: MUSE_IMAGE_TOKEN
+          valueFrom:
+            secretKeyRef: {name: muse-binding, key: MUSE_IMAGE_TOKEN}
+        - name: MUSE_IMAGE_COLLECT_TOKEN
+          valueFrom:
+            secretKeyRef: {name: muse-image-collect, key: MUSE_IMAGE_COLLECT_TOKEN}
+        {{- end }}
         - name: MUSE_ORIGIN
           value: "https://muse-channel.verdantflare-app.svc.cluster.local:8443"
         - name: MUSE_ORDER_CA_FILE
@@ -335,7 +348,7 @@ spec:
             secretKeyRef:
               key: IMAGE_ARTIFACT_SERVICE_TOKEN
               name: {{ (dig "artifactSecretName" "image-artifact-client" (.Values.services | default dict)) | quote }}
-              optional: {{ not $tryon }}
+              optional: {{ not (or $tryon .Values.museImageCollection) }}
         {{- if $tryon }}
         - name: IMAGE_TRYON_URL
           value: {{ printf "https://tryon-mcp-server.%s.svc.cluster.local:8443" .Release.Namespace | quote }}
@@ -470,6 +483,10 @@ spec:
               fieldRef: {fieldPath: status.podIP}
           - name: MUSE_PROXY_LOOKUP_PORT
             value: "8911"
+          {{- if .Values.museImageCollection }}
+          - name: MUSE_PROXY_COLLECT_PORT
+            value: "8000"
+          {{- end }}
           - name: MUSE_PROXY_INPUT_PORT
             value: "8912"
           - name: MUSE_PROXY_FRAME_PORT

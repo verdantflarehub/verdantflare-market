@@ -4,6 +4,7 @@
   "required": ["appId", "appVersion", "image"],
   "properties": {
     "musePrivateTransport": {"type": "boolean"},
+    "museImageCollection": {"type": "boolean"},
     "museAccountBinding": {"type": "boolean"},
     "appId": {"const": "image-mcp"},
     "photoCraftSpecEnabled": {"type": "boolean"},
