@@ -1,0 +1,135 @@
+{{- $st := (.Values.global | default dict).station | default .Values.station | default dict }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: video-refvsr-control
+  namespace: {{ .Release.Namespace }}
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: video-refvsr-control
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: video-refvsr-control
+    app.kubernetes.io/component: control-plane
+    app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
+    apps.verdantflare.com/managed: "true"
+    verdantflare.ai/appcenter-service: "true"
+  annotations:
+    verdantflare.ai/appcenter-service: "true"
+    apps.verdantflare.com/display-name: TaoMate-RefVSR
+    station.verdantflare.com/app-id: video-refvsr
+    {{- with $st.stationId }}
+    station.verdantflare.com/station-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.organizationId }}
+    station.verdantflare.com/organization-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.installationId }}
+    station.verdantflare.com/installation-id: {{ . | quote }}
+    {{- end }}
+    {{- with $st.templateHash }}
+    station.verdantflare.com/template-hash: {{ . | quote }}
+    {{- end }}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app.kubernetes.io/name: video-refvsr-control}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: video-refvsr-control
+        app.kubernetes.io/component: control-plane
+    spec:
+      serviceAccountName: video-refvsr-control
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: control
+          image: registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:video-mcp-server-v0.18.44@sha256:63e43a9f541bf9e74e0a454fe438865e73bab3cf0f899033e156efd77a5f0cdf
+          command: ["python3", "-B", "-m", "uvicorn", "app.refvsr_control:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          ports:
+            - {name: http, containerPort: 8080}
+          env:
+            - name: STUDIO_APP_VIDEO_REFVSR_TOKEN
+              valueFrom: {secretKeyRef: {name: video-refvsr-studio-access, key: token}}
+            - name: REFVSR_SUBMIT_TOKEN
+              valueFrom: {secretKeyRef: {name: video-refvsr-video-mcp-bridge, key: submit}}
+            - name: ORGANIZATION_ID
+              value: {{ $st.organizationId | default "" | quote }}
+            - name: STATION_ID
+              value: {{ $st.stationId | default "" | quote }}
+            - name: INSTALLATION_ID
+              value: {{ $st.installationId | default "" | quote }}
+          readinessProbe:
+            httpGet: {port: http, path: /health}
+          resources:
+            requests: {cpu: 25m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          volumeMounts:
+            - {name: operator, mountPath: /run/operator, readOnly: true}
+      volumes:
+        - name: operator
+          projected:
+            sources:
+              - serviceAccountToken:
+                  audience: verdantflare-operator-engine
+                  expirationSeconds: 3600
+                  path: token
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: video-refvsr-control
+  namespace: {{ .Release.Namespace }}
+spec:
+  selector: {app.kubernetes.io/name: video-refvsr-control}
+  ports:
+    - {port: 8080, name: http, targetPort: http}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: video-refvsr-control, namespace: {{ .Release.Namespace }}}
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: video-refvsr-control}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: verdantflare-station}}
+          podSelector: {matchLabels: {app.kubernetes.io/name: verdantflare-studio}}
+      ports: [{protocol: TCP, port: 8080}]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+      ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: verdantflare-station}}
+          podSelector: {matchLabels: {app.kubernetes.io/name: station-runtime}}
+      ports: [{protocol: TCP, port: 5056}]
+    - to:
+        - podSelector: {matchLabels: {app.kubernetes.io/name: video-mcp-server}}
+      ports: [{protocol: TCP, port: 8000}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: video-refvsr-to-video-mcp, namespace: {{ .Release.Namespace }}}
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: video-mcp-server}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: video-refvsr-control, app.kubernetes.io/component: control-plane}
+      ports: [{protocol: TCP, port: 8000}]
