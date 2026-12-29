@@ -1,4 +1,6 @@
 appId: muse
+# Enable only after verified account handoff and compatible host installation.
+museAccountBinding: false
 appVersion: "0.1.13"
 namespace: verdantflare-app
 workloadName: muse-channel
