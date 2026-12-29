@@ -7,14 +7,14 @@
     "googleBudgetDedicated": {"type": "boolean"},
     "grokBudgetDedicated": {"type": "boolean"},
     "googleFlowBudgetDedicated": {"type": "boolean"},
-    "appVersion": {"const": "0.18.43"},
+    "appVersion": {"const": "0.18.44"},
     "image": {
       "type": "object",
       "required": ["repository", "tag", "digest", "pullPolicy"],
       "properties": {
         "repository": {"type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9./:_-]+$"},
-        "tag": {"const": "video-mcp-server-v0.18.43"},
-        "digest": {"const": "sha256:fe7b372f2bc16106460a8e058d81190267b9d46d8469fb5453cd04a1d1098dd5"},
+        "tag": {"const": "video-mcp-server-v0.18.44"},
+        "digest": {"const": "sha256:63e43a9f541bf9e74e0a454fe438865e73bab3cf0f899033e156efd77a5f0cdf"},
         "pullPolicy": {"const": "Always"}
       }
     }
