@@ -2,10 +2,10 @@ apiVersion: v2
 name: music-mcp
 description: 统一调用音乐生成、分轨、人声、歌词对齐与母带处理全流程。
 type: application
-version: 0.1.30
-appVersion: "0.13.14"
+version: 0.1.31
+appVersion: "0.13.15"
 annotations:
   verdantflare.com/app-id: music-mcp
   verdantflare.com/capabilities: '["music.budget","music.workflow.preflight","music.audio.bind","music.generate","music.duet.plan","music.duet.instrumental","music.duet.vocal","music.duet.preview","music.redraw","music.transcribe_score","music.register_score","music.cover_from_score","music.stems.separate","music.voice.train","music.voice.prepare","music.voice.convert","music.lyrics.align","music.mix.master","music.rate_content","music.status","music.result","music.list","music.production_capabilities","music.production_status","music.production_cancel","music.extend_resume","music.conditioning_check","music.voice.tune","music.voice.process","music.instrument_render","music.mix.render"]'
   verdantflare.com/models: '[]'
-  verdantflare.com/images: '[{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-mcp-server-v0.13.14@sha256:1d3aa6b1c31d1f88a6117d9d2e395e951af7e19ec600fab7d35ab74390405d81"}]'
+  verdantflare.com/images: '[{"component":"api","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:music-mcp-server-v0.13.15@sha256:a597c5b10da25f155690083bcc353b004ea883db0ad9e1ab3ea04803163f54c1"}]'
