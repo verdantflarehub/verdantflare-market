@@ -1,3 +1,6 @@
+{{- if and .Values.museImageCreation (not .Values.museImageCollection) }}
+{{- fail "Muse image creation requires collection in the same domain" }}
+{{- end }}
 {{- if and .Values.museImageCollection (not .Values.musePrivateTransport) }}
 {{- fail "Muse collection requires private transport" }}
 {{- end }}
@@ -109,6 +112,10 @@ spec:
         {{- end }}
         {{- if .Values.musePrivateTransport }}
         {{- if .Values.museImageCollection }}
+        {{- if .Values.museImageCreation }}
+        - name: MUSE_IMAGE_CREATION
+          value: "mcp"
+        {{- end }}
         - name: MUSE_STATION
           value: {{ .Values.station.stationId | quote }}
         - name: MUSE_IMAGE_TOKEN
@@ -130,7 +137,7 @@ spec:
             secretKeyRef:
               name: muse-image-budget
               key: MUSE_IMAGE_BUDGET_TOKEN
-              optional: true
+              optional: {{ not .Values.museImageCreation }}
         - name: IMAGE_STYLES_UI
           value: {{ .Values.styleLibrary.ui | quote }}
         - name: IMAGE_STYLES_WRITE

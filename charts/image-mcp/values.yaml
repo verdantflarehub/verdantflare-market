@@ -2,6 +2,7 @@ appId: image-mcp
 # Enable only after verified account handoff and compatible host installation.
 musePrivateTransport: false
 museImageCollection: false
+museImageCreation: false
 museAccountBinding: false
 googleBudgetDedicated: false
 grokBudgetDedicated: false

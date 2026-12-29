@@ -5,6 +5,7 @@
   "properties": {
     "musePrivateTransport": {"type": "boolean"},
     "museImageCollection": {"type": "boolean"},
+    "museImageCreation": {"type": "boolean"},
     "museAccountBinding": {"type": "boolean"},
     "appId": {"const": "image-mcp"},
     "photoCraftSpecEnabled": {"type": "boolean"},
