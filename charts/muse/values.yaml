@@ -2,7 +2,9 @@ appId: muse
 # Enable only after verified account handoff and compatible host installation.
 musePrivateTransport: false
 museImageCollection: false
+museImageCreation: false
 museVideoCollection: false
+museVideoCreation: false
 museAccountBinding: false
 appVersion: "0.1.13"
 namespace: verdantflare-app

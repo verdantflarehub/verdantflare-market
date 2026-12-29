@@ -1,3 +1,9 @@
+{{- if and .Values.museVideoCreation (not .Values.museVideoCollection) }}
+{{- fail "Muse video creation requires collection in the same domain" }}
+{{- end }}
+{{- if and .Values.museImageCreation (not .Values.museImageCollection) }}
+{{- fail "Muse image creation requires collection in the same domain" }}
+{{- end }}
 {{- if and (or .Values.museImageCollection .Values.museVideoCollection) (not .Values.musePrivateTransport) }}
 {{- fail "Muse collection requires private transport" }}
 {{- end }}
@@ -69,6 +75,10 @@ spec:
             {{- if .Values.musePrivateTransport }}
             - name: MUSE_DOMAIN_CA_FILE
               value: "/etc/muse-domain/ca.crt"
+            {{- if or .Values.museImageCreation .Values.museVideoCreation }}
+            - name: MUSE_SUBMISSION
+              value: {{ if and .Values.museImageCreation .Values.museVideoCreation }}"managed-both"{{ else if .Values.museImageCreation }}"managed-image"{{ else }}"managed-video"{{ end }}
+            {{- end }}
             - name: MUSE_ORDER_TLS_PORT
               value: "8443"
             - name: MUSE_ORDER_TLS_CERT
@@ -141,7 +151,7 @@ spec:
                 secretKeyRef:
                   name: muse-{{ $domain }}-budget
                   key: MUSE_{{ upper $domain }}_BUDGET_TOKEN
-                  optional: true
+                  optional: {{ not (index $.Values (printf "muse%sCreation" (title $domain))) }}
             {{- end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
