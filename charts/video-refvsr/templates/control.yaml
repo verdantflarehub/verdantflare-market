@@ -171,8 +171,10 @@ kind: ConfigMap
 metadata:
   name: video-refvsr-dashboard
   namespace: {{ .Release.Namespace }}
+{{- if .Files }}
 binaryData:
   refvsr_control.py: {{ .Files.Get "files/refvsr_control.py" | b64enc | quote }}
   index.html: {{ .Files.Get "files/index.html" | b64enc | quote }}
   app.js: {{ .Files.Get "files/app.js" | b64enc | quote }}
   app.css: {{ .Files.Get "files/app.css" | b64enc | quote }}
+{{- end }}
