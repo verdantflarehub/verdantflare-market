@@ -2,10 +2,10 @@ apiVersion: v2
 name: speech-mcp
 description: 统一调用角色对白与旁白生成、声线与情感控制、音频质量测量与听审归档。
 type: application
-version: 0.1.25
-appVersion: 0.2.29
+version: 0.1.26
+appVersion: 0.2.30
 annotations:
   verdantflare.com/app-id: speech-mcp
   verdantflare.com/capabilities: '["speech.budget","speech.capabilities","speech.voices","speech.create","speech.status","speech.result","speech.list","speech.rate_content"]'
   verdantflare.com/models: '["indextts2@2.0.0","cosyvoice3@0.5B-2512"]'
-  verdantflare.com/images: '[{"component":"speech-mcp-server","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:speech-mcp-server-v0.2.29@sha256:b0cda2fdf295a4f3b734277915c63b2422080b49e4afaf5354b70c5dd0538f9b"}]'
+  verdantflare.com/images: '[{"component":"speech-mcp-server","image":"registry.cn-qingdao.aliyuncs.com/wod/verdantflare-app:speech-mcp-server-v0.2.30@sha256:3f343d4ef9e81ce05438caeb4ae4f3d004de427b40171725e8bde8a4beb44147"}]'
