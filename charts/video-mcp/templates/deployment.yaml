@@ -1,3 +1,6 @@
+{{- if and .Values.museVideoCreation (not .Values.museVideoCollection) }}
+{{- fail "Muse video creation requires collection in the same domain" }}
+{{- end }}
 {{- if and .Values.museVideoCollection (not .Values.musePrivateTransport) }}
 {{- fail "Muse collection requires private transport" }}
 {{- end }}
@@ -120,6 +123,10 @@ spec:
         {{- end }}
         {{- if .Values.musePrivateTransport }}
         {{- if .Values.museVideoCollection }}
+        {{- if .Values.museVideoCreation }}
+        - name: MUSE_VIDEO_CREATION
+          value: "mcp"
+        {{- end }}
         - name: MUSE_STATION
           value: {{ .Values.station.stationId | quote }}
         - name: MUSE_VIDEO_TOKEN
@@ -148,7 +155,7 @@ spec:
             secretKeyRef:
               name: muse-video-budget
               key: MUSE_VIDEO_BUDGET_TOKEN
-              optional: true
+              optional: {{ not .Values.museVideoCreation }}
         {{- if .Values.operatorArchives.charswap }}
         - name: VIDEO_CHARSWAP_CACHE
           value: "1"
